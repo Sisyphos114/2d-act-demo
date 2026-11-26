@@ -1,0 +1,26 @@
+{
+ "frames": 12,
+ "cols": 4,
+ "rows": 3,
+ "cell_w": 512,
+ "cell_h": 512,
+ "feet_px": 184,
+ "fps_in": 24.0,
+ "chroma": "green",
+ "ref_h_px": 284.0,
+ "scale": 0.4577,
+ "scale_shared": true,
+ "pick_frames": 12,
+ "dropped_frames": [],
+ "frame_scale": {},
+ "src": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/史莱姆/AttackHop.mp4",
+ "repaired_frames": [
+  {
+   "index": 6,
+   "from": 1,
+   "shift_x": 103,
+   "shift_y": 0,
+   "reason": "原片 46~63 帧贴视频右边界被裁；用完整压扁帧纯像素平移重建撞击帧，零额度"
+  }
+ ]
+}

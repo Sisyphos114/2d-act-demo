@@ -1,0 +1,17 @@
+{
+ "frames": 8,
+ "cols": 4,
+ "rows": 2,
+ "cell_w": 512,
+ "cell_h": 512,
+ "feet_px": 184,
+ "fps_in": 24.0,
+ "chroma": "green",
+ "ref_h_px": 282.0,
+ "scale": 0.461,
+ "scale_shared": false,
+ "pick_frames": 8,
+ "dropped_frames": [],
+ "frame_scale": {},
+ "src": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/史莱姆/Hurt.mp4"
+}

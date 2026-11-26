@@ -1,0 +1,17 @@
+{
+ "frames": 10,
+ "cols": 5,
+ "rows": 2,
+ "cell_w": 512,
+ "cell_h": 512,
+ "feet_px": 184,
+ "fps_in": 24.0,
+ "chroma": "green",
+ "ref_h_px": 284.0,
+ "scale": 0.4577,
+ "scale_shared": true,
+ "pick_frames": 10,
+ "dropped_frames": [],
+ "frame_scale": {},
+ "src": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/史莱姆/Death.mp4"
+}
