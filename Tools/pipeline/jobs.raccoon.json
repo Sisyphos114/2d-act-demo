@@ -1,0 +1,92 @@
+[
+ {
+  "char": "浣熊浪人",
+  "action": "Idle",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_greenscreen/ref_pad/浣熊浪人_近战_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/w1_rc_idle.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "green"
+ },
+ {
+  "char": "浣熊浪人",
+  "action": "Walk",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_greenscreen/ref_pad/浣熊浪人_近战_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/w1_rc_walk.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "green"
+ },
+ {
+  "char": "浣熊浪人",
+  "action": "Run",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_greenscreen/ref_pad/浣熊浪人_近战_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/w1_rc_run.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "green"
+ },
+ {
+  "char": "浣熊浪人",
+  "action": "Jump",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_greenscreen/ref_pad/浣熊浪人_近战_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/w1_rc_jump.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "green"
+ },
+ {
+  "char": "浣熊浪人",
+  "action": "Attack1",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_greenscreen/ref_pad/浣熊浪人_近战_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/w1_rc_attack1.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 16,
+  "chroma": "green"
+ },
+ {
+  "char": "浣熊浪人",
+  "action": "Attack2",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_greenscreen/ref_pad/浣熊浪人_近战_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/w1_rc_attack2.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 16,
+  "chroma": "green"
+ },
+ {
+  "char": "浣熊浪人",
+  "action": "Attack3",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_greenscreen/ref_pad/浣熊浪人_近战_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/w1_rc_attack3.txt",
+  "sec": 5,
+  "cols": 4,
+  "frames": 16,
+  "chroma": "green"
+ },
+ {
+  "char": "浣熊浪人",
+  "action": "Hurt",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_greenscreen/ref_pad/浣熊浪人_近战_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/w1_rc_hurt.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "green"
+ },
+ {
+  "char": "浣熊浪人",
+  "action": "PhaseShift",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_greenscreen/ref_pad/浣熊浪人_近战_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/w1_rc_phase.txt",
+  "sec": 5,
+  "cols": 8,
+  "frames": 32,
+  "chroma": "green"
+ }
+]

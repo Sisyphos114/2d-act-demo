@@ -1,0 +1,72 @@
+[
+ {
+  "char": "骷髅法师",
+  "action": "Idle",
+  "ref": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/_greenscreen/ref_pad/10_骷髅法师_远程_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/prompts/w1_10_idle.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "green"
+ },
+ {
+  "char": "骷髅法师",
+  "action": "Walk",
+  "ref": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/_greenscreen/ref_pad/10_骷髅法师_远程_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/prompts/w1_10_walk.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "green"
+ },
+ {
+  "char": "骷髅法师",
+  "action": "Run",
+  "ref": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/_greenscreen/ref_pad/10_骷髅法师_远程_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/prompts/w1_10_run.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "green"
+ },
+ {
+  "char": "骷髅法师",
+  "action": "Jump",
+  "ref": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/_greenscreen/ref_pad/10_骷髅法师_远程_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/prompts/w1_10_jump.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "green"
+ },
+ {
+  "char": "骷髅法师",
+  "action": "Attack",
+  "ref": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/_greenscreen/ref_pad/10_骷髅法师_远程_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/prompts/w1_10_attack.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "green"
+ },
+ {
+  "char": "骷髅法师",
+  "action": "Hurt",
+  "ref": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/_greenscreen/ref_pad/10_骷髅法师_远程_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/prompts/w1_10_hurt.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "green"
+ },
+ {
+  "char": "骷髅法师",
+  "action": "Death",
+  "ref": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/_greenscreen/ref_pad/10_骷髅法师_远程_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/prompts/w1_10_death.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "green"
+ }
+]

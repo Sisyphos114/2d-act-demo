@@ -1,0 +1,15 @@
+# 由 body_scale.py --sync 生成，别手改；改完 actor_scale.json 再跑一次
+REF	0.7159	0.8	1.2	1.0	2.5
+哥布林	normal	0.6884	0.5700	1.2600	Assets/Prefabs/Goblin.prefab
+掠夺者	elite	1.0894	0.8200	2.0000	Assets/Prefabs/Raider.prefab
+臭企鹅	elite	0.9841	0.8200	1.8900	Assets/Prefabs/PenguinBoss.prefab
+哥布林弓手	normal	0.5630	0.5700	1.0200	Assets/Prefabs/GoblinArcher.prefab
+史莱姆	normal	1.2195	0.5700	1.2800	Assets/Prefabs/Slime.prefab
+奶蛙	elite	1.6350	1.1500	3.0700	Assets/Prefabs/Naiwa.prefab
+哥布林热气球投弹手	elite	2.0454	1.7900	3.5300	Assets/Prefabs/Bomber.prefab
+武士	elite	1.4648	0.8200	2.6700	Assets/Prefabs/Samurai.prefab
+骷髅兵	normal	1.0053	0.6500	1.8300	Assets/Prefabs/Skeleton.prefab
+浣熊浪人	normal	0.6993	0.5700	1.6500	Assets/Prefabs/Raccoon.prefab
+兽人弩手	normal	1.1654	0.7000	1.8300	Assets/Prefabs/OrcCrossbow.prefab
+狼人	normal	1.1972	0.7900	1.8800	Assets/Prefabs/Werewolf.prefab
+骷髅法师	normal	1.0400	0.6000	1.5600	Assets/Prefabs/SkeletonMage.prefab

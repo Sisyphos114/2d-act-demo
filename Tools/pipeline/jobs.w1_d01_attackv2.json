@@ -1,0 +1,12 @@
+[
+ {
+  "char": "骷髅兵",
+  "action": "Attack",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_greenscreen/ref_pad/03_骷髅兵_近战_p1_pad.png",
+  "prompt": "E:\\Unity\\Project\\2D ACT Demo\\Enemy\\_inbox\\prompts\\w1_03_attack_v2.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "green"
+ }
+]

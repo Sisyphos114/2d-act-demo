@@ -1,0 +1,253 @@
+{
+ "chroma": "blue",
+ "source": "clipboard-2026-11-09T14-06-35-385Z-3d62eaa0.jpg",
+ "stages": 6,
+ "split_clips": [
+  "ParryGuard",
+  "ParryCounter"
+ ],
+ "frames": [
+  {
+   "stem": "Parry_T1_Prepare",
+   "file": "武士_Parry_T1_Prepare.png",
+   "state": "clean",
+   "fx": false,
+   "feed": true,
+   "stage": 1,
+   "note": "阶段1 待机准备：刀近鞘、身体略沉",
+   "bbox": [
+    20,
+    232,
+    270,
+    518
+   ],
+   "fg_h": 269,
+   "fg_w": 236,
+   "pure_ratio": 0.5803,
+   "bright_px": 198,
+   "spark_px": 2813
+  },
+  {
+   "stem": "Parry_T2_Guard",
+   "file": "武士_Parry_T2_Guard_含光效_禁止投喂.png",
+   "state": "fx",
+   "fx": true,
+   "feed": false,
+   "stage": 2,
+   "note": "阶段2 举刀格挡：斜举前上方（原图含绿色速度线）",
+   "bbox": [
+    365,
+    180,
+    665,
+    520
+   ],
+   "fg_h": 332,
+   "fg_w": 289,
+   "pure_ratio": 0.681,
+   "bright_px": 993,
+   "spark_px": 2532
+  },
+  {
+   "stem": "Parry_T3_Spark",
+   "file": "武士_Parry_T3_Spark_含光效_禁止投喂.png",
+   "state": "fx",
+   "fx": true,
+   "feed": false,
+   "stage": 3,
+   "note": "阶段3 格挡成功：黄色火花 + 轻微冲击",
+   "bbox": [
+    700,
+    180,
+    1062,
+    520
+   ],
+   "fg_h": 332,
+   "fg_w": 351,
+   "pure_ratio": 0.6894,
+   "bright_px": 1834,
+   "spark_px": 5128
+  },
+  {
+   "stem": "Parry_T4_Counter",
+   "file": "武士_Parry_T4_Counter_含光效_禁止投喂.png",
+   "state": "fx",
+   "fx": true,
+   "feed": false,
+   "stage": 4,
+   "note": "阶段4 顺势反击：白金大弧光 + 地面尘土",
+   "bbox": [
+    1075,
+    225,
+    1515,
+    520
+   ],
+   "fg_h": 278,
+   "fg_w": 436,
+   "pure_ratio": 0.6847,
+   "bright_px": 4179,
+   "spark_px": 3854
+  },
+  {
+   "stem": "Parry_D1_Prepare",
+   "file": "武士_Parry_D1_Prepare.png",
+   "state": "clean",
+   "fx": false,
+   "feed": false,
+   "stage": 1,
+   "note": "细节1 下沉待机",
+   "bbox": [
+    18,
+    720,
+    215,
+    942
+   ],
+   "fg_h": 210,
+   "fg_w": 177,
+   "pure_ratio": 0.5868,
+   "bright_px": 135,
+   "spark_px": 1327
+  },
+  {
+   "stem": "Parry_D2_Raise",
+   "file": "武士_Parry_D2_Raise.png",
+   "state": "clean",
+   "fx": false,
+   "feed": false,
+   "stage": 2,
+   "note": "细节2 双手举刀",
+   "bbox": [
+    238,
+    693,
+    442,
+    942
+   ],
+   "fg_h": 237,
+   "fg_w": 196,
+   "pure_ratio": 0.6289,
+   "bright_px": 397,
+   "spark_px": 1077
+  },
+  {
+   "stem": "Parry_D3_Guard",
+   "file": "武士_Parry_D3_Guard_刀身偏色_只留档.png",
+   "state": "offcolor",
+   "fx": false,
+   "feed": false,
+   "stage": 2,
+   "note": "细节3 斜举格挡；刀身为青蓝偏色，与其余帧米白刀身不一致，只留档",
+   "bbox": [
+    458,
+    670,
+    655,
+    942
+   ],
+   "fg_h": 268,
+   "fg_w": 189,
+   "pure_ratio": 0.5902,
+   "bright_px": 899,
+   "spark_px": 1253
+  },
+  {
+   "stem": "Parry_D4_Spark",
+   "file": "武士_Parry_D4_Spark_含光效_禁止投喂.png",
+   "state": "fx",
+   "fx": true,
+   "feed": false,
+   "stage": 3,
+   "note": "细节4 格挡火花",
+   "bbox": [
+    695,
+    705,
+    910,
+    942
+   ],
+   "fg_h": 220,
+   "fg_w": 212,
+   "pure_ratio": 0.6238,
+   "bright_px": 588,
+   "spark_px": 1477
+  },
+  {
+   "stem": "Parry_D5_Turn",
+   "file": "武士_Parry_D5_Turn.png",
+   "state": "clean",
+   "fx": false,
+   "feed": true,
+   "stage": 4,
+   "note": "细节5 借力转身、刀水平送出（干净）",
+   "bbox": [
+    922,
+    732,
+    1152,
+    942
+   ],
+   "fg_h": 198,
+   "fg_w": 228,
+   "pure_ratio": 0.6289,
+   "bright_px": 104,
+   "spark_px": 1218
+  },
+  {
+   "stem": "Parry_D6_Counter",
+   "file": "武士_Parry_D6_Counter_含光效_禁止投喂.png",
+   "state": "fx",
+   "fx": true,
+   "feed": false,
+   "stage": 5,
+   "note": "细节6 腹部横斩、白金弧光 + 尘土",
+   "bbox": [
+    1185,
+    670,
+    1515,
+    942
+   ],
+   "fg_h": 259,
+   "fg_w": 322,
+   "pure_ratio": 0.709,
+   "bright_px": 3345,
+   "spark_px": 2668
+  }
+ ],
+ "refs": [
+  {
+   "name": "11_ParryGuard",
+   "stem": "Parry_T1_Prepare",
+   "action": "ParryGuard",
+   "tier": "M",
+   "sec": 4,
+   "frames": 12,
+   "pad": "E:\\Unity\\Project\\2D ACT Demo\\Enemy\\武士\\精灵图_用户制作\\投喂用_pad40\\武士_11_ParryGuard_M_pad.png",
+   "file": "武士_11_ParryGuard_M_pad.png",
+   "size": 1024,
+   "char_w": 359,
+   "char_h": 409,
+   "h_ratio": 0.399,
+   "foot_y": 902,
+   "chroma": "blue",
+   "from_src": [
+    359,
+    409
+   ]
+  },
+  {
+   "name": "12_ParryCounter",
+   "stem": "Parry_D5_Turn",
+   "action": "ParryCounter",
+   "tier": "M",
+   "sec": 4,
+   "frames": 12,
+   "pad": "E:\\Unity\\Project\\2D ACT Demo\\Enemy\\武士\\精灵图_用户制作\\投喂用_pad40\\武士_12_ParryCounter_M_pad.png",
+   "file": "武士_12_ParryCounter_M_pad.png",
+   "size": 1024,
+   "char_w": 471,
+   "char_h": 409,
+   "h_ratio": 0.399,
+   "foot_y": 902,
+   "chroma": "blue",
+   "from_src": [
+    471,
+    409
+   ]
+  }
+ ]
+}

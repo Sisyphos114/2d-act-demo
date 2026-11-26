@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>武士出片验收 · 2026-11-11</title>
+<style>
+  :root{
+    --bg:#f5f4f1; --card:#ffffff; --ink:#1d1f23; --ink2:#5b6068; --line:#e2ddd5;
+    --red:#b8372c; --amber:#b47810; --green:#2f7a4f; --chip:#eeeae3;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:15px/1.65 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;}
+  header{position:sticky;top:0;z-index:10;background:rgba(245,244,241,.95);
+         backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:16px 28px 12px;}
+  h1{margin:0 0 4px;font-size:20px;letter-spacing:.3px}
+  .sub{color:var(--ink2);font-size:13px}
+  .wrap{max-width:1180px;margin:0 auto;padding:20px 28px 60px}
+  .legend{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 0;font-size:12.5px;color:var(--ink2)}
+  .tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;line-height:1.7}
+  .t-ok{background:#e6f1ea;color:var(--green)}
+  .t-wait{background:#fbf1dc;color:var(--amber)}
+  .t-no{background:#f8e5e3;color:var(--red)}
+  /* 决策总表 */
+  .decide{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 0;margin:18px 0 26px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:9px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-weight:600;color:var(--ink2);font-size:12.5px;letter-spacing:.4px;background:#fbfaf8}
+  tr:last-child td{border-bottom:none}
+  td.num{width:44px;color:var(--ink2);font-variant-numeric:tabular-nums}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:18px 0;overflow:hidden}
+  .card-head{display:flex;align-items:baseline;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .card-head h2{margin:0;font-size:17px}
+  .card-head .meta{color:var(--ink2);font-size:12.5px}
+  .body{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:18px;padding:16px 18px}
+  @media(max-width:900px){.body{grid-template-columns:1fr}}
+  video{width:100%;border-radius:8px;background:#123;display:block}
+  .checker{background:
+     conic-gradient(#e9e6e0 0 25%,#f7f5f1 0 50%,#e9e6e0 0 75%,#f7f5f1 0) 0 0/16px 16px;
+     border:1px solid var(--line);border-radius:8px;padding:6px;margin-top:10px}
+  .checker img{width:100%;display:block;image-rendering:pixelated}
+  .facts{font-size:13.5px}
+  .facts dt{color:var(--ink2);font-size:12px;margin-top:8px}
+  .facts dd{margin:0;font-variant-numeric:tabular-nums}
+  .ask{margin:12px 0 0;padding:10px 12px;background:#fbf7ec;border-left:3px solid var(--amber);border-radius:0 6px 6px 0;font-size:13.5px}
+  .ask b{color:var(--amber)}
+  .mine{margin:8px 0 0;padding:10px 12px;background:#f3f5f8;border-left:3px solid #7b8794;border-radius:0 6px 6px 0;font-size:13.5px}
+  .strip{width:100%;border-radius:8px;display:block;margin:10px 0 4px}
+  .note{font-size:12.5px;color:var(--ink2)}
+  code{background:var(--chip);padding:1px 5px;border-radius:4px;font-size:12.5px}
+  footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2)}
+</style>
+</head>
+<body>
+<header>
+  <h1>武士精灵图 · 今日出片验收</h1>
+  <div class="sub">2026-11-11 · 共 7 条待你看（Dola 3 条 + 国内豆包 4 条）· 12 条 clip 至此全部有素材</div>
+  <div class="legend">
+    <span class="tag t-ok">机械验收已过</span> 水印区 0 像素 / 残留蓝 0 / 四角透明 / 身高在档
+    <span class="tag t-ok">已通过</span> 造型、手感、衔接只能靠眼睛
+  </div>
+</header>
+
+<div class="wrap" style="padding-bottom:0">
+  <div style="background:#f8e5e3;border:1px solid #e8c3be;border-radius:12px;padding:14px 18px;margin:18px 0 0">
+    <b style="color:#2f7d32">21:51 用户全部验收通过 → 22:10 已接入 Unity（12 条 clip 全齐）</b><br>
+    攻击四件套 <code>LightA/LightB/LightC/Heavy</code>、反技 <code>ParryGuard/ParryCounter</code>、
+    位移 <code>Fall/Landing</code> 全部进 <code>Samurai.prefab</code>；
+    连招按「上一段播到 80%（后摇过半）接下一段」串联，实机 Play 逐条验证通过（截图见 <code>Captures/</code>）。
+    Landing 轻重不重出，改由代码按落距分流（<code>武士_动作设计.md</code> 第九节）。
+    接入明细见 <code>_出片排产.md</code> 第十四节。
+  </div>
+</div>
+<div class="wrap">
+
+  <div class="decide">
+    <table>
+      <thead><tr><th>#</th><th>动作</th><th>需要你定的</th><th>我的看法</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td><b>Fall 下落</b><br><span class="note">已重剪，未重拍</span></td>
+            <td>首帧能不能接上 Jump 最高点帧</td><td>看下面的对比条，姿态有差但属同一节奏，建议通过</td></tr>
+        <tr><td class="num">2</td><td><b>Landing 落地</b></td>
+            <td>屈膝压得很低（第 5–11 帧），要不要这么软</td><td>手感偏"重落"，若嫌软就得重出</td></tr>
+        <tr><td class="num">3</td><td><b>LightA 一段横斩</b></td>
+            <td>拔刀到挥砍的加速感够不够</td><td>读作"抽刀→平推→横挥"，我认为可用</td></tr>
+        <tr><td class="num">4</td><td><b>LightB 二段上挑</b></td>
+            <td>身高中位 245（比基准 237 高 8px）是不是整体偏大</td><td>应为举刀撑高包围盒，本体高度正常；你若看着大，我重出（Mini，1 条）</td></tr>
+        <tr><td class="num">5</td><td><b>LightC 三段下劈</b></td>
+            <td>第 9 格是从源片第 60 帧手工替换的，衔接自不自然</td><td>整条原本必出巨型弯刀，这一格修掉后整表可用</td></tr>
+        <tr><td class="num">6</td><td><b>Heavy 蓄力斩</b><br><span class="note">已重出 v3</span></td>
+            <td>方向砍反了（往身后砍）</td><td><b>已通过</b>：v3 改为「画面左上→右下」，第 4 格换直刃帧；已接入 Unity</td></tr>
+        <tr><td class="num">7</td><td><b>ParryCounter 反技·腹部反斩</b><br><span class="note">已重出 v2</span></td>
+            <td>要不要重出</td><td><b>已通过</b>：v2 上格挡起手 + 由左向右横扫，首段抽刀已剪；已接入 Unity</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="note">19:35 定稿 1–5 通过、6/7 重出；21:51 用户全部验收通过；22:10 12 条 clip 接入 Unity。</p>
+
+  <!-- 1 Fall -->
+  <section class="card">
+    <div class="card-head"><h2>1 · Fall 下落</h2>
+      <span class="meta">Dola · 960×960 · 4.04s / 97f · 12 帧表 · sha f9d77dde</span>
+      <span class="tag t-ok">已通过</span></div>
+    <div class="body">
+      <div><video src="01_Fall.mp4" controls muted loop playsinline></video></div>
+      <div class="facts">
+        <dl>
+          <dt>身高 min / 中位 / max</dt><dd>211 / 240 / 276 px（基准 Walk 237）</dd>
+          <dt>水印区像素</dt><dd>0（Dola 水印区已屏蔽）</dd>
+          <dt>处理</dt><dd>没重拍。从源片 <code>raw016–042</code> 重剪，砍掉开头两帧站姿和尾段"站回去再落"</dd>
+        </dl>
+        <div class="ask"><b>要你看的：</b>首帧能不能接上 Jump 最高点帧（下面有对比条）；中位身高 240 比基准高 3px，属正常浮动。</div>
+        <div class="checker"><img src="01_Fall_sheet.png" alt="Fall 12 帧表"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 衔接对比 -->
+  <section class="card">
+    <div class="card-head"><h2>衔接对比 · Jump → Fall → Landing</h2>
+      <span class="meta">左起：Jump 最高点帧（还是蓝幕原图）/ Fall 第 1 帧 / Fall 第 12 帧 / Landing 第 1 帧</span></div>
+    <div style="padding:14px 18px 18px">
+      <img class="strip" src="衔接对比_Fall.png" alt="衔接对比条">
+      <div class="note">Jump 最高点是蜷身收腿，Fall 第 1 帧身体已展开——这一跳是"松开"的瞬间，按 24fps 播 1 帧过渡基本看不出来。
+        Fall 第 12 帧与 Landing 第 1 帧之间差一个"脚触地"，Landing 首帧已是站姿，落地点要在引擎里对准。</div>
+    </div>
+  </section>
+
+  <!-- 2 Landing -->
+  <section class="card">
+    <div class="card-head"><h2>2 · Landing 落地</h2>
+      <span class="meta">Dola · 960×960 · 4.04s / 97f · 12 帧表 · sha fb80c7ed</span>
+      <span class="tag t-ok">已通过</span></div>
+    <div class="body">
+      <div><video src="02_Landing.mp4" controls muted loop playsinline></video></div>
+      <div class="facts">
+        <dl>
+          <dt>身高 min / 中位 / max</dt><dd>180 / 234 / 251 px</dd>
+          <dt>水印区像素</dt><dd>0</dd>
+          <dt>动作读法</dt><dd>站姿 → 屈膝下沉（第 3–4 帧）→ 保持低姿（第 5–11 帧）→ 第 12 帧起身</dd>
+        </dl>
+        <div class="ask"><b>要你看的：</b>低姿压到 180px（比站立矮 24%），偏"重落"。如果你要的是轻落地，重出一条（Mini，1 条）。</div>
+        <div class="checker"><img src="02_Landing_sheet.png" alt="Landing 12 帧表"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 LightA -->
+  <section class="card">
+    <div class="card-head"><h2>3 · LightA 一段横斩</h2>
+      <span class="meta">Dola · 960×960 · 4.04s / 97f · 12 帧表 · sha 7ff1163a</span>
+      <span class="tag t-ok">机械验收已过</span></div>
+    <div class="body">
+      <div><video src="03_LightA.mp4" controls muted loop playsinline></video></div>
+      <div class="facts">
+        <dl>
+          <dt>身高 min / 中位 / max</dt><dd>222 / 236 / 254 px</dd>
+          <dt>水印区像素</dt><dd>0</dd>
+          <dt>刀形</dt><dd>单柄米白直刃，第 4 帧出鞘、第 10–11 帧收回鞘内</dd>
+        </dl>
+        <div class="ask"><b>要你看的：</b>拔刀→横斩的加速感。首末帧都是插鞘待机，能直接回头接 Idle。</div>
+        <div class="checker"><img src="03_LightA_sheet.png" alt="LightA 12 帧表"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 LightB -->
+  <section class="card">
+    <div class="card-head"><h2>4 · LightB 二段上挑</h2>
+      <span class="meta">国内豆包 · 720×720 · 4.04s / 97f · 12 帧表 · sha 419bd232</span>
+      <span class="tag t-ok">已通过</span></div>
+    <div class="body">
+      <div><video src="04_LightB.mp4" controls muted loop playsinline></video></div>
+      <div class="facts">
+        <dl>
+          <dt>身高 min / 中位 / max</dt><dd>229 / 245 / 350 px（max 是举刀撑高）</dd>
+          <dt>水印区像素</dt><dd>0</dd>
+          <dt>模型</dt><dd>Seedance 2.0 Mini（1 倍消耗）</dd>
+        </dl>
+        <div class="ask"><b>要你看的：</b>中位 245 比基准 237 高 8px。我的判断是刀举过头把包围盒撑高了、本体高度没变，
+          但这是"看数值说话"，你觉得整体偏大就重出（Mini，1 条）。</div>
+        <div class="checker"><img src="04_LightB_sheet.png" alt="LightB 12 帧表"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 LightC -->
+  <section class="card">
+    <div class="card-head"><h2>5 · LightC 三段下劈</h2>
+      <span class="meta">国内豆包 · 720×720 · 5.04s / 121f · 16 帧表 · sha 6ab10504</span>
+      <span class="tag t-ok">已通过</span></div>
+    <div class="body">
+      <div><video src="05_LightC.mp4" controls muted loop playsinline></video></div>
+      <div class="facts">
+        <dl>
+          <dt>身高 min / 中位 / max</dt><dd>216 / 236 / 371 px</dd>
+          <dt>水印区像素</dt><dd>0</dd>
+          <dt>修补</dt><dd>第 9 格（第 3 行第 1 格）是从源片第 60 帧手工替换的，沿用同一 <code>scale 0.8217</code></dd>
+        </dl>
+        <div class="ask"><b>要你看的：</b>第 9 格与前后格衔接。这条毛病最深：模型每版都会在"劈到底"那一拍把挥砍轨迹画成巨型弯刀，
+          加禁令后从 3 帧降到 1 帧，最后靠换帧解决。</div>
+        <div class="checker"><img src="05_LightC_sheet.png" alt="LightC 16 帧表"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 Heavy -->
+  <section class="card">
+    <div class="card-head"><h2>6 · Heavy 蓄力斩</h2>
+      <span class="meta">国内豆包 · Mini · 720×720 · 5.04s / 121f · 16 帧表 · sha 271b6396（v3 重出）</span>
+      <span class="tag t-wait">重出待你验收</span></div>
+    <div class="body">
+      <div><video src="06_Heavy.mp4" controls muted loop playsinline></video></div>
+      <div class="facts">
+        <dl>
+          <dt>身高 min / 中位 / max</dt><dd>220 / 234 / 362 px</dd>
+          <dt>水印区像素</dt><dd>0</dd>
+          <dt>刀形</dt><dd>16 格全部直刃；源片第 18、65 帧各有一处巨型扇面刃，第 4 格用第 17 帧替换</dd>
+        </dl>
+        <div class="ask"><b>已修：</b>方向改为「画面左上 → 右下」，刀落在身前下方。这次只剩刀形一处小瑕疵（第 4 格已换帧）。<br><b>要你复看：</b>蓄力是否够"绷住"，以及替换格与前后是否顺。</div>
+        <div class="checker"><img src="06_Heavy_sheet.png" alt="Heavy 16 帧表"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 ParryCounter -->
+  <section class="card">
+    <div class="card-head"><h2>7 · ParryCounter 反技·腹部反斩</h2>
+      <span class="meta">国内豆包 · 2.0 Fast · 720×720 · 4.04s / 97f · 12 帧表 · sha bdecbe1d（v2 重出）</span>
+      <span class="tag t-wait">重出待你验收</span></div>
+    <div class="body">
+      <div><video src="07_ParryCounter.mp4" controls muted loop playsinline></video></div>
+      <div class="facts">
+        <dl>
+          <dt>动作读法</dt><dd>上格挡（刀斜向上、刀尖朝右上）→ 被撞后刀向后沉 → 由左向右水平横扫 → 低姿收刀 → 待机</dd>
+          <dt>处理</dt><dd>首帧从待机起手的那段已剪掉（drop-head 0.16），第 1 格直接就是格挡位；源片第 33–37 帧刀刃绕到身后，已丢</dd>
+        </dl>
+        <div class="ask"><b>已修：</b>格挡改成往上架（60°、刀尖高于肩），横扫方向写死「画面左 → 画面右」，刀尖收在身前。<br><b>要你复看：</b>①第 1 格能否直接接 ParryGuard 末帧；②横扫够不够"借力"而成，而不是自己发力。</div>
+        <div class="checker"><img src="07_ParryCounter_sheet.png" alt="ParryCounter 12 帧表"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <b>12 条全景</b>：Idle / ParryGuard / Walk / Run / Jump 此前已验收（表在 <code>_outbox/武士/*/sheet_R.png</code>）；
+    Fall / Landing / LightA / LightB / LightC / Heavy 见本页 1–6；ParryCounter 见第 7 条。<br>
+    <b>今日额度</b>：Dola 每日 4 条用满 —— Fall / Landing / LightA 三条确认成片，第 4 条（LightB）抓取时拿到旧播放器、下回来的是 LightA 的同一文件，没拿到新片；国内号 5 条 = 1 条红球链路验证（作废）+ LightB + LightC v1（弯刀废）+ LightC v2 + Heavy。<br>
+    <b>没做的事</b>：所有片子都还在 outbox，<b>一条都没接进 Unity</b>，等你白天看过再装配。
+  </footer>
+</div>
+</body>
+</html>

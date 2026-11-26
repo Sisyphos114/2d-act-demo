@@ -1,0 +1,212 @@
+[
+ {
+  "char": "哥布林",
+  "action": "Hurt",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_greenscreen/ref_pad/01_哥布林_近战_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/goblin_hurt.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 16,
+  "chroma": "green"
+ },
+ {
+  "char": "哥布林",
+  "action": "Death",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_greenscreen/ref_pad/01_哥布林_近战_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/goblin_death.txt",
+  "sec": 6,
+  "cols": 5,
+  "frames": 24,
+  "chroma": "green"
+ },
+ {
+  "char": "掠夺者",
+  "action": "Idle",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_bluescreen/ref_pad/07_兽人战士_近战_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/raider_idle.txt",
+  "sec": 5,
+  "cols": 5,
+  "frames": 20,
+  "chroma": "blue"
+ },
+ {
+  "char": "掠夺者",
+  "action": "Walk",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_bluescreen/ref_pad/07_兽人战士_近战_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/raider_walk.txt",
+  "sec": 5,
+  "cols": 5,
+  "frames": 20,
+  "chroma": "blue"
+ },
+ {
+  "char": "掠夺者",
+  "action": "Attack1",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_bluescreen/ref_pad/07_兽人战士_近战_p2_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/raider_attack1.txt",
+  "sec": 5,
+  "cols": 5,
+  "frames": 20,
+  "chroma": "blue"
+ },
+ {
+  "char": "掠夺者",
+  "action": "Attack2",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_bluescreen/ref_pad/07_兽人战士_近战_p2_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/raider_attack2.txt",
+  "sec": 5,
+  "cols": 5,
+  "frames": 20,
+  "chroma": "blue"
+ },
+ {
+  "char": "掠夺者",
+  "action": "Attack3",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_bluescreen/ref_pad/07_兽人战士_近战_p2_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/raider_attack3.txt",
+  "sec": 6,
+  "cols": 5,
+  "frames": 24,
+  "chroma": "blue"
+ },
+ {
+  "char": "掠夺者",
+  "action": "Hurt",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_bluescreen/ref_pad/07_兽人战士_近战_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/raider_hurt.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 16,
+  "chroma": "blue"
+ },
+ {
+  "char": "掠夺者",
+  "action": "Stagger",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_bluescreen/ref_pad/07_兽人战士_近战_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/raider_stagger.txt",
+  "sec": 5,
+  "cols": 5,
+  "frames": 20,
+  "chroma": "blue"
+ },
+ {
+  "char": "掠夺者",
+  "action": "Death",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_bluescreen/ref_pad/07_兽人战士_近战_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/raider_death.txt",
+  "sec": 6,
+  "cols": 5,
+  "frames": 24,
+  "chroma": "blue"
+ },
+ {
+  "char": "哥布林弓手",
+  "action": "Attack",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_bluescreen/ref_pad/21_哥布林弓手_持弓_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/archer_attack.txt",
+  "sec": 5,
+  "cols": 5,
+  "frames": 20,
+  "chroma": "blue"
+ },
+ {
+  "char": "哥布林弓手",
+  "action": "Idle",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_bluescreen/ref_pad/21_哥布林弓手_持弓_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/archer_idle.txt",
+  "sec": 5,
+  "cols": 5,
+  "frames": 20,
+  "chroma": "blue"
+ },
+ {
+  "char": "哥布林弓手",
+  "action": "Walk",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_bluescreen/ref_pad/21_哥布林弓手_持弓_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/archer_walk.txt",
+  "sec": 5,
+  "cols": 5,
+  "frames": 20,
+  "chroma": "blue"
+ },
+ {
+  "char": "哥布林弓手",
+  "action": "Hurt",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_bluescreen/ref_pad/21_哥布林弓手_持弓_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/archer_hurt.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 16,
+  "chroma": "blue"
+ },
+ {
+  "char": "哥布林弓手",
+  "action": "Death",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_bluescreen/ref_pad/21_哥布林弓手_持弓_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/archer_death.txt",
+  "sec": 6,
+  "cols": 5,
+  "frames": 24,
+  "chroma": "blue"
+ },
+ {
+  "char": "掠夺者",
+  "action": "Backstep",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_bluescreen/ref_pad/07_兽人战士_近战_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/raider_backstep.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 16,
+  "chroma": "blue"
+ },
+ {
+  "char": "掠夺者",
+  "action": "JumpSlam",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_bluescreen/ref_pad/07_兽人战士_近战_p2_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/raider_jumpslam.txt",
+  "sec": 6,
+  "cols": 5,
+  "frames": 24,
+  "chroma": "blue"
+ },
+ {
+  "char": "史莱姆",
+  "action": "Walk",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_greenscreen/ref_pad/05_小型史莱姆_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/slime_walk.txt",
+  "sec": 5,
+  "cols": 5,
+  "frames": 20,
+  "chroma": "green"
+ },
+ {
+  "char": "史莱姆",
+  "action": "Attack",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_greenscreen/ref_pad/05_小型史莱姆_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/slime_attack.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 16,
+  "chroma": "green"
+ },
+ {
+  "char": "史莱姆",
+  "action": "Hurt",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_greenscreen/ref_pad/05_小型史莱姆_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/slime_hurt.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 16,
+  "chroma": "green"
+ },
+ {
+  "char": "史莱姆",
+  "action": "Death",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_greenscreen/ref_pad/05_小型史莱姆_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/slime_death.txt",
+  "sec": 5,
+  "cols": 5,
+  "frames": 20,
+  "chroma": "green"
+ }
+]

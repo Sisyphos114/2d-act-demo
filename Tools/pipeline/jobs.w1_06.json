@@ -1,0 +1,72 @@
+[
+ {
+  "char": "蝙蝠",
+  "action": "Idle",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_greenscreen/ref_pad/06_蝙蝠_远程_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/w1_06_idle.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "green"
+ },
+ {
+  "char": "蝙蝠",
+  "action": "Walk",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_greenscreen/ref_pad/06_蝙蝠_远程_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/w1_06_walk.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "green"
+ },
+ {
+  "char": "蝙蝠",
+  "action": "Run",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_greenscreen/ref_pad/06_蝙蝠_远程_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/w1_06_run.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "green"
+ },
+ {
+  "char": "蝙蝠",
+  "action": "Jump",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_greenscreen/ref_pad/06_蝙蝠_远程_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/w1_06_jump.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "green"
+ },
+ {
+  "char": "蝙蝠",
+  "action": "Attack",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_greenscreen/ref_pad/06_蝙蝠_远程_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/w1_06_attack.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "green"
+ },
+ {
+  "char": "蝙蝠",
+  "action": "Hurt",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_greenscreen/ref_pad/06_蝙蝠_远程_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/w1_06_hurt.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "green"
+ },
+ {
+  "char": "蝙蝠",
+  "action": "Death",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_greenscreen/ref_pad/06_蝙蝠_远程_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/w1_06_death.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "green"
+ }
+]

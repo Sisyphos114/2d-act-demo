@@ -1,0 +1,38 @@
+[
+ {
+  "char": "哥布林",
+  "action": "Walk",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_greenscreen/ref_pad/01_哥布林_近战_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/goblin_walk.txt",
+  "sec": 5,
+  "cols": 5,
+  "frames": 20
+ },
+ {
+  "char": "哥布林",
+  "action": "Attack",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_greenscreen/ref_pad/01_哥布林_近战_p2_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/goblin_attack.txt",
+  "sec": 5,
+  "cols": 5,
+  "frames": 20
+ },
+ {
+  "char": "哥布林",
+  "action": "Hurt",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_greenscreen/ref_pad/01_哥布林_近战_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/goblin_hurt.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 16
+ },
+ {
+  "char": "哥布林",
+  "action": "Death",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_greenscreen/ref_pad/01_哥布林_近战_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/goblin_death.txt",
+  "sec": 6,
+  "cols": 5,
+  "frames": 24
+ }
+]

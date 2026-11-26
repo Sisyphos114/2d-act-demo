@@ -1,0 +1,72 @@
+[
+ {
+  "char": "狼人",
+  "action": "Idle",
+  "ref": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/_greenscreen/ref_pad/09_狼人_近战_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/prompts/w1_09_idle.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "green"
+ },
+ {
+  "char": "狼人",
+  "action": "Walk",
+  "ref": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/_greenscreen/ref_pad/09_狼人_近战_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/prompts/w1_09_walk.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "green"
+ },
+ {
+  "char": "狼人",
+  "action": "Run",
+  "ref": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/_greenscreen/ref_pad/09_狼人_近战_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/prompts/w1_09_run.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "green"
+ },
+ {
+  "char": "狼人",
+  "action": "Jump",
+  "ref": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/_greenscreen/ref_pad/09_狼人_近战_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/prompts/w1_09_jump.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "green"
+ },
+ {
+  "char": "狼人",
+  "action": "Attack",
+  "ref": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/_greenscreen/ref_pad/09_狼人_近战_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/prompts/w1_09_attack.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "green"
+ },
+ {
+  "char": "狼人",
+  "action": "Hurt",
+  "ref": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/_greenscreen/ref_pad/09_狼人_近战_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/prompts/w1_09_hurt.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "green"
+ },
+ {
+  "char": "狼人",
+  "action": "Death",
+  "ref": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/_greenscreen/ref_pad/09_狼人_近战_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/prompts/w1_09_death.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "green"
+ }
+]

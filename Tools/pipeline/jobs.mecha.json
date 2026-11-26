@@ -1,0 +1,123 @@
+[
+ {
+  "char": "机甲",
+  "action": "Idle",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/机甲原型/mecha_side_idle_ref_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/mecha_idle.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "blue",
+  "note": "BOSS 2.1u / 光刃 2 片"
+ },
+ {
+  "char": "机甲",
+  "action": "Walk",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/机甲原型/mecha_side_idle_ref_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/mecha_walk.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "blue",
+  "note": "BOSS 2.1u / 光刃 2 片"
+ },
+ {
+  "char": "机甲",
+  "action": "Run",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/机甲原型/mecha_side_idle_ref_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/mecha_run.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "blue",
+  "note": "BOSS 2.1u / 光刃 2 片"
+ },
+ {
+  "char": "机甲",
+  "action": "Jump",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/机甲原型/mecha_side_idle_ref_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/mecha_jump.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "blue",
+  "note": "BOSS 2.1u / 光刃 2 片"
+ },
+ {
+  "char": "机甲",
+  "action": "Slash",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/机甲原型/mecha_side_idle_ref_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/mecha_slash.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "blue",
+  "note": "BOSS 2.1u / 光刃 2 片"
+ },
+ {
+  "char": "机甲",
+  "action": "MissileCharge",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/机甲原型/mecha_side_idle_ref_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/mecha_missilecharge.txt",
+  "sec": 4,
+  "cols": 5,
+  "frames": 10,
+  "chroma": "blue",
+  "note": "BOSS 2.1u / 光刃 2 片"
+ },
+ {
+  "char": "机甲",
+  "action": "MissileFire",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/机甲原型/mecha_side_idle_ref_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/mecha_missilefire.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "blue",
+  "note": "BOSS 2.1u / 光刃 2 片"
+ },
+ {
+  "char": "机甲",
+  "action": "MatrixCharge",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/机甲原型/mecha_side_idle_ref_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/mecha_matrixcharge.txt",
+  "sec": 4,
+  "cols": 5,
+  "frames": 10,
+  "chroma": "blue",
+  "note": "BOSS 2.1u / 光刃 2 片"
+ },
+ {
+  "char": "机甲",
+  "action": "MatrixFire",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/机甲原型/mecha_side_idle_ref_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/mecha_matrixfire.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "blue",
+  "note": "BOSS 2.1u / 光刃 2 片"
+ },
+ {
+  "char": "机甲",
+  "action": "Hurt",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/机甲原型/mecha_side_idle_ref_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/mecha_hurt.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "blue",
+  "note": "BOSS 2.1u / 光刃 2 片"
+ },
+ {
+  "char": "机甲",
+  "action": "Death",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/机甲原型/mecha_side_idle_ref_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/mecha_death.txt",
+  "sec": 5,
+  "cols": 7,
+  "frames": 14,
+  "chroma": "blue",
+  "note": "BOSS 2.1u / 光刃 2 片／过载熄火式跪亡"
+ }
+]

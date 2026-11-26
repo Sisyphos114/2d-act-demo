@@ -1,0 +1,301 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://local.act-demo/spec.schema.json",
+  "title": "EnemyActionSpec",
+  "description": "单条敌人动作的装配契约。Agent A（精灵图工厂）写入，Agent B（Unity 集成）只读。字段缺失或非法时 B 必须拒收，不得猜测。",
+  "type": "object",
+  "required": [
+    "version",
+    "role",
+    "action",
+    "actionId",
+    "loop",
+    "fps",
+    "frames",
+    "cell",
+    "grid",
+    "pivot",
+    "ppu",
+    "unity",
+    "metrics",
+    "gameplay",
+    "source"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "role": {
+      "type": "string",
+      "minLength": 1,
+      "description": "角色名，如 哥布林 / 臭企鹅"
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Attack",
+        "Attack2",
+        "Attack3",
+        "Hurt",
+        "Death",
+        "Alert",
+        "Stun",
+        "Roar",
+        "Taunt",
+        "Jump",
+        "Dash",
+        "Cry",
+        "Kick",
+        "Cast"
+      ]
+    },
+    "actionId": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "description": "Animator 的 Action 参数值"
+    },
+    "loop": {
+      "type": "boolean",
+      "description": "Clip 是否 Loop Time；Death/Hurt/Attack 必须 false"
+    },
+    "fps": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 60
+    },
+    "frames": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 240
+    },
+    "cell": {
+      "type": "object",
+      "required": [
+        "w",
+        "h"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "w": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 2048
+        },
+        "h": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 2048
+        }
+      }
+    },
+    "grid": {
+      "type": "object",
+      "required": [
+        "cols",
+        "rows"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "cols": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "rows": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        }
+      }
+    },
+    "pivot": {
+      "type": "object",
+      "required": [
+        "x",
+        "y"
+      ],
+      "additionalProperties": false,
+      "description": "归一化 pivot（0~1）。y 必须贴脚底，不得用 0.5 居中",
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "ppu": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Pixels Per Unit，本项目 128"
+    },
+    "unity": {
+      "type": "object",
+      "required": [
+        "artDir",
+        "controller",
+        "animPrefix"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "artDir": {
+          "type": "string",
+          "pattern": "^Assets/"
+        },
+        "controller": {
+          "type": "string",
+          "pattern": "^Assets/.*\\.controller$"
+        },
+        "animPrefix": {
+          "type": "string",
+          "minLength": 1
+        },
+        "clipSuffix": {
+          "type": "string",
+          "default": "_Right/_Left"
+        },
+        "stateName": {
+          "type": "string"
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "required": [
+        "heightPx",
+        "feetPx",
+        "normalizedAgainst"
+      ],
+      "additionalProperties": false,
+      "description": "归一化刚性指标。B 用它校验体型是否已对齐基准动作",
+      "properties": {
+        "headRadiusPx": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "heightPx": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "feetPx": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "脚底在单元格中的像素 Y"
+        },
+        "normalizedAgainst": {
+          "type": "string",
+          "description": "基准动作名，通常是 Idle1"
+        }
+      }
+    },
+    "gameplay": {
+      "type": "object",
+      "required": [
+        "durationSec",
+        "hitFrame",
+        "rootMotionPx",
+        "cancelable"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "durationSec": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "hitFrame": {
+          "type": "integer",
+          "minimum": -1,
+          "description": "判定帧（0起）；-1 表示无判定"
+        },
+        "rootMotionPx": {
+          "type": "number",
+          "description": "根位移像素量，0 表示原地"
+        },
+        "cancelable": {
+          "type": "boolean",
+          "description": "能否被其他动作打断（Hurt/Death 必须 false）"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "refImage",
+        "prompt",
+        "generatedAt"
+      ],
+      "additionalProperties": false,
+      "description": "可回溯信息，出问题时能定位到具体 prompt",
+      "properties": {
+        "refImage": {
+          "type": "string"
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 20
+        },
+        "video": {
+          "type": "string"
+        },
+        "generatedAt": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "enum": [
+              "Death",
+              "Hurt"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "loop": {
+            "const": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "Death"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "gameplay": {
+            "properties": {
+              "cancelable": {
+                "const": false
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

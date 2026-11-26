@@ -1,0 +1,82 @@
+[
+ {
+  "char": "奶蛙",
+  "action": "Idle",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/豆包Seedance参考图/投喂用_pad40/奶蛙_01_Idle_S_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/naiwa_idle.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "blue"
+ },
+ {
+  "char": "哥布林热气球投弹手",
+  "action": "Draw",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/豆包Seedance参考图/投喂用_pad18/投弹手_02_Draw_S_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/bomber_draw.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "blue"
+ },
+ {
+  "char": "奶蛙",
+  "action": "Laugh",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/豆包Seedance参考图/投喂用_pad40/奶蛙_04_Laugh_S_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/naiwa_laugh.txt",
+  "sec": 5,
+  "cols": 5,
+  "frames": 16,
+  "chroma": "blue"
+ },
+ {
+  "char": "哥布林热气球投弹手",
+  "action": "IdleHover",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/豆包Seedance参考图/投喂用_pad18/投弹手_01_IdleHover_S_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/bomber_idlehover.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "blue"
+ },
+ {
+  "char": "哥布林热气球投弹手",
+  "action": "Throw",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/豆包Seedance参考图/投喂用_pad18/投弹手_03_Throw_S_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/bomber_throw.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "blue"
+ },
+ {
+  "char": "奶蛙",
+  "action": "Stance",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/豆包Seedance参考图/投喂用_pad40/奶蛙_02_Stance_S_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/naiwa_stance.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "blue"
+ },
+ {
+  "char": "哥布林热气球投弹手",
+  "action": "Rest",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/豆包Seedance参考图/投喂用_pad18/投弹手_04_Rest_S_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/bomber_rest.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "blue"
+ },
+ {
+  "char": "哥布林热气球投弹手",
+  "action": "Crash",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/豆包Seedance参考图/投喂用_pad18/投弹手_05_Crash_D_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/bomber_crash.txt",
+  "sec": 5,
+  "cols": 4,
+  "frames": 16,
+  "chroma": "blue"
+ }
+]

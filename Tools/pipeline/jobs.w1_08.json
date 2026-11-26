@@ -1,0 +1,72 @@
+[
+ {
+  "char": "兽人弩手",
+  "action": "Idle",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_bluescreen/ref_pad/08_兽人弩手_远程_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/w1_08_idle.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "blue"
+ },
+ {
+  "char": "兽人弩手",
+  "action": "Walk",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_bluescreen/ref_pad/08_兽人弩手_远程_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/w1_08_walk.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "blue"
+ },
+ {
+  "char": "兽人弩手",
+  "action": "Run",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_bluescreen/ref_pad/08_兽人弩手_远程_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/w1_08_run.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "blue"
+ },
+ {
+  "char": "兽人弩手",
+  "action": "Jump",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_bluescreen/ref_pad/08_兽人弩手_远程_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/w1_08_jump.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "blue"
+ },
+ {
+  "char": "兽人弩手",
+  "action": "Attack",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_bluescreen/ref_pad/08_兽人弩手_远程_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/w1_08_attack.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "blue"
+ },
+ {
+  "char": "兽人弩手",
+  "action": "Hurt",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_bluescreen/ref_pad/08_兽人弩手_远程_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/w1_08_hurt.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "blue"
+ },
+ {
+  "char": "兽人弩手",
+  "action": "Death",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_bluescreen/ref_pad/08_兽人弩手_远程_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/w1_08_death.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "blue"
+ }
+]

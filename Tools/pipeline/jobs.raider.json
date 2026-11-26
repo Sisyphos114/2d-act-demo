@@ -1,0 +1,82 @@
+[
+ {
+  "char": "掠夺者",
+  "action": "Idle",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_bluescreen/ref_pad/07_兽人战士_近战_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/raider_idle.txt",
+  "sec": 5,
+  "cols": 5,
+  "frames": 20,
+  "chroma": "blue"
+ },
+ {
+  "char": "掠夺者",
+  "action": "Walk",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_bluescreen/ref_pad/07_兽人战士_近战_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/raider_walk.txt",
+  "sec": 5,
+  "cols": 5,
+  "frames": 20,
+  "chroma": "blue"
+ },
+ {
+  "char": "掠夺者",
+  "action": "Attack1",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_bluescreen/ref_pad/07_兽人战士_近战_p2_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/raider_attack1.txt",
+  "sec": 5,
+  "cols": 5,
+  "frames": 20,
+  "chroma": "blue"
+ },
+ {
+  "char": "掠夺者",
+  "action": "Attack2",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_bluescreen/ref_pad/07_兽人战士_近战_p2_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/raider_attack2.txt",
+  "sec": 5,
+  "cols": 5,
+  "frames": 20,
+  "chroma": "blue"
+ },
+ {
+  "char": "掠夺者",
+  "action": "Attack3",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_bluescreen/ref_pad/07_兽人战士_近战_p2_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/raider_attack3.txt",
+  "sec": 6,
+  "cols": 5,
+  "frames": 24,
+  "chroma": "blue"
+ },
+ {
+  "char": "掠夺者",
+  "action": "Hurt",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_bluescreen/ref_pad/07_兽人战士_近战_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/raider_hurt.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 16,
+  "chroma": "blue"
+ },
+ {
+  "char": "掠夺者",
+  "action": "Stagger",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_bluescreen/ref_pad/07_兽人战士_近战_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/raider_stagger.txt",
+  "sec": 5,
+  "cols": 5,
+  "frames": 20,
+  "chroma": "blue"
+ },
+ {
+  "char": "掠夺者",
+  "action": "Death",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_bluescreen/ref_pad/07_兽人战士_近战_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/raider_death.txt",
+  "sec": 6,
+  "cols": 5,
+  "frames": 24,
+  "chroma": "blue"
+ }
+]

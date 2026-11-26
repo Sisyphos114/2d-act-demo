@@ -1,0 +1,31 @@
+{
+  "_comment": "全链路唯一真源。所有脚本默认从此读取，禁止在命令行里临时改数值——改了就会跟下一条不一致。",
+  "ref": {
+    "size": 1024,
+    "ratio": 0.40,
+    "bottom": 0.12,
+    "_why": "ratio 0.40 ≈ 画面:角色 = 2.5:1。上方留 48% 给跳跃，左右留 30% 给挥砍/突刺，动作再大也不会出画"
+  },
+  "video": {
+    "model": "Seedance 2.0 Fast",
+    "ratio": "1:1",
+    "seconds": 5,
+    "_why": "1:1 与参考图一致避免重新构图；5s 覆盖 1~2 个动作循环且不卡顿"
+  },
+  "sprite": {
+    "cellW": 512,
+    "cellH": 512,
+    "feetPx": 127,
+    "targetHeight": 235,
+    "ppu": 128,
+    "fps": 15,
+    "_why": "与臭企鹅 Idle1 基准一致：脚底距格底 127px、身高 235px、PPU 128、15fps"
+  },
+  "extract": {
+    "cols": 5,
+    "targetFrames": 20,
+    "watermarkRoi": [0.75, 0.875],
+    "chroma": "green",
+    "_why": "水印 roi 覆盖右下角；该区域内只保留与主体连通的像素，水印整片刷回幕布色。chroma 只是兜底默认值，真值以 job 指定 / chroma.py 的 chroma_for(角色) 为准——绿皮角色必须 blue"
+  }
+}

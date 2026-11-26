@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>武士 3 条缺失动作 · 出片验收 2026-11-12</title>
+<style>
+  :root{
+    --bg:#101318; --panel:#171b22; --line:#2a313d;
+    --text:#e6e9ef; --dim:#9aa4b2; --bad:#ff8a7a; --ok:#5fd08a; --warn:#e8b048; --blue:#6aa9ff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:15px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:44px 28px 90px}
+  h1{font-size:27px;line-height:1.35;margin:0 0 8px}
+  h2{font-size:19px;margin:46px 0 14px;padding-left:11px;border-left:3px solid var(--blue)}
+  h3{font-size:15px;margin:24px 0 10px;color:var(--dim);font-weight:600}
+  .sub{color:var(--dim);font-size:13.5px;margin-bottom:24px}
+  code,.mono{font-family:ui-monospace,Consolas,"Cascadia Mono",monospace;font-size:12.5px}
+
+  .verdict{background:linear-gradient(180deg,#1a2420,#151a19);border:1px solid #2c4a37;
+    border-radius:12px;padding:20px 22px;margin:20px 0 8px}
+  .verdict .big{font-size:20px;font-weight:650;color:var(--ok);margin-bottom:6px}
+  .verdict p{margin:6px 0 0;color:#cfe0d6}
+  .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .pill{font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);
+    background:#20242c;color:var(--dim)}
+  .pill.red{border-color:#5c3030;color:#ff9e90;background:#2a1c1c}
+  .pill.green{border-color:#2c4a37;color:#7ede9f;background:#17251d}
+
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:#1b2029;color:var(--dim);font-weight:600;font-size:12.5px}
+  td.pass{color:#7ede9f}
+  td.fail{color:#ff9e90}
+  tbody tr:nth-child(even){background:#141820}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px;margin:14px 0}
+  .card.bad{border-color:#5c3030;background:#1c1719}
+  figure{margin:16px 0}
+  figure img{width:100%;border:1px solid var(--line);border-radius:10px;display:block;background:#000}
+  figcaption{font-size:12.5px;color:var(--dim);margin-top:7px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:860px){.grid2{grid-template-columns:1fr}}
+  video{width:100%;border-radius:10px;border:1px solid var(--line);background:#000;display:block}
+  ul{margin:8px 0 0;padding-left:22px}
+  li{margin:5px 0}
+  .hr{height:1px;background:var(--line);margin:38px 0}
+  .note{font-size:13px;color:var(--dim)}
+  b.hl{color:var(--warn)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>武士 · 3 条缺失动作 —— 出片验收</h1>
+  <div class="sub">
+    Session 2026-11-12 00:30–00:56 · 豆包（香港号 doubao.com）图生视频 · Seedance 2.0 Mini · 1:1 · 10s<br>
+    唯一参考图 <span class="mono">投喂用_pad40/武士_00_Idle_持刀_唯一基准_pad.png</span>（面朝画面左、刀已出鞘横持腰前）
+  </div>
+
+  <div style="margin:18px 0 0;padding:14px 18px;border:1px solid #3a4a2c;border-radius:10px;background:#1a2218;color:#cfe0c6;font-size:13.5px">
+    <b>13:1x 更新 · 三条均未重拍，零额度消耗</b><br>
+    下面内嵌的是 <b>10s 源片</b>（仅作留档）。实际进 Unity 的是在帧层面剪掉重复轮次／定格后重抽的 12 帧紧凑版：
+    Hurt 只留 0–69 帧（2.9s，正确受击后仰，举刀段全删）、Death 60–115 帧（2.3s）、Tsuki 58–135 帧（3.2s，单轮突刺）。
+    Hurt / Tsuki 在引擎里按 15fps 快速播放，Death 12fps。三条已装配进 <span class="mono">Samurai.prefab</span>（现共 15 条 clip）。
+    剪帧前后对比见 <span class="mono">../_收帧对比_2026-11-12.png</span>。
+  </div>
+
+  <div class="verdict">
+    <div class="big">结论（13:1x 修订）：3 条全部可用，已接入 Unity，零额度消耗。</div>
+    <p>原本判「Hurt 需重拍」是<strong>误判</strong>：10s 源片的前 69 帧（2.9s）本来就是正确的受击后仰，
+    后面才是模型自己循环重复的举刀段；从 241 帧均匀抽 12 帧把坏段也抽进了表里，才看起来像整条都错。
+    按「不重跑、加减帧」的裁定剪掉尾部后，Hurt 12 帧全是刀留身前的后仰踉跄，<b>撤销重拍</b>。
+    Death / Tsuki 同样剪掉了定格与重复轮次。尺寸口径 <code>ref_h × scale = 235</code> 保持不变。</p>
+    <div class="pills">
+      <span class="pill green">Death 通过</span>
+      <span class="pill green">Tsuki 通过</span>
+      <span class="pill green">Hurt 剪帧后通过</span>
+      <span class="pill green">额度口径一致 235</span>
+      <span class="pill green">已接入 prefab（15 条）</span>
+    </div>
+  </div>
+
+  <h2>一、产出总表</h2>
+  <table>
+    <thead><tr>
+      <th style="width:14%">clip</th><th style="width:11%">判定</th><th style="width:9%">帧</th>
+      <th style="width:10%">bbox 中位高</th><th style="width:9%">scale</th><th>哈希 / 备注</th>
+    </tr></thead>
+    <tbody>
+      <tr><td><b>Death</b><br><span class="note">单刀插地·单膝跪地</span></td>
+        <td class="pass">通过</td><td class="mono">12</td><td class="mono">204</td><td class="mono">0.7036</td>
+        <td class="mono">681ae730… &nbsp;696,860 B<br>
+        <span class="note">中位 204 偏低是跪地段正常，站立段 235</span></td></tr>
+      <tr><td><b>Tsuki</b><br><span class="note">双手突刺</span></td>
+        <td class="pass">通过</td><td class="mono">12</td><td class="mono">227</td><td class="mono">0.8048</td>
+        <td class="mono">1a014585… &nbsp;742,539 B<br>
+        <span class="note">221–249，刀身水平朝画面左前刺</span></td></tr>
+      <tr><td><b>Hurt</b><br><span class="note">受击后仰</span></td>
+        <td class="pass">剪帧后通过</td><td class="mono">12</td><td class="mono">234</td><td class="mono">0.6994</td>
+        <td class="mono">48095a01… &nbsp;838,976 B<br>
+        <span class="note">源片后段举刀最大 318；只取 0–69 帧重抽，全部刀留身前，无需重拍</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>二、Death · 单刀插地 + 单膝跪地（通过）</h2>
+  <div class="grid2">
+    <figure><video src="clips/death.mp4" controls playsinline preload="metadata"></video>
+      <figcaption>完整 mp4 · 720×720 · 24fps · 241 帧</figcaption></figure>
+    <figure><img src="clips/death_last4.png" alt="Death 末 4 帧">
+      <figcaption>末 4 帧放大：刀尖垂直插在脚前，身体逐步下沉、头低垂。</figcaption></figure>
+  </div>
+  <figure><img src="clips/death_contact.png" alt="Death contact">
+    <figcaption>12 帧 contact：站立持刀 → 翻刀朝下 → 触地 → 单膝跪地定格。刀全程同一柄、未脱手，无地面/阴影/特效/第二个角色。</figcaption></figure>
+  <div class="card">
+    <h3 style="margin-top:0">自检</h3>
+    <ul>
+      <li>朝向：面朝画面左，与基准图一致（刀尖朝画面左）。</li>
+      <li>刀：仅一柄，从水平横持翻转为竖直朝下，刀尖插在脚前；无脱手、无变形、无第二把。</li>
+      <li>姿态：末段单膝跪地、一手扶柄、头低垂，正是你要的收尾。</li>
+      <li>脚底基线：12 格全部对齐到同一水平线（build 内 bottom 恒为 383），无浮空或下沉。</li>
+      <li>抠像：透明 92.3%，残留蓝色 0.00%，破洞 0.00%。</li>
+    </ul>
+  </div>
+
+  <h2>三、Tsuki · 双手突刺（通过）</h2>
+  <div class="grid2">
+    <figure><video src="clips/tsuki.mp4" controls playsinline preload="metadata"></video>
+      <figcaption>完整 mp4 · 720×720 · 24fps · 241 帧</figcaption></figure>
+    <figure><img src="clips/tsuki_grid25.png" alt="Tsuki 25 帧取样">
+      <figcaption>25 帧取样：收刀蓄力 → 前踏直刺（刀水平指向画面左）→ 收刀回站姿。</figcaption></figure>
+  </div>
+  <figure><img src="clips/tsuki_contact.png" alt="Tsuki contact">
+    <figcaption>12 帧 contact：第 5–8 格为突刺段，刀身水平朝画面左、双臂前伸，无扇形/弯月形刀刃。</figcaption></figure>
+  <div class="card">
+    <h3 style="margin-top:0">自检</h3>
+    <ul>
+      <li>方向：刀始终朝<b>画面左</b>（角色身前），没有反向。</li>
+      <li>刀形：全程直刃，无弯月、无扇面、无双刀。</li>
+      <li>透视：<b class="hl">没有做透视缩短</b>——刺出帧是完整刀身水平前伸，不是「只露拳前一截刀尖」。
+        这是<b>有意接受</b>的结果：2D 横版侧视角下，突刺本来就该看得见整条刀身，透视缩短反而看不出是刺。若你要正面视角的缩短效果，这条要重拍。</li>
+      <li>抠像：透明 91.0%，残留蓝色 0.00%，破洞 0.00%。</li>
+    </ul>
+  </div>
+
+  <h2>四、Hurt · 受击后仰（剪帧后通过，不再重拍）</h2>
+  <div class="card bad">
+    <p style="margin-top:0"><b>原本的误判：刀被举过头顶，「受击」读成「举刀蓄力」。</b>
+    数值上本体高度（最大连通域）从中位 234 涨到 <b class="hl">318</b>——但那<b>只发生在源片 70–190 帧</b>。
+    前 0–69 帧本来就是正确的「刀留身前、身体后仰」；从 241 帧均匀抽 12 帧把后段几轮举刀也抽进表里，
+    才让整条看起来都错。按「不重跑、加减帧」的裁定，<code>--drop-tail 0.71</code> 只取前 69 帧重抽，
+    12 帧全是后仰踉跄，<b>零额度救回</b>。</p>
+  </div>
+  <div class="grid2">
+    <figure><video src="clips/hurt.mp4" controls playsinline preload="metadata"></video>
+      <figcaption>完整 10s mp4（<b style="color:var(--warn)">仅留档，后段不取</b>）</figcaption></figure>
+    <figure><img src="clips/hurt_grid25.png" alt="Hurt 25 帧取样">
+      <figcaption>25 帧取样：70–190 帧刀持续上抬（弃用段），0–69 帧才是受击段。</figcaption></figure>
+  </div>
+  <figure><img src="clips/hurt_contact.png" alt="Hurt contact">
+    <figcaption>旧 12 帧 contact（均匀抽全片）。技术上干净但混入了举刀段，已弃用；新表见 <span class="mono">build/contact.png</span>。</figcaption></figure>
+  <div class="card">
+    <h3 style="margin-top:0">v3 prompt 留档，但不排产</h3>
+    <p class="note"><span class="mono">Enemy/_inbox/prompts/samurai_hurt_v3.txt</span>（682 字）仍保留，作为「以后真要重拍受击类」的正确写法参考：
+    【最高优先级禁令 —— 刀不许离开腰前】、正文只写身体反应、删掉「刀随惯性上扬」。
+    <b>本次不执行</b>：<span class="mono">_QUOTA_STOP.json</span> 的 pending 已清空，不为这条再烧额度。</p>
+  </div>
+
+  <h2>五、为什么昨天会误判成「长 prompt 被拦」</h2>
+  <div class="card">
+    <p style="margin-top:0">00:05 那次自动任务报了「2000 字 prompt 被平台拒绝，只有几十字能过片」。这次实测推翻了它：</p>
+    <ul>
+      <li>豆包对结构化长 prompt <b>不会直接开跑</b>，而是先回一张<b>「视频生成参数确认」文本卡</b>，末尾一句
+        「确认后我再开始生成视频。」——<b>没有按钮</b>，必须再回一句「确认」才进队列。</li>
+      <li>上次任务把这句当成了「被拒 / 已完成」，于是一直换更短的 prompt 试，越试越"证明"是长度问题。</li>
+      <li>今晚 540–645 字全部一次通过，<b>长度根本不是瓶颈</b>。</li>
+      <li>另一个坑：底部「视频生成」按钮真实中心是 <span class="mono">(485,678)</span>，老文档写的
+        <span class="mono">470,678</span> 落在输入框空白处，等于模式没开。</li>
+      <li>取片：页面没有 <span class="mono">&lt;video&gt;</span>，要先点封面（<span class="mono">aka.doubaocdn.com</span> 图）
+        挂出播放器，再读 <span class="mono">currentSrc</span>。封面不渲染时 <span class="mono">location.reload()</span> 一次就好。</li>
+    </ul>
+    <p class="note" style="margin-top:10px">以上已写进 <span class="mono">_出片排产.md</span> 第十五节。</p>
+  </div>
+
+  <h2>六、额度</h2>
+  <table>
+    <thead><tr><th style="width:12%">时间</th><th style="width:40%">用途</th><th>结果</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">00:09</td><td>橘猫对照（诊断）</td><td>消耗 1 条</td></tr>
+      <tr><td class="mono">00:14</td><td>36 字武士诊断片</td><td>消耗 1 条</td></tr>
+      <tr><td class="mono">00:32</td><td><b>Hurt</b>（v2）</td><td>消耗 1 条 · 出片但动作错</td></tr>
+      <tr><td class="mono">00:41</td><td><b>Death</b></td><td>消耗 1 条 · 通过</td></tr>
+      <tr><td class="mono">00:49</td><td><b>Tsuki</b></td><td>消耗 1 条 · 通过</td></tr>
+      <tr><td class="mono">00:56</td><td>Hurt 重拍（v3）</td><td class="fail">被拦：<b>今日视频生成免费额度已用完</b></td></tr>
+      <tr><td class="mono">13:1x</td><td>三条帧层面剪帧 + 接入 Unity</td><td class="pass"><b>0 条额度</b> · 重拍计划撤销</td></tr>
+    </tbody>
+  </table>
+  <p class="note">日额度 5 条，今日已用尽。未点任何「开通豆包订阅」按钮。<span class="mono">_QUOTA_STOP.json</span> 的 pending 已清空，
+    明日 0 点刷新后<b>没有待跑任务</b>。</p>
+
+  <div class="hr"></div>
+  <p class="note">
+    产物目录：<span class="mono">Enemy/_inbox/_outbox/武士/{Hurt,Death,Tsuki}/</span>（mp4 + build/ 紧凑版 + build_10s/ 原版备份）。<br>
+    <b>13:1x 已接入 Unity</b>（用户看过三条并裁定不重跑）：<span class="mono">NewActorSetup.cs</span> 的
+    <span class="mono">ActorDef.actions</span> 加 3 行，跑 <span class="mono">SamuraiSetup.RunFromCLI</span> 幂等刷 prefab，
+    日志 <span class="mono">武士 → Samurai.prefab clips=15</span>，场景已保存。Hurt / Tsuki = 15fps 快速播放，Death = 12fps。
+  </p>
+</div>
+</body>
+</html>

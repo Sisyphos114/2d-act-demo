@@ -1,0 +1,72 @@
+[
+ {
+  "char": "石像魔",
+  "action": "Idle",
+  "ref": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/_greenscreen/ref_pad/11_石像魔_近战_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/prompts/w1_11_idle.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "green"
+ },
+ {
+  "char": "石像魔",
+  "action": "Walk",
+  "ref": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/_greenscreen/ref_pad/11_石像魔_近战_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/prompts/w1_11_walk.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "green"
+ },
+ {
+  "char": "石像魔",
+  "action": "Run",
+  "ref": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/_greenscreen/ref_pad/11_石像魔_近战_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/prompts/w1_11_run.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "green"
+ },
+ {
+  "char": "石像魔",
+  "action": "Jump",
+  "ref": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/_greenscreen/ref_pad/11_石像魔_近战_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/prompts/w1_11_jump.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "green"
+ },
+ {
+  "char": "石像魔",
+  "action": "Attack",
+  "ref": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/_greenscreen/ref_pad/11_石像魔_近战_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/prompts/w1_11_attack.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "green"
+ },
+ {
+  "char": "石像魔",
+  "action": "Hurt",
+  "ref": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/_greenscreen/ref_pad/11_石像魔_近战_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/prompts/w1_11_hurt.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "green"
+ },
+ {
+  "char": "石像魔",
+  "action": "Death",
+  "ref": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/_greenscreen/ref_pad/11_石像魔_近战_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo\\Enemy/_inbox/prompts/w1_11_death.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "green"
+ }
+]

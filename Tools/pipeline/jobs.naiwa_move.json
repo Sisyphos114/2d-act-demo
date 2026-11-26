@@ -1,0 +1,32 @@
+[
+ {
+  "char": "奶蛙",
+  "action": "Walk",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/豆包Seedance参考图/投喂用_pad40/奶蛙_01_Idle_S_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/naiwa_walk.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "blue"
+ },
+ {
+  "char": "奶蛙",
+  "action": "Run",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/豆包Seedance参考图/投喂用_pad40/奶蛙_01_Idle_S_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/naiwa_run.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "blue"
+ },
+ {
+  "char": "奶蛙",
+  "action": "Jump",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/豆包Seedance参考图/投喂用_pad40/奶蛙_01_Idle_S_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/naiwa_jump.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "blue"
+ }
+]

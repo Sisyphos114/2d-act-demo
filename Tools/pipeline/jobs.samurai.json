@@ -1,0 +1,134 @@
+[
+ {
+  "char": "武士",
+  "action": "Idle",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/武士/精灵图_用户制作/投喂用_pad40/武士_00_Idle_持刀_唯一基准_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/samurai_idle.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "blue",
+  "tier": "S"
+ },
+ {
+  "char": "武士",
+  "action": "ParryGuard",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/武士/精灵图_用户制作/投喂用_pad40/武士_00_Idle_持刀_唯一基准_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/samurai_parryguard.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "blue",
+  "tier": "M"
+ },
+ {
+  "char": "武士",
+  "action": "ParryCounter",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/武士/精灵图_用户制作/投喂用_pad40/武士_00_Idle_持刀_唯一基准_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/samurai_parrycounter.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "blue",
+  "tier": "M"
+ },
+ {
+  "char": "武士",
+  "action": "Walk",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/武士/精灵图_用户制作/投喂用_pad40/武士_00_Idle_持刀_唯一基准_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/samurai_walk.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "blue",
+  "tier": "S"
+ },
+ {
+  "char": "武士",
+  "action": "Run",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/武士/精灵图_用户制作/投喂用_pad40/武士_00_Idle_持刀_唯一基准_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/samurai_run.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "blue",
+  "tier": "S"
+ },
+ {
+  "char": "武士",
+  "action": "Jump",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/武士/精灵图_用户制作/投喂用_pad40/武士_00_Idle_持刀_唯一基准_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/samurai_jump.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "blue",
+  "tier": "M"
+ },
+ {
+  "char": "武士",
+  "action": "Fall",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/武士/精灵图_用户制作/投喂用_pad40/武士_00_Idle_持刀_唯一基准_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/samurai_fall.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "blue",
+  "tier": "M"
+ },
+ {
+  "char": "武士",
+  "action": "Landing",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/武士/精灵图_用户制作/投喂用_pad40/武士_00_Idle_持刀_唯一基准_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/samurai_landing.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "blue",
+  "tier": "S"
+ },
+ {
+  "char": "武士",
+  "action": "LightA",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/武士/精灵图_用户制作/投喂用_pad40/武士_00_Idle_持刀_唯一基准_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/samurai_lighta.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "blue",
+  "tier": "M"
+ },
+ {
+  "char": "武士",
+  "action": "LightB",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/武士/精灵图_用户制作/投喂用_pad40/武士_00_Idle_持刀_唯一基准_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/samurai_lightb.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "blue",
+  "tier": "M"
+ },
+ {
+  "char": "武士",
+  "action": "LightC",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/武士/精灵图_用户制作/投喂用_pad40/武士_00_Idle_持刀_唯一基准_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/samurai_lightc.txt",
+  "sec": 5,
+  "cols": 5,
+  "frames": 16,
+  "chroma": "blue",
+  "tier": "M"
+ },
+ {
+  "char": "武士",
+  "action": "Heavy",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/武士/精灵图_用户制作/投喂用_pad40/武士_00_Idle_持刀_唯一基准_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/samurai_heavy.txt",
+  "sec": 5,
+  "cols": 5,
+  "frames": 16,
+  "chroma": "blue",
+  "tier": "M"
+ }
+]

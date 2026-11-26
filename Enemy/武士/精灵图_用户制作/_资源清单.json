@@ -1,0 +1,613 @@
+{
+ "chroma": "blue",
+ "source": "clipboard-2026-11-09T13-44-20-506Z-21b609d8.jpg",
+ "frames": [
+  {
+   "stem": "Idle_01",
+   "file": "武士_Idle_01.png",
+   "fx": false,
+   "note": "Idle 待机",
+   "bbox": [
+    41,
+    76,
+    181,
+    263
+   ],
+   "fg_h": 188,
+   "fg_w": 141,
+   "pure_ratio": 0.5156
+  },
+  {
+   "stem": "Walk_01",
+   "file": "武士_Walk_01.png",
+   "fx": false,
+   "note": "Walk 1",
+   "bbox": [
+    302,
+    85,
+    410,
+    262
+   ],
+   "fg_h": 178,
+   "fg_w": 108,
+   "pure_ratio": 0.4535
+  },
+  {
+   "stem": "Walk_02",
+   "file": "武士_Walk_02.png",
+   "fx": false,
+   "note": "Walk 2",
+   "bbox": [
+    434,
+    85,
+    542,
+    262
+   ],
+   "fg_h": 178,
+   "fg_w": 108,
+   "pure_ratio": 0.4591
+  },
+  {
+   "stem": "Walk_03",
+   "file": "武士_Walk_03.png",
+   "fx": false,
+   "note": "Walk 3",
+   "bbox": [
+    567,
+    86,
+    673,
+    262
+   ],
+   "fg_h": 177,
+   "fg_w": 106,
+   "pure_ratio": 0.465
+  },
+  {
+   "stem": "Walk_04",
+   "file": "武士_Walk_04.png",
+   "fx": false,
+   "note": "Walk 4",
+   "bbox": [
+    698,
+    86,
+    802,
+    262
+   ],
+   "fg_h": 177,
+   "fg_w": 104,
+   "pure_ratio": 0.4551
+  },
+  {
+   "stem": "Run_01",
+   "file": "武士_Run_01.png",
+   "fx": false,
+   "note": "Run 1",
+   "bbox": [
+    893,
+    89,
+    1040,
+    259
+   ],
+   "fg_h": 170,
+   "fg_w": 147,
+   "pure_ratio": 0.5526
+  },
+  {
+   "stem": "Run_02",
+   "file": "武士_Run_02.png",
+   "fx": false,
+   "note": "Run 2",
+   "bbox": [
+    1050,
+    90,
+    1188,
+    261
+   ],
+   "fg_h": 172,
+   "fg_w": 138,
+   "pure_ratio": 0.5847
+  },
+  {
+   "stem": "Run_03",
+   "file": "武士_Run_03.png",
+   "fx": false,
+   "note": "Run 3",
+   "bbox": [
+    1200,
+    85,
+    1342,
+    259
+   ],
+   "fg_h": 175,
+   "fg_w": 143,
+   "pure_ratio": 0.5653
+  },
+  {
+   "stem": "Run_04",
+   "file": "武士_Run_04.png",
+   "fx": false,
+   "note": "Run 4",
+   "bbox": [
+    1351,
+    85,
+    1490,
+    261
+   ],
+   "fg_h": 176,
+   "fg_w": 138,
+   "pure_ratio": 0.5814
+  },
+  {
+   "stem": "Jump_01",
+   "file": "武士_Jump_01.png",
+   "fx": false,
+   "note": "Jump 1 下蹲",
+   "bbox": [
+    38,
+    437,
+    154,
+    583
+   ],
+   "fg_h": 146,
+   "fg_w": 116,
+   "pure_ratio": 0.4684
+  },
+  {
+   "stem": "Jump_02",
+   "file": "武士_Jump_02.png",
+   "fx": false,
+   "note": "Jump 2 起跳",
+   "bbox": [
+    166,
+    390,
+    296,
+    561
+   ],
+   "fg_h": 171,
+   "fg_w": 130,
+   "pure_ratio": 0.5941
+  },
+  {
+   "stem": "Jump_03",
+   "file": "武士_Jump_03.png",
+   "fx": false,
+   "note": "Jump 3 最高点",
+   "bbox": [
+    307,
+    348,
+    445,
+    508
+   ],
+   "fg_h": 161,
+   "fg_w": 139,
+   "pure_ratio": 0.5864
+  },
+  {
+   "stem": "Jump_04",
+   "file": "武士_Jump_04.png",
+   "fx": false,
+   "note": "Jump 4 下落",
+   "bbox": [
+    449,
+    394,
+    575,
+    560
+   ],
+   "fg_h": 167,
+   "fg_w": 126,
+   "pure_ratio": 0.5665
+  },
+  {
+   "stem": "Fall_01",
+   "file": "武士_Fall_01.png",
+   "fx": false,
+   "note": "Fall 1",
+   "bbox": [
+    640,
+    420,
+    764,
+    582
+   ],
+   "fg_h": 163,
+   "fg_w": 123,
+   "pure_ratio": 0.5463
+  },
+  {
+   "stem": "Fall_02",
+   "file": "武士_Fall_02.png",
+   "fx": false,
+   "note": "Fall 2",
+   "bbox": [
+    778,
+    425,
+    900,
+    582
+   ],
+   "fg_h": 158,
+   "fg_w": 123,
+   "pure_ratio": 0.5415
+  },
+  {
+   "stem": "Fall_03",
+   "file": "武士_Fall_03.png",
+   "fx": false,
+   "note": "Fall 3",
+   "bbox": [
+    915,
+    428,
+    1037,
+    582
+   ],
+   "fg_h": 155,
+   "fg_w": 123,
+   "pure_ratio": 0.5346
+  },
+  {
+   "stem": "Landing_01",
+   "file": "武士_Landing_01_含光效_禁止投喂.png",
+   "fx": true,
+   "note": "Landing 1 触地（带落地烟）",
+   "bbox": [
+    1084,
+    431,
+    1207,
+    580
+   ],
+   "fg_h": 148,
+   "fg_w": 123,
+   "pure_ratio": 0.5087
+  },
+  {
+   "stem": "Landing_02",
+   "file": "武士_Landing_02_含光效_禁止投喂.png",
+   "fx": true,
+   "note": "Landing 2 缓冲（带落地烟）",
+   "bbox": [
+    1220,
+    447,
+    1353,
+    580
+   ],
+   "fg_h": 134,
+   "fg_w": 132,
+   "pure_ratio": 0.4708
+  },
+  {
+   "stem": "Landing_03",
+   "file": "武士_Landing_03_含光效_禁止投喂.png",
+   "fx": true,
+   "note": "Landing 3 起身（带落地烟）",
+   "bbox": [
+    1368,
+    433,
+    1485,
+    580
+   ],
+   "fg_h": 147,
+   "fg_w": 116,
+   "pure_ratio": 0.447
+  },
+  {
+   "stem": "LightA_01",
+   "file": "武士_LightA_01.png",
+   "fx": false,
+   "note": "一段·横斩 起手",
+   "bbox": [
+    26,
+    732,
+    139,
+    893
+   ],
+   "fg_h": 162,
+   "fg_w": 114,
+   "pure_ratio": 0.4614
+  },
+  {
+   "stem": "LightA_02",
+   "file": "武士_LightA_02_含光效_禁止投喂.png",
+   "fx": true,
+   "note": "一段·横斩 命中（带月牙刀光）",
+   "bbox": [
+    150,
+    733,
+    339,
+    893
+   ],
+   "fg_h": 161,
+   "fg_w": 189,
+   "pure_ratio": 0.5832
+  },
+  {
+   "stem": "LightB_01",
+   "file": "武士_LightB_01.png",
+   "fx": false,
+   "note": "二段·上挑 起手",
+   "bbox": [
+    347,
+    715,
+    462,
+    893
+   ],
+   "fg_h": 178,
+   "fg_w": 115,
+   "pure_ratio": 0.4655
+  },
+  {
+   "stem": "LightB_02",
+   "file": "武士_LightB_02_含光效_禁止投喂.png",
+   "fx": true,
+   "note": "二段·上挑 命中（带上挑光）",
+   "bbox": [
+    485,
+    677,
+    639,
+    893
+   ],
+   "fg_h": 216,
+   "fg_w": 153,
+   "pure_ratio": 0.6043
+  },
+  {
+   "stem": "LightC_01",
+   "file": "武士_LightC_01_含光效_禁止投喂.png",
+   "fx": true,
+   "note": "三段·下劈 命中（带大幅斩击光）",
+   "bbox": [
+    651,
+    733,
+    937,
+    895
+   ],
+   "fg_h": 161,
+   "fg_w": 285,
+   "pure_ratio": 0.629
+  },
+  {
+   "stem": "Heavy_01",
+   "file": "武士_Heavy_01.png",
+   "fx": false,
+   "note": "蓄力斩 蓄力1",
+   "bbox": [
+    991,
+    768,
+    1119,
+    911
+   ],
+   "fg_h": 144,
+   "fg_w": 127,
+   "pure_ratio": 0.4751
+  },
+  {
+   "stem": "Heavy_02",
+   "file": "武士_Heavy_02.png",
+   "fx": false,
+   "note": "蓄力斩 蓄力2",
+   "bbox": [
+    1132,
+    739,
+    1252,
+    911
+   ],
+   "fg_h": 171,
+   "fg_w": 121,
+   "pure_ratio": 0.4783
+  },
+  {
+   "stem": "Heavy_03",
+   "file": "武士_Heavy_03_含光效_禁止投喂.png",
+   "fx": true,
+   "note": "蓄力斩 斩出（带大幅光效）",
+   "bbox": [
+    1271,
+    740,
+    1513,
+    911
+   ],
+   "fg_h": 168,
+   "fg_w": 243,
+   "pure_ratio": 0.4569
+  }
+ ],
+ "refs": [
+  {
+   "name": "01_Idle",
+   "stem": "Idle_01",
+   "action": "Idle",
+   "tier": "S",
+   "sec": 4,
+   "frames": 12,
+   "pad": "E:\\Unity\\Project\\2D ACT Demo\\Enemy\\武士\\精灵图_用户制作\\投喂用_pad40\\武士_01_Idle_S_pad.png",
+   "file": "武士_01_Idle_S_pad.png",
+   "size": 1024,
+   "char_w": 307,
+   "char_h": 409,
+   "h_ratio": 0.399,
+   "foot_y": 902,
+   "chroma": "blue",
+   "from_src": [
+    307,
+    409
+   ]
+  },
+  {
+   "name": "02_Walk",
+   "stem": "Walk_01",
+   "action": "Walk",
+   "tier": "S",
+   "sec": 4,
+   "frames": 12,
+   "pad": "E:\\Unity\\Project\\2D ACT Demo\\Enemy\\武士\\精灵图_用户制作\\投喂用_pad40\\武士_02_Walk_S_pad.png",
+   "file": "武士_02_Walk_S_pad.png",
+   "size": 1024,
+   "char_w": 248,
+   "char_h": 409,
+   "h_ratio": 0.399,
+   "foot_y": 902,
+   "chroma": "blue",
+   "from_src": [
+    248,
+    409
+   ]
+  },
+  {
+   "name": "03_Run",
+   "stem": "Run_01",
+   "action": "Run",
+   "tier": "S",
+   "sec": 4,
+   "frames": 12,
+   "pad": "E:\\Unity\\Project\\2D ACT Demo\\Enemy\\武士\\精灵图_用户制作\\投喂用_pad40\\武士_03_Run_S_pad.png",
+   "file": "武士_03_Run_S_pad.png",
+   "size": 1024,
+   "char_w": 354,
+   "char_h": 409,
+   "h_ratio": 0.399,
+   "foot_y": 902,
+   "chroma": "blue",
+   "from_src": [
+    354,
+    409
+   ]
+  },
+  {
+   "name": "04_Jump",
+   "stem": "Jump_01",
+   "action": "Jump",
+   "tier": "M",
+   "sec": 4,
+   "frames": 12,
+   "pad": "E:\\Unity\\Project\\2D ACT Demo\\Enemy\\武士\\精灵图_用户制作\\投喂用_pad40\\武士_04_Jump_M_pad.png",
+   "file": "武士_04_Jump_M_pad.png",
+   "size": 1024,
+   "char_w": 325,
+   "char_h": 409,
+   "h_ratio": 0.399,
+   "foot_y": 902,
+   "chroma": "blue",
+   "from_src": [
+    325,
+    409
+   ]
+  },
+  {
+   "name": "05_Fall",
+   "stem": "Fall_01",
+   "action": "Fall",
+   "tier": "M",
+   "sec": 4,
+   "frames": 12,
+   "pad": "E:\\Unity\\Project\\2D ACT Demo\\Enemy\\武士\\精灵图_用户制作\\投喂用_pad40\\武士_05_Fall_M_pad.png",
+   "file": "武士_05_Fall_M_pad.png",
+   "size": 1024,
+   "char_w": 309,
+   "char_h": 409,
+   "h_ratio": 0.399,
+   "foot_y": 902,
+   "chroma": "blue",
+   "from_src": [
+    309,
+    409
+   ]
+  },
+  {
+   "name": "06_Landing",
+   "stem": "Idle_01",
+   "action": "Landing",
+   "tier": "S",
+   "sec": 4,
+   "frames": 12,
+   "pad": "E:\\Unity\\Project\\2D ACT Demo\\Enemy\\武士\\精灵图_用户制作\\投喂用_pad40\\武士_06_Landing_S_pad.png",
+   "file": "武士_06_Landing_S_pad.png",
+   "size": 1024,
+   "char_w": 307,
+   "char_h": 409,
+   "h_ratio": 0.399,
+   "foot_y": 902,
+   "chroma": "blue",
+   "from_src": [
+    307,
+    409
+   ]
+  },
+  {
+   "name": "07_LightA",
+   "stem": "LightA_01",
+   "action": "LightA",
+   "tier": "M",
+   "sec": 4,
+   "frames": 12,
+   "pad": "E:\\Unity\\Project\\2D ACT Demo\\Enemy\\武士\\精灵图_用户制作\\投喂用_pad40\\武士_07_LightA_M_pad.png",
+   "file": "武士_07_LightA_M_pad.png",
+   "size": 1024,
+   "char_w": 288,
+   "char_h": 409,
+   "h_ratio": 0.399,
+   "foot_y": 902,
+   "chroma": "blue",
+   "from_src": [
+    288,
+    409
+   ]
+  },
+  {
+   "name": "08_LightB",
+   "stem": "LightB_01",
+   "action": "LightB",
+   "tier": "M",
+   "sec": 4,
+   "frames": 12,
+   "pad": "E:\\Unity\\Project\\2D ACT Demo\\Enemy\\武士\\精灵图_用户制作\\投喂用_pad40\\武士_08_LightB_M_pad.png",
+   "file": "武士_08_LightB_M_pad.png",
+   "size": 1024,
+   "char_w": 264,
+   "char_h": 409,
+   "h_ratio": 0.399,
+   "foot_y": 902,
+   "chroma": "blue",
+   "from_src": [
+    264,
+    409
+   ]
+  },
+  {
+   "name": "09_LightC",
+   "stem": "Idle_01",
+   "action": "LightC",
+   "tier": "M",
+   "sec": 5,
+   "frames": 16,
+   "pad": "E:\\Unity\\Project\\2D ACT Demo\\Enemy\\武士\\精灵图_用户制作\\投喂用_pad40\\武士_09_LightC_M_pad.png",
+   "file": "武士_09_LightC_M_pad.png",
+   "size": 1024,
+   "char_w": 307,
+   "char_h": 409,
+   "h_ratio": 0.399,
+   "foot_y": 902,
+   "chroma": "blue",
+   "from_src": [
+    307,
+    409
+   ]
+  },
+  {
+   "name": "10_Heavy",
+   "stem": "Heavy_01",
+   "action": "Heavy",
+   "tier": "M",
+   "sec": 5,
+   "frames": 16,
+   "pad": "E:\\Unity\\Project\\2D ACT Demo\\Enemy\\武士\\精灵图_用户制作\\投喂用_pad40\\武士_10_Heavy_M_pad.png",
+   "file": "武士_10_Heavy_M_pad.png",
+   "size": 1024,
+   "char_w": 361,
+   "char_h": 409,
+   "h_ratio": 0.399,
+   "foot_y": 902,
+   "chroma": "blue",
+   "from_src": [
+    361,
+    409
+   ]
+  }
+ ]
+}

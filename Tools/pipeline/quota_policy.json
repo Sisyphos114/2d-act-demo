@@ -1,0 +1,29 @@
+{
+  "dailyCap": 5,
+  "stopOnPaidGate": true,
+  "note": "每晚最多新生成几条视频（抽帧切片、装配不计入）。豆包 AI 创作入口的每日免费额度 0 点刷新。⚠️ 付费闸门没弹 ≠ 还有额度，见 2026-11-09 的静默耗尽记录。",
+  "calibrationHint": "连续 3 天日志里 blocked=false 且 generated==dailyCap 且后续条目全部真实成功，才把 dailyCap +1；一旦 blocked=true 或出现静默失败，立刻回调到上一天的实际成功生成数。",
+  "logFile": "Enemy/_outbox/_quota_log.json",
+  "lastModifiedBy": "user-2026-11-09",
+  "lastModifiedAt": "2026-11-09",
+  "paidCreditsAuthorization": {
+    "date": "2026-11-11",
+    "by": "user",
+    "scope": "武士剩余 6 条 clip（Fall/Landing/LightA/LightB/LightC/Heavy）补跑批次",
+    "note": "用户明确授权「可以消耗我的豆包积分额度进行生成不用它本身每天自带的免费额度」。侦察结论：AI 创作视频入口没有独立的积分开关，只有每日免费额度耗尽后才弹付费/积分确认。落地方式：本轮用 --max 6 覆盖 dailyCap=5，且 batch.py / _gen_ai.py 必须显式传 --paid-credits 才允许点确认继续。默认硬规则「绝不点确认」保持不变，其他批次不受此授权影响。",
+    "defaultRuleStillApplies": true
+  },
+  "history": [
+    { "date": "2026-10-18", "dailyCap": 2, "note": "首夜，保守试水，实际 2 条全部成功" },
+    { "date": "2026-10-19", "dailyCap": 8, "note": "用户反馈额度远未用完，上调至 8（未经实测）" },
+    { "date": "2026-10-19", "dailyCap": 5, "note": "实测结果：10-19 当天成功 5 条（00:00 的 Walk/Attack + 白天的 Hurt/Death/掠夺者Walk），第 6 条被付费闸门拦下。8 是虚高，回调到 5。注：若白天又手动跑了，当日配额会提前用尽" },
+    { "date": "2026-11-09", "dailyCap": 5, "note": "误判撤回：当日日志 generated=6/cap=5 且 blockedByPaidGate=false，一度据此上调到 7 并续跑。结果后续 3 条全部失败（Walk 等待出片超时、Jump prompt 写入失败、ParryGuard 被中断），唯一看似成功的 Run 经 SHA256 比对发现是 Idle 旧视频（假成功）。用户确认当日额度已用完。结论：**付费闸门没弹不代表还有额度**，豆包可能是静默耗尽 —— 表现为等待超时、prompt 写入失败、会话页捞回旧视频。已回调 dailyCap=5，收紧 calibrationHint，改为「后续条目全部真实成功」才允许上调。等 0 点额度刷新后再跑。" },
+    { "date": "2026-11-11", "dailyCap": 5, "note": "用户主动解禁积分：12:40 明确授权消耗豆包积分补跑剩余 6 条，不再被每日 5 条免费额度卡住。dailyCap=5 作为默认值保留（不改长期策略），本轮由命令行 --max 6 显式覆盖；付费确认仅在显式 --paid-credits 下点继续。新增 PAID_RE 覆盖「积分」文案，防止静默耗尽漏判。" }
+  ],
+  "measuredFreeQuota": {
+    "date": "2026-10-19",
+    "successful": 5,
+    "blockedOnAttempt": 6,
+    "conclusion": "每日免费视频额度约 5 条（Seedance 2.0 Fast / 5s / 1:1），第 6 条起弹付费确认"
+  }
+}

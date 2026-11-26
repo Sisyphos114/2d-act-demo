@@ -1,0 +1,17 @@
+[
+ {
+  "char": "史莱姆",
+  "action": "AttackHop",
+  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/_greenscreen/ref_pad/05_小型史莱姆_p1_pad.png",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/slime_attack_hop.txt",
+  "sec": 4,
+  "cols": 4,
+  "frames": 12,
+  "chroma": "green",
+  "feet_px": 184,
+  "target_height": 130,
+  "ref_height": 284,
+  "preserve_airborne": true,
+  "_note": "2026-11-14 用户：史莱姆不能只是靠近+闪光就攻击，要真的跳起来撞向人。绿幕（已开拍锁幕，蓝史莱姆用绿幕）；唯一基准图沿用 05_小型史莱姆_p1_pad.png；feet_px 184 / target_height 130 / ref_height 284 与现有 4 条表 build.json 完全一致。preserve_airborne 保留画面内腾空，Unity 侧攻击期关物理弹跳。"
+ }
+]

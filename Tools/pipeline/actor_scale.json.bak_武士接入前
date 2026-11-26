@@ -1,0 +1,221 @@
+{
+  "_说明": "体型统一配置。reference=主人公（scale 是它在 Unity 场景里的 localScale，必须填对）。体型由「传统种族设定」定档：roles.<名>.bodyType 取 presets 里的档位（small/medium/large/huge/boss），targetRatio 只在想越过档位手调时才填数字；两者都空 = 现状落在区间内就不动、越界拉回最近边界。tier = normal|elite 只做区间校验。改完跑 --sync 重算 scale，再用 Unity 菜单 `Tools/敌人/4 - 按头部统一体型（幂等）` 落地。",
+  "rule": {
+    "normal": [
+      0.8,
+      1.2
+    ],
+    "elite": [
+      1.0,
+      2.5
+    ]
+  },
+  "presets": {
+    "_说明": "small/medium 归 normal 档，large/huge/boss 归 elite 档。新角色先在这儿挑一档写进 bodyType，别直接拍数字。",
+    "small": 0.8,
+    "medium": 1.0,
+    "large": 1.15,
+    "huge": 1.6,
+    "boss": 2.5
+  },
+  "ppu": 128,
+  "reference": {
+    "name": "Hero",
+    "sheet": "Assets/Art/Hero/idle/IdleRight.png",
+    "cols": 5,
+    "headWpx": 91.3,
+    "heightPx": 246,
+    "scale": 1.19,
+    "_scaleNote": "主人公在场景中的 localScale（Hero 当前 1.19），改了就重跑 --sync",
+    "headHpx": 65.0,
+    "headSizePx": 77.0,
+    "frames": 42
+  },
+  "roles": {
+    "哥布林": {
+      "tier": "normal",
+      "bodyType": "small",
+      "sheet": "Assets/Art/Enemy/哥布林/IdleRight.png",
+      "cols": 5,
+      "targetRatio": null,
+      "currentScale": 0.6969,
+      "prefab": "Assets/Prefabs/Goblin.prefab",
+      "enabled": true,
+      "_设定": "传统小型魔物 → 0.8x",
+      "measured": {
+        "frames": 20,
+        "heightPx": 234,
+        "headWpx": 162.0,
+        "headHpx": 70.0,
+        "headSizePx": 106.5
+      },
+      "ratio": 1.162,
+      "ratioNow": 0.81,
+      "targetUsed": 0.8,
+      "targetSource": "设定:small",
+      "scale": 0.6884,
+      "bodyUnits": 1.26,
+      "headUnits": 0.57,
+      "warn": ""
+    },
+    "掠夺者": {
+      "tier": "elite",
+      "bodyType": "large",
+      "sheet": "Assets/Art/Enemy/掠夺者/IdleRight.png",
+      "cols": 5,
+      "targetRatio": null,
+      "currentScale": 1.0,
+      "prefab": "Assets/Prefabs/Raider.prefab",
+      "enabled": true,
+      "_设定": "兽人，中大型魔物 → 1.15x",
+      "measured": {
+        "frames": 20,
+        "heightPx": 235,
+        "headWpx": 133.7,
+        "headHpx": 70.0,
+        "headSizePx": 96.7
+      },
+      "scale": 1.0894,
+      "note": "贴图不存在（素材还没做出来），跳过",
+      "ratio": 1.056,
+      "ratioNow": 1.056,
+      "targetUsed": 1.15,
+      "targetSource": "设定:large",
+      "bodyUnits": 2.0,
+      "headUnits": 0.82,
+      "warn": "需要调整 scale"
+    },
+    "臭企鹅": {
+      "tier": "elite",
+      "bodyType": "large",
+      "sheet": "Assets/Art/Enemy/臭企鹅/Idle1Right.png",
+      "cols": 5,
+      "targetRatio": null,
+      "currentScale": 0.7,
+      "prefab": "Assets/Prefabs/PenguinBoss.prefab",
+      "enabled": true,
+      "_设定": "Boss（城镇首领）→ 中大型 1.15x 主人公脑袋；注意：localScale 由 PenguinNPC.baseScale 在运行时写入，所以这里的 scale 必须同步到 PenguinNPC.baseScale（菜单 Tools/敌人/11 会自动读）",
+      "measured": {
+        "frames": 50,
+        "heightPx": 246,
+        "headWpx": 117.0,
+        "headHpx": 98.0,
+        "headSizePx": 107.1
+      },
+      "ratio": 1.169,
+      "ratioNow": 0.818,
+      "targetUsed": 1.15,
+      "targetSource": "设定:large",
+      "scale": 0.9841,
+      "bodyUnits": 1.89,
+      "headUnits": 0.82,
+      "warn": "需要调整 scale",
+      "_注意": "老装饰用企鹅 NPC（SampleScene 里 3 只）仍是 baseScale 0.7（头 0.82x，属 normal 档），不进体型表"
+    },
+    "哥布林弓手": {
+      "tier": "normal",
+      "bodyType": "small",
+      "sheet": "Assets/Art/Enemy/哥布林弓手/IdleRight.png",
+      "cols": 5,
+      "targetRatio": null,
+      "currentScale": 1.0,
+      "prefab": "Assets/Prefabs/GoblinArcher.prefab",
+      "enabled": true,
+      "_设定": "哥布林类小型魔物 → 0.8x（与哥布林同档）；2026-10-21 新增远程敌人，素材出图后跑 --sync 重算",
+      "measured": {
+        "frames": 20,
+        "heightPx": 231,
+        "headWpx": 150.0,
+        "headHpx": 113.0,
+        "headSizePx": 130.2
+      },
+      "scale": 0.563,
+      "note": "贴图不存在（素材还没做出来），跳过",
+      "ratio": 1.421,
+      "ratioNow": 1.421,
+      "targetUsed": 0.8,
+      "targetSource": "设定:small",
+      "bodyUnits": 1.02,
+      "headUnits": 0.57,
+      "warn": "需要调整 scale"
+    },
+    "史莱姆": {
+      "tier": "normal",
+      "bodyType": "small",
+      "sheet": "Assets/Art/Enemy/史莱姆/Idle/spritesheet_1.png",
+      "cols": 3,
+      "targetRatio": null,
+      "currentScale": 1.0,
+      "prefab": "Assets/Prefabs/Slime.prefab",
+      "enabled": true,
+      "_设定": "最小型魔物（果冻状）→ 0.8x，与哥布林同档但视觉上更矮胖",
+      "measured": {
+        "frames": 6,
+        "heightPx": 134,
+        "headWpx": 90.3,
+        "headHpx": 40.0,
+        "headSizePx": 60.1
+      },
+      "ratio": 0.656,
+      "ratioNow": 0.656,
+      "targetUsed": 0.8,
+      "targetSource": "设定:small",
+      "scale": 1.2195,
+      "bodyUnits": 1.28,
+      "headUnits": 0.57,
+      "warn": "需要调整 scale"
+    },
+    "奶蛙": {
+      "tier": "elite",
+      "bodyType": "huge",
+      "sheet": "Assets/Art/Enemy/奶蛙/Idle/sheet_R.png",
+      "cols": 4,
+      "targetRatio": null,
+      "currentScale": 1.0,
+      "prefab": "Assets/Prefabs/Naiwa.prefab",
+      "enabled": true,
+      "_设定": "大型场地控制型魔物 → huge 1.60x；2026-11-09 用户反馈实机过小，由 small 0.8 升档。tier 转 elite（huge 属 elite 档），区间 1.0~2.5 只做校验（同批仅投弹手升 boss，奶蛙保持 huge 1.60x）",
+      "measured": {
+        "frames": 12,
+        "heightPx": 239,
+        "headWpx": 111.7,
+        "headHpx": 71.0,
+        "headSizePx": 89.0
+      },
+      "ratio": 0.972,
+      "ratioNow": 0.972,
+      "targetUsed": 1.6,
+      "targetSource": "设定:huge",
+      "scale": 1.6465,
+      "bodyUnits": 3.07,
+      "headUnits": 1.15,
+      "warn": "需要调整 scale"
+    },
+    "哥布林热气球投弹手": {
+      "tier": "elite",
+      "bodyType": "boss",
+      "sheet": "Assets/Art/Enemy/哥布林热气球投弹手/IdleHover/sheet_R.png",
+      "cols": 4,
+      "targetRatio": null,
+      "currentScale": 1.0,
+      "prefab": "Assets/Prefabs/Bomber.prefab",
+      "enabled": true,
+      "_设定": "含气球载具的首领级大型飞行单位 → boss 2.50x；2026-11-09 用户两轮反馈实机偏小：small 0.8 → huge 1.6 → boss 2.5。tier=elite，区间 1.0~2.5 只做校验。注意自动头测量把气球顶部算进头部区域",
+      "measured": {
+        "frames": 12,
+        "heightPx": 221,
+        "headWpx": 111.0,
+        "headHpx": 113.0,
+        "headSizePx": 112.0
+      },
+      "ratio": 1.222,
+      "ratioNow": 1.222,
+      "targetUsed": 2.5,
+      "targetSource": "设定:boss",
+      "scale": 2.0454,
+      "bodyUnits": 3.53,
+      "headUnits": 1.79,
+      "warn": "需要调整 scale"
+    }
+  }
+}
