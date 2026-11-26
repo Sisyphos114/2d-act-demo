@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e79ebb1104a9be24fbc119ff84d8f53f, type: 3}
+  m_Name: CombatFeedbackProfile
+  m_EditorClassIdentifier: 
+  enableFx: 1
+  enableSfx: 1
+  masterSfxVolume: 0.8
+  sameKeyCooldown: 0.035
+  fx:
+  - key: HitLight
+    prefab: {fileID: 213550560995154478, guid: 2e4a1c2450b0f3b43ad22da134e08051, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - key: HitMid
+    prefab: {fileID: 2041186955362203530, guid: 6a545bf66529b1041bdccbd666d9881e, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - key: HitHeavy
+    prefab: {fileID: 1607049483571823333, guid: 8a4d2a6bfc29a0f4e8e6862d1a973040, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - key: Hurt
+    prefab: {fileID: 6389443545637599211, guid: 58382feb3526adc4db9b3d95f2da2062, type: 3}
+    tint: {r: 1, g: 0.72, b: 0.68, a: 1}
+  - key: Dodge
+    prefab: {fileID: 7447124649060355296, guid: 45440c62d59680642ba860ac32ceff08, type: 3}
+    tint: {r: 0.78, g: 0.92, b: 1, a: 0.85}
+  sfx:
+  - key: HitLight
+    clip: {fileID: 8300000, guid: 2e6afdf2390c6e847be8bfb5cd39ddbb, type: 3}
+    volume: 0.85
+    pitchJitter: 0.06
+  - key: HitMid
+    clip: {fileID: 8300000, guid: 243a1cae602f4b443a4534cc7518ebc0, type: 3}
+    volume: 0.85
+    pitchJitter: 0.06
+  - key: HitHeavy
+    clip: {fileID: 8300000, guid: 8a0010ec0d2a62a418823820fc3b8913, type: 3}
+    volume: 0.85
+    pitchJitter: 0.06
+  - key: Hurt
+    clip: {fileID: 8300000, guid: c2f7673b9a51a534ea002df53add5a74, type: 3}
+    volume: 0.85
+    pitchJitter: 0.06
+  - key: Whoosh
+    clip: {fileID: 8300000, guid: 885e9ee325627e44f88779f6e2b500db, type: 3}
+    volume: 0.85
+    pitchJitter: 0.06
+  - key: Dodge
+    clip: {fileID: 8300000, guid: 7ce5e4f8e9977dc4da8bd9cfaf68a33e, type: 3}
+    volume: 0.85
+    pitchJitter: 0.06
+  - key: Exhausted
+    clip: {fileID: 8300000, guid: 2758f08257a6dc04a874b64f99af13f2, type: 3}
+    volume: 0.85
+    pitchJitter: 0.06
+  - key: Death
+    clip: {fileID: 8300000, guid: 6f3f15296bbfb64498408ec9cb48d414, type: 3}
+    volume: 0.85
+    pitchJitter: 0.06
+  - key: Respawn
+    clip: {fileID: 8300000, guid: 9142421b43151ee49932ab792b19a41b, type: 3}
+    volume: 0.85
+    pitchJitter: 0.06

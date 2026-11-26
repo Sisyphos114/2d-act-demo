@@ -1,0 +1,1271 @@
+fileFormatVersion: 2
+guid: 014dea5bea42c3842a0968feec983d69
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 45
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WaterFlow_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 5388
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ab32fa3dd44916e0800000000000000
+      internalID: -1866384853600945248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_1
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 5388
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca0579408dc102c00800000000000000
+      internalID: 873730041825415340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_2
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 5388
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41dd52f430661d770800000000000000
+      internalID: 8633794125044768020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_3
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 5388
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e05c6dcbf147fcfc0800000000000000
+      internalID: -3472429108018363122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4939
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc74abdd2be1d70c0800000000000000
+      internalID: -4576467892765571124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_5
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 4939
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3a2f2ce406d7cb30800000000000000
+      internalID: 4307646885233895994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_6
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 4939
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94be4aaf648ce9bc0800000000000000
+      internalID: -3774359230511518903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_7
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 4939
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc24c37fc83363820800000000000000
+      internalID: 2897560090795852495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4490
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7d0c6d5dd1a0dad0800000000000000
+      internalID: -2679463806158238340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_9
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 4490
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5c13fc77c04bcbb0800000000000000
+      internalID: -4914763342805787555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_10
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 4490
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f16ad57434b40f90800000000000000
+      internalID: -6988262584363621903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_11
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 4490
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cad85bb055e6db750800000000000000
+      internalID: 6322330763445767596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4041
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a97db2efe4863d30800000000000000
+      internalID: 4410859050892097957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_13
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 4041
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be864684df5df7740800000000000000
+      internalID: 5152071782553118955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_14
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 4041
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a86c959f5e30ad020800000000000000
+      internalID: 2367208840402421386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_15
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 4041
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f18ecfeae5fc0acc0800000000000000
+      internalID: -3701730888128862177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3592
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa59b818be26c7d20800000000000000
+      internalID: 3277603392449123754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_17
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 3592
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b393604184cbd2ad0800000000000000
+      internalID: -2725315181729662661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_18
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 3592
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5626b6547bcb0550800000000000000
+      internalID: 6128215418499114590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_19
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 3592
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fc98ebbb38ed5240800000000000000
+      internalID: 4782233722590633205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3143
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7abd569a3da661810800000000000000
+      internalID: 1735692163710573479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_21
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 3143
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25f242f6e4ff26980800000000000000
+      internalID: -8546988430458605742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_22
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 3143
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00c4dd0ab727e5290800000000000000
+      internalID: -7899750821055869952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_23
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 3143
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b231a9d0ff5550ae0800000000000000
+      internalID: -1583765140017638613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2694
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eef8dcf75d6569f80800000000000000
+      internalID: -8100191404807057426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_25
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 2694
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f99e7c323e05ab90800000000000000
+      internalID: -7231358017747379727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_26
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 2694
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86ce1a8545af9d8e0800000000000000
+      internalID: -1668026946792854424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_27
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 2694
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7c97d7780ef069a0800000000000000
+      internalID: -6241709771211694980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2245
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b65133c6f72b3f780800000000000000
+      internalID: -8650374198902712981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_29
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 2245
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef4acda1e26ea61b0800000000000000
+      internalID: -5662460495771425538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_30
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 2245
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87a9b7cd918e44730800000000000000
+      internalID: 3982563168273275512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_31
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 2245
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36e5c8a3100594370800000000000000
+      internalID: 8307258953869057635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1796
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e5e74eaba17fc390800000000000000
+      internalID: -7795887447777745432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_33
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 1796
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d79acc722021d400800000000000000
+      internalID: 347093978778867670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_34
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 1796
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8625fe57a7dbf87d0800000000000000
+      internalID: -2913902100223143320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_35
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 1796
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0ffce2ec0fb4ec00800000000000000
+      internalID: 929077485212860171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1347
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e839cc0e21fbe2a40800000000000000
+      internalID: 5345419895537177486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_37
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 1347
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6342bda3a4e349980800000000000000
+      internalID: -8533126905424305098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_38
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 1347
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e887e580b33073d0800000000000000
+      internalID: -3211009701061359390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_39
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 1347
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e759ff7d3471f42c0800000000000000
+      internalID: -4445308727037291138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 898
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e269f0247423e270800000000000000
+      internalID: 8278500621225124582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_41
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 898
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 487ec86bf3e488580800000000000000
+      internalID: -8824717434279893116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_42
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 898
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6ddfa85ec7bb7970800000000000000
+      internalID: 8753792397603757423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_43
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 898
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5d2837db3983cad0800000000000000
+      internalID: -2683150062875824802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_44
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 449
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dc79213acdb49920800000000000000
+      internalID: 2996228328214068440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_45
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 449
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64e2f505d23a04e90800000000000000
+      internalID: -7043450402190184890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_46
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 449
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9559ec8005b13ef10800000000000000
+      internalID: 2297710265448174937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_47
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 449
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46dddaa937a9ce4f0800000000000000
+      internalID: -798093212644418204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eec7abaa7fb9d7240800000000000000
+      internalID: 4791157066615651566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_49
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 0
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc65a0c93393bf730800000000000000
+      internalID: 4033880785064449740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_50
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 0
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4883ba99dc5fbc00800000000000000
+      internalID: 918554938679986255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WaterFlow_51
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 0
+        width: 800
+        height: 449
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36b49ae8900abc6e0800000000000000
+      internalID: -1816182061805253789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      WaterFlow_0: -1866384853600945248
+      WaterFlow_1: 873730041825415340
+      WaterFlow_10: -6988262584363621903
+      WaterFlow_11: 6322330763445767596
+      WaterFlow_12: 4410859050892097957
+      WaterFlow_13: 5152071782553118955
+      WaterFlow_14: 2367208840402421386
+      WaterFlow_15: -3701730888128862177
+      WaterFlow_16: 3277603392449123754
+      WaterFlow_17: -2725315181729662661
+      WaterFlow_18: 6128215418499114590
+      WaterFlow_19: 4782233722590633205
+      WaterFlow_2: 8633794125044768020
+      WaterFlow_20: 1735692163710573479
+      WaterFlow_21: -8546988430458605742
+      WaterFlow_22: -7899750821055869952
+      WaterFlow_23: -1583765140017638613
+      WaterFlow_24: -8100191404807057426
+      WaterFlow_25: -7231358017747379727
+      WaterFlow_26: -1668026946792854424
+      WaterFlow_27: -6241709771211694980
+      WaterFlow_28: -8650374198902712981
+      WaterFlow_29: -5662460495771425538
+      WaterFlow_3: -3472429108018363122
+      WaterFlow_30: 3982563168273275512
+      WaterFlow_31: 8307258953869057635
+      WaterFlow_32: -7795887447777745432
+      WaterFlow_33: 347093978778867670
+      WaterFlow_34: -2913902100223143320
+      WaterFlow_35: 929077485212860171
+      WaterFlow_36: 5345419895537177486
+      WaterFlow_37: -8533126905424305098
+      WaterFlow_38: -3211009701061359390
+      WaterFlow_39: -4445308727037291138
+      WaterFlow_4: -4576467892765571124
+      WaterFlow_40: 8278500621225124582
+      WaterFlow_41: -8824717434279893116
+      WaterFlow_42: 8753792397603757423
+      WaterFlow_43: -2683150062875824802
+      WaterFlow_44: 2996228328214068440
+      WaterFlow_45: -7043450402190184890
+      WaterFlow_46: 2297710265448174937
+      WaterFlow_47: -798093212644418204
+      WaterFlow_48: 4791157066615651566
+      WaterFlow_49: 4033880785064449740
+      WaterFlow_5: 4307646885233895994
+      WaterFlow_50: 918554938679986255
+      WaterFlow_51: -1816182061805253789
+      WaterFlow_6: -3774359230511518903
+      WaterFlow_7: 2897560090795852495
+      WaterFlow_8: -2679463806158238340
+      WaterFlow_9: -4914763342805787555
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

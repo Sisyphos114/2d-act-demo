@@ -1,0 +1,185 @@
+{
+  "anchor": "01_Idle.png（收刀）",
+  "anchor_bbox": [
+    296,
+    160,
+    775,
+    887
+  ],
+  "anchor_height": 728,
+  "method": "本批 5 张全部以 01_Idle.png 作 image1 图生图 + 纯文字描述动作，未喂任何动作图",
+  "text2img_previous": {
+    "02_Men": {
+      "bbox": [
+        216,
+        183,
+        831,
+        839
+      ],
+      "W": 616,
+      "H": 657,
+      "wh": 0.938,
+      "size_err": 0.0975,
+      "hs": 3.5,
+      "prof_dist": 0.1374,
+      "off_palette": 0.0506,
+      "color_dist": 20.5,
+      "face_dist": 0.9212
+    },
+    "03_Kesa": {
+      "bbox": [
+        216,
+        320,
+        839,
+        927
+      ],
+      "W": 624,
+      "H": 608,
+      "wh": 1.026,
+      "size_err": 0.1648,
+      "hs": 2.412,
+      "prof_dist": 0.1169,
+      "off_palette": 0.034,
+      "color_dist": 20.0,
+      "face_dist": 0.7935
+    },
+    "04_Parry_Guard": {
+      "bbox": [
+        176,
+        136,
+        847,
+        927
+      ],
+      "W": 672,
+      "H": 792,
+      "wh": 0.848,
+      "size_err": 0.0879,
+      "hs": 2.45,
+      "prof_dist": 0.1255,
+      "off_palette": 0.0741,
+      "color_dist": 23.7,
+      "face_dist": 0.7882
+    },
+    "05_Parry_Counter": {
+      "bbox": [
+        128,
+        152,
+        927,
+        935
+      ],
+      "W": 800,
+      "H": 784,
+      "wh": 1.02,
+      "size_err": 0.0769,
+      "hs": 2.435,
+      "prof_dist": 0.1507,
+      "off_palette": 0.0364,
+      "color_dist": 18.8,
+      "face_dist": 0.8013
+    },
+    "06_Tsuki": {
+      "bbox": [
+        192,
+        224,
+        831,
+        807
+      ],
+      "W": 640,
+      "H": 584,
+      "wh": 1.096,
+      "size_err": 0.1978,
+      "hs": 2.944,
+      "prof_dist": 0.2235,
+      "off_palette": 0.0231,
+      "color_dist": 16.8,
+      "face_dist": 0.6654
+    }
+  },
+  "img2img_current": {
+    "02_Men": {
+      "bbox": [
+        216,
+        160,
+        864,
+        887
+      ],
+      "W": 649,
+      "H": 728,
+      "wh": 0.891,
+      "size_err": 0.0,
+      "hs": 3.276,
+      "prof_dist": 0.1769,
+      "off_palette": 0.0486,
+      "color_dist": 16.8,
+      "face_dist": 0.3924
+    },
+    "03_Kesa": {
+      "bbox": [
+        96,
+        160,
+        895,
+        887
+      ],
+      "W": 800,
+      "H": 728,
+      "wh": 1.099,
+      "size_err": 0.0,
+      "hs": 3.125,
+      "prof_dist": 0.1755,
+      "off_palette": 0.0396,
+      "color_dist": 15.0,
+      "face_dist": 0.2145
+    },
+    "04_Parry_Guard": {
+      "bbox": [
+        320,
+        160,
+        799,
+        887
+      ],
+      "W": 480,
+      "H": 728,
+      "wh": 0.659,
+      "size_err": 0.0,
+      "hs": 2.423,
+      "prof_dist": 0.0369,
+      "off_palette": 0.0589,
+      "color_dist": 17.0,
+      "face_dist": 0.312
+    },
+    "05_Parry_Counter": {
+      "bbox": [
+        304,
+        160,
+        871,
+        887
+      ],
+      "W": 568,
+      "H": 728,
+      "wh": 0.78,
+      "size_err": 0.0,
+      "hs": 2.988,
+      "prof_dist": 0.0809,
+      "off_palette": 0.0414,
+      "color_dist": 15.4,
+      "face_dist": 0.3927
+    },
+    "06_Tsuki": {
+      "bbox": [
+        272,
+        160,
+        887,
+        887
+      ],
+      "W": 616,
+      "H": 728,
+      "wh": 0.846,
+      "size_err": 0.0,
+      "hs": 4.472,
+      "prof_dist": 0.0877,
+      "off_palette": 0.0264,
+      "color_dist": 14.8,
+      "face_dist": 0.282
+    }
+  }
+}
