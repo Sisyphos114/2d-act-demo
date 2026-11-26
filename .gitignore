@@ -1,0 +1,79 @@
+# ======================================================
+# Unity 自动生成物（绝不入库）
+# ======================================================
+/Library/
+/Temp/
+/Logs/
+/obj/
+/Build/
+/Builds/
+/MemoryCaptures/
+*.csproj
+*.sln
+*.user
+*.userprefs
+*.pidb
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+.vs/
+.idea/
+/UserSettings/
+
+# ======================================================
+# 顶层：默认全部忽略，只放行源码/工程/文档
+# （Demo、PenguinSpritePipeline、_captures、Captures、Art、
+#   resources、Environment、Animate、outputs、_backup 等
+#   大体积媒体目录一律不进库）
+# ======================================================
+/*
+!/.gitignore
+!/README.md
+!/Assets/
+!/Packages/
+!/ProjectSettings/
+!/Tools/
+!/Docs/
+!/Plan/
+!/.workbuddy/
+!/Enemy/
+
+# ======================================================
+# Assets：只排除调试截图（102MB），其余全部保留
+# ======================================================
+/Assets/Screenshots/
+
+# ======================================================
+# Enemy：只留设定文档 / 排片 / 脚本 / prompt
+# 媒体素材（参考图、抽帧、sheet、视频）体积 5GB，不进库
+# ======================================================
+/Enemy/*
+!/Enemy/_inbox/
+!/Enemy/史莱姆/
+!/Enemy/怪物设定_切分/
+!/Enemy/武士/
+!/Enemy/臭企鹅/
+!/Enemy/奶蛙/
+!/Enemy/哥布林热气球投弹手/
+!/Enemy/豆包Seedance参考图/
+!/Enemy/*.md
+!/Enemy/*.png
+
+# _inbox：只留 Python 脚本、prompt 文本与 jobs 配置
+/Enemy/_inbox/*
+!/Enemy/_inbox/*.py
+!/Enemy/_inbox/prompts/
+!/Enemy/_inbox/prompts/**
+!/Enemy/_inbox/*.json
+!/Enemy/_inbox/*.md
+
+# ======================================================
+# 杂项
+# ======================================================
+*.log
+desktop.ini
+*.tmp
+*.bak
+Thumbs.db
+.DS_Store

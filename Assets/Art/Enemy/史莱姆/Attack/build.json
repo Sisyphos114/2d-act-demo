@@ -1,0 +1,19 @@
+{
+ "frames": 9,
+ "cols": 3,
+ "rows": 3,
+ "cell_w": 512,
+ "cell_h": 512,
+ "feet_px": 184,
+ "fps_in": 24.0,
+ "chroma": "green",
+ "ref_h_px": 284.0,
+ "scale": 0.4577,
+ "scale_shared": false,
+ "pick_frames": 10,
+ "dropped_frames": [
+  3
+ ],
+ "frame_scale": {},
+ "src": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/史莱姆/Attack.mp4"
+}
