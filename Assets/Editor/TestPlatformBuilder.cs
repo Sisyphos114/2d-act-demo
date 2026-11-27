@@ -10,14 +10,17 @@ using UnityEngine.Tilemaps;
 /// 分区分台测试场（World_Demo）。
 ///
 /// 需求（2026-11-27）：每个 / 每几个怪物一块平台，平台之间悬空、只靠一座桥相连，
-/// **桥只有主角能过、怪物过不去**；按地形分组（沙漠 / 森林 / 城市）。
+/// 按地形分组（沙漠 / 森林 / 城市）。
 ///
-/// 机制（不写任何新 AI 代码，靠现成的两份地面探测）：<br/>
-///   · 桥的碰撞体放在新层 <c>Bridge</c>（第 11 层）；<br/>
-///   · 主角的 <c>groundMask</c> 在 PlayerController.Awake 里 OR 上这一层 → 桥是地面，走得过去；<br/>
-///   · 怪物的 <c>EnemyMotor.groundMask</c> 只含 <c>Ground</c>（第 8 层）→ 桥在它眼里不存在，
-///     走到桥头「近/远双探针都探不到地面」= 悬崖，悬崖保护清掉水平速度，停在岸边。
-/// 所以「能过 / 不能过」是同一套物理探测的两个结果，不是两套特权代码。
+/// 桥（2026-11-27 二次定稿，按用户给的参考图）：用 <c>Platforms_19</c> 那张「木桩 + 绳栏 + 木板」
+/// 的吊桥 sprite，桥面碰撞是一根水平 BoxCollider2D，**顶面严格等于地面顶面 y = 1.0**，
+/// 摆在 <c>Ground</c> 层 —— 主角和所有怪物走的都是同一份地面判定，谁都掉不下去，
+/// 怪物也能追着主角过桥。
+///
+/// 为什么碰撞是一根「平的」而不是跟着桥面下垂的弧：桥面木板在贴图里中间比两端低 17px(0.13u)，
+/// 若用阶梯碰撞，角色会被 0.06u 的竖直台阶边挡住（2D 没有 step-up 逻辑）；
+/// 若用斜碰撞，角色会在桥上打滑。所以碰撞取平顶，贴图按「木板顶面中位数 0.898u」对齐，
+/// 代价是两端脚陷 0.10u / 中间悬空 0.05u（≈6–13px），肉眼看不出。
 ///
 /// 坐标口径：Grid 原点 (0,0)，cell (x,y) 覆盖 [x,x+1]×[y,y+1]，地面顶面 y = 1.0。
 ///
@@ -29,8 +32,31 @@ public static class TestPlatformBuilder
 {
     public const string ScenePath = "Assets/Scenes/World_Demo.unity";
     private const string BackupPath = "Assets/Scenes/_backup/World_Demo_beforePlatforms.unity";
-    private const string BridgePrefabPath = "Assets/Prefabs/Environment/ENV_Bridge_Wood.prefab";
-    private const string BridgeLayerName = "Bridge";
+
+    // 吊桥（木桩 + 绳栏 + 木板），来自 Assets/Art/Tiles/06_Platforms.png 的 Platforms_19
+    private const string BridgePrefabPath = "Assets/Prefabs/Environment/ENV_Bridge_Rope.prefab";
+
+    /// <summary>桥面木板顶面距 sprite 底部的距离（单位 u）。逐像素统计贴图 70..350 列的最长不透明段得出。</summary>
+    private const float BoardTopFromSpriteBottom = 0.898f;
+
+    /// <summary>桥碰撞体厚度（只取一层薄板，够站人不穿模）。</summary>
+    private const float BridgeColliderThickness = 0.5f;
+
+    /// <summary>
+    /// 桥向两侧各伸进台面多少（u）。桥的**视觉**总宽 = 断崖宽 + 2×这个值。
+    /// 取 0.22：木桩（贴图左右两根立柱，缩放后半宽约 0.30u）会有一大半压在崖沿土地上，
+    /// 只有外侧一小条露在崖外，看起来像钉在崖边；再大的话木桩会整个悬空。
+    /// </summary>
+    private const float BridgeOverlap = 0.22f;
+
+    /// <summary>
+    /// 碰撞体比视觉额外伸出多少（u）。**必须接近 0**：桥面碰撞一旦伸进台面、
+    /// 与地面碰撞体重叠，角色走到重叠区就再也走不动 —— 实测骷髅被推到 133.98（= 重叠区左端）
+    /// 就 vx 归零卡死，Box2D 从「盒体侧面」出射、法线水平，等于一堵看不见的墙。
+    /// 留 0.02 只是为了避免浮点误差在崖沿留出射线能漏过去的缝（0.02 远小于脚宽，不会踩空）。
+    /// </summary>
+    private const float BridgeColliderMargin = 0.02f;
+
     private const float GroundTop = 1f;
 
     // ============================================================
@@ -53,7 +79,7 @@ public static class TestPlatformBuilder
         new Plate { Id = "P2_哥布林营地", Biome = "沙漠", Purpose = "哥布林 / 哥布林弓手 / 史莱姆 / 石像魔", X0 = 38,  X1 = 83  },
         new Plate { Id = "P3_森林",     Biome = "森林", Purpose = "狼人 / 兽人弩手 / 骷髅兵弓手（远程）", X0 = 88,  X1 = 134 },
         new Plate { Id = "P4_骷髅墓园", Biome = "城市", Purpose = "骷髅兵 / 骷髅法师", X0 = 139, X1 = 151 },
-        new Plate { Id = "P5_城镇街区", Biome = "城市", Purpose = "掠夺者 / 企鹅 BOSS / 奶蛙 / 投弹手", X0 = 156, X1 = 218 },
+        new Plate { Id = "P5_城镇街区", Biome = "城市", Purpose = "掠夺者 / 企鹅 BOSS / 奶蛙 / 投弹手", X0 = 156, X1 = 219 },
         new Plate { Id = "P6_决斗场",   Biome = "城市", Purpose = "武士 / 浣熊（新作 1v1 单测）", X0 = 224, X1 = 249 },
         new Plate { Id = "P7_东端",     Biome = "城市", Purpose = "预留空场", X0 = 254, X1 = 283 },
     };
@@ -137,13 +163,18 @@ public static class TestPlatformBuilder
             AssetDatabase.Refresh();
         }
 
-        // 2) 桥层
-        int bridgeLayer = EnsureLayer(BridgeLayerName, 11);
-        sb.AppendLine("  桥层 = " + bridgeLayer + " (" + BridgeLayerName + ")");
+        // 2) 地面层（桥面碰撞也挂 Ground，主角与怪物共用同一份地面判定）
+        int groundLayer = LayerMask.NameToLayer("Ground");
+        sb.AppendLine("  桥面碰撞层 = " + groundLayer + " (Ground)");
 
         // 3) 清掉旧结构（幂等）
         DestroyRoot("Bridges");
         DestroyRoot("TestPlates");
+
+        // 3.5) 历史遗留回填：上一版把 219..223 挖成 5 格断崖，这一版统一 4 格，
+        //      所以 219 列必须补回地面（从 218 整列复制），否则 P5 右端会缺一格。
+        int restored = RestoreColumn(219, 218);
+        if (restored > 0) sb.AppendLine("  回填 x=219 共 " + restored + " 格");
 
         // 4) 挖断崖：相邻台面之间的空档
         var chasms = new List<Vector2Int>();
@@ -162,7 +193,7 @@ public static class TestPlatformBuilder
         int bridgeCount = 0;
         foreach (var c in chasms)
         {
-            if (BuildBridge(bridgesRoot.transform, c.x, c.y, bridgeLayer, sb)) bridgeCount++;
+            if (BuildBridge(bridgesRoot.transform, c.x, c.y, groundLayer, sb)) bridgeCount++;
         }
         sb.AppendLine("  架桥 " + bridgeCount + " 座");
 
@@ -213,28 +244,11 @@ public static class TestPlatformBuilder
     // ============================================================
     // 实现
     // ============================================================
-    private static int EnsureLayer(string name, int preferredIndex)
+    // 本地坐标里「桥面碰撞顶面」的位置 —— 校验与建模共用同一个数
+    private static float ColliderTopLocal(GameObject bridge)
     {
-        int existing = LayerMask.NameToLayer(name);
-        if (existing >= 0) return existing;
-
-        var assets = AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/TagManager.asset");
-        if (assets == null || assets.Length == 0) return 0;
-        var so = new SerializedObject(assets[0]);
-        var layers = so.FindProperty("layers");
-        for (int i = 0; i < layers.arraySize; i++)
-        {
-            if (layers.GetArrayElementAtIndex(i).stringValue == name) return i;
-        }
-        if (preferredIndex >= 0 && preferredIndex < layers.arraySize &&
-            string.IsNullOrEmpty(layers.GetArrayElementAtIndex(preferredIndex).stringValue))
-        {
-            layers.GetArrayElementAtIndex(preferredIndex).stringValue = name;
-            so.ApplyModifiedProperties();
-            AssetDatabase.SaveAssets();
-            return preferredIndex;
-        }
-        return 0;
+        var bc = bridge.GetComponent<BoxCollider2D>();
+        return (bc != null) ? bc.offset.y + bc.size.y * 0.5f : -999f;
     }
 
     private static void DestroyRoot(string name)
@@ -285,23 +299,72 @@ public static class TestPlatformBuilder
         go.layer = layer;
 
         var sr = go.GetComponent<SpriteRenderer>();
-        var bc = go.GetComponent<BoxCollider2D>();
-        float gap = x1 - x0;
+        if (sr == null || sr.sprite == null) { sb.AppendLine("  ! 桥预制体没有 sprite"); return false; }
 
-        // 宽度：桥面盖住断崖 + 两侧各留 0.35 的搭接，避免落脚点在缝上
-        if (sr != null && sr.sprite != null)
-        {
-            float spriteW = sr.sprite.bounds.size.x;
-            float scaleX = (gap + 0.7f) / spriteW;
-            go.transform.localScale = new Vector3(scaleX, 1f, 1f);
-            sr.sortingLayerName = "Ground";
-            sr.sortingOrder = 20;              // 高于 GroundShade(2)/GroundStrata(3)，低于 Gameplay 里的角色
-        }
+        float gap = x1 - x0;                    // 断崖宽度（格 = u）
+        float spriteW = sr.sprite.bounds.size.x;
+        // 水平拉伸到「断崖 + 两侧各 BridgeOverlap」，保证两端搭在台面上、落脚点不落缝里
+        float scaleX = (gap + BridgeOverlap * 2f) / spriteW;
+        go.transform.localScale = new Vector3(scaleX, 1f, 1f);
 
-        // 高度：让碰撞体顶面正对地面顶面 y = 1.0（桥与台面齐平，走过去不绊脚）
-        float top = (bc != null) ? (bc.offset.y + bc.size.y * 0.5f) : 0f;
-        go.transform.position = new Vector3((x0 + x1) * 0.5f, GroundTop - top, 0f);
+        sr.sortingLayerName = "Ground";
+        sr.sortingOrder = 20;                   // 高于 GroundShade(2)/GroundStrata(3)，低于 Gameplay 里的角色
+
+        // 竖直：让「木板顶面」正好落在世界 y = GroundTop
+        go.transform.position = new Vector3((x0 + x1) * 0.5f, GroundTop - BoardTopFromSpriteBottom, 0f);
+
+        // 碰撞：一根平顶薄板，顶面 = GroundTop（与两侧地面齐平，走过去不绊脚、不掉缝）
+        SetBridgeCollider(go, gap, scaleX);
         return true;
+    }
+
+    /// <summary>
+    /// 桥面碰撞体：全部删掉重建，只留一根水平 BoxCollider2D。
+    ///
+    /// 规格：顶面恒等于世界 <see cref="GroundTop"/>；宽度 = 断崖宽度 + 2×BridgeColliderMargin
+    /// （几乎正好卡在两侧崖沿，**不伸进台面** —— 一旦与地面碰撞体重叠就会卡人，见常量注释）。
+    /// 木桩（贴图里左右两根立柱）刻意**不给碰撞**：它们是扶手柱，加碰撞会把路挡住。
+    /// </summary>
+    private static void SetBridgeCollider(GameObject go, float gap, float scaleX)
+    {
+        foreach (var col in go.GetComponents<Collider2D>()) Object.DestroyImmediate(col, true);
+
+        float worldW = gap + BridgeColliderMargin * 2f;
+
+        var bc = go.AddComponent<BoxCollider2D>();
+        bc.size = new Vector2(worldW / scaleX, BridgeColliderThickness);   // size 是本地坐标，要除以水平缩放
+        bc.offset = new Vector2(0f, BoardTopFromSpriteBottom - BridgeColliderThickness * 0.5f);
+        bc.sharedMaterial = null;               // 无摩擦材质，避免贴墙/贴边卡住
+    }
+
+    /// <summary>
+    /// 把 <paramref name="fromX"/> 整列里「有 tile 而 <paramref name="x"/> 没有」的格子复制过去。
+    /// 用于修正上一个版本挖多出来的断崖列（地形在断崖附近都是平地，邻列剖面一致）。
+    /// 返回补上的格数。
+    /// </summary>
+    private static int RestoreColumn(int x, int fromX)
+    {
+        var grid = GameObject.Find("Grid");
+        if (grid == null) return 0;
+        int copied = 0;
+        foreach (var tm in grid.GetComponentsInChildren<Tilemap>(true))
+        {
+            var b = tm.cellBounds;
+            var pending = new List<Vector3Int>();
+            var tiles = new List<UnityEngine.Tilemaps.TileBase>();
+            for (int y = b.yMin; y < b.yMax; y++)
+            {
+                var src = new Vector3Int(fromX, y, 0);
+                var dst = new Vector3Int(x, y, 0);
+                var t = tm.GetTile(src);
+                if (t == null) continue;
+                if (tm.GetTile(dst) != null) continue;
+                pending.Add(dst); tiles.Add(t);
+            }
+            for (int i = 0; i < pending.Count; i++) tm.SetTile(pending[i], tiles[i]);
+            if (pending.Count > 0) { tm.RefreshAllTiles(); copied += pending.Count; }
+        }
+        return copied;
     }
 
     /// <summary>
@@ -386,10 +449,14 @@ public static class TestPlatformBuilder
             {
                 var bc = c.GetComponent<BoxCollider2D>();
                 var sr = c.GetComponent<SpriteRenderer>();
-                float topY = c.position.y + (bc != null ? bc.offset.y + bc.size.y * 0.5f : 0f);
-                sb.AppendLine(string.Format("    {0} x={1:F2} 顶面y={2:F3} layer={3} 排序={4}",
-                    c.name, c.position.x, topY, c.gameObject.layer,
-                    sr != null ? sr.sortingLayerName + "/" + sr.sortingOrder : "-"));
+                float topY = c.position.y + ColliderTopLocal(c.gameObject) * Mathf.Abs(c.localScale.y);
+                float halfW = (bc != null ? bc.size.x * Mathf.Abs(c.localScale.x) * 0.5f : 0f);
+                string layerName = LayerMask.LayerToName(c.gameObject.layer);
+                string flag = Mathf.Abs(topY - GroundTop) < 0.01f ? "齐平" : "!!不齐平";
+                sb.AppendLine(string.Format("    {0} x={1:F2} 覆盖[{2:F2},{3:F2}] 顶面y={4:F3}({5}) layer={6} 排序={7} 碰撞体={8}",
+                    c.name, c.position.x, c.position.x - halfW, c.position.x + halfW, topY, flag, layerName,
+                    sr != null ? sr.sortingLayerName + "/" + sr.sortingOrder : "-",
+                    bc != null ? "Box" : "无"));
             }
         }
 
