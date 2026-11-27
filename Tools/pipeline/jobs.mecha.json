@@ -8,29 +8,35 @@
   "cols": 4,
   "frames": 12,
   "chroma": "blue",
-  "note": "BOSS 2.1u / 光刃 2 片"
+  "note": "BOSS 2.1u｜本体动作 only，出体物件（导弹/激光点阵/敌投掷物）全部代码生成｜本体待机",
+  "allow_hue": "140-265,330-25",
+  "allow_components": 3
  },
  {
   "char": "机甲",
-  "action": "Walk",
+  "action": "Swing",
   "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/机甲原型/mecha_side_idle_ref_pad.png",
-  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/mecha_walk.txt",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/mecha_swing.txt",
   "sec": 4,
   "cols": 4,
   "frames": 12,
   "chroma": "blue",
-  "note": "BOSS 2.1u / 光刃 2 片"
+  "note": "BOSS 2.1u｜本体动作 only，出体物件（导弹/激光点阵/敌投掷物）全部代码生成｜挥斩（唯一攻击动作）",
+  "allow_hue": "140-265,330-25",
+  "allow_components": 3
  },
  {
   "char": "机甲",
-  "action": "Run",
+  "action": "Knee",
   "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/机甲原型/mecha_side_idle_ref_pad.png",
-  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/mecha_run.txt",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/mecha_knee.txt",
   "sec": 4,
   "cols": 4,
   "frames": 12,
   "chroma": "blue",
-  "note": "BOSS 2.1u / 光刃 2 片"
+  "note": "BOSS 2.1u｜本体动作 only，出体物件（导弹/激光点阵/敌投掷物）全部代码生成｜膝击",
+  "allow_hue": "140-265,330-25",
+  "allow_components": 3
  },
  {
   "char": "机甲",
@@ -41,62 +47,35 @@
   "cols": 4,
   "frames": 12,
   "chroma": "blue",
-  "note": "BOSS 2.1u / 光刃 2 片"
+  "note": "BOSS 2.1u｜本体动作 only，出体物件（导弹/激光点阵/敌投掷物）全部代码生成｜本体跳跃",
+  "allow_hue": "140-265,330-25",
+  "allow_components": 3
  },
  {
   "char": "机甲",
-  "action": "Slash",
+  "action": "Walk",
   "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/机甲原型/mecha_side_idle_ref_pad.png",
-  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/mecha_slash.txt",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/mecha_walk.txt",
   "sec": 4,
   "cols": 4,
   "frames": 12,
   "chroma": "blue",
-  "note": "BOSS 2.1u / 光刃 2 片"
+  "note": "BOSS 2.1u｜本体动作 only，出体物件（导弹/激光点阵/敌投掷物）全部代码生成｜本体行走",
+  "allow_hue": "140-265,330-25",
+  "allow_components": 3
  },
  {
   "char": "机甲",
-  "action": "MissileCharge",
+  "action": "Run",
   "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/机甲原型/mecha_side_idle_ref_pad.png",
-  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/mecha_missilecharge.txt",
-  "sec": 4,
-  "cols": 5,
-  "frames": 10,
-  "chroma": "blue",
-  "note": "BOSS 2.1u / 光刃 2 片"
- },
- {
-  "char": "机甲",
-  "action": "MissileFire",
-  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/机甲原型/mecha_side_idle_ref_pad.png",
-  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/mecha_missilefire.txt",
+  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/mecha_run.txt",
   "sec": 4,
   "cols": 4,
   "frames": 12,
   "chroma": "blue",
-  "note": "BOSS 2.1u / 光刃 2 片"
- },
- {
-  "char": "机甲",
-  "action": "MatrixCharge",
-  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/机甲原型/mecha_side_idle_ref_pad.png",
-  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/mecha_matrixcharge.txt",
-  "sec": 4,
-  "cols": 5,
-  "frames": 10,
-  "chroma": "blue",
-  "note": "BOSS 2.1u / 光刃 2 片"
- },
- {
-  "char": "机甲",
-  "action": "MatrixFire",
-  "ref": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/机甲原型/mecha_side_idle_ref_pad.png",
-  "prompt": "E:/Unity/Project/2D ACT Demo/Enemy/_inbox/prompts/mecha_matrixfire.txt",
-  "sec": 4,
-  "cols": 4,
-  "frames": 12,
-  "chroma": "blue",
-  "note": "BOSS 2.1u / 光刃 2 片"
+  "note": "BOSS 2.1u｜本体动作 only，出体物件（导弹/激光点阵/敌投掷物）全部代码生成｜本体奔跑",
+  "allow_hue": "140-265,330-25",
+  "allow_components": 3
  },
  {
   "char": "机甲",
@@ -107,7 +86,9 @@
   "cols": 4,
   "frames": 12,
   "chroma": "blue",
-  "note": "BOSS 2.1u / 光刃 2 片"
+  "note": "BOSS 2.1u｜本体动作 only，出体物件（导弹/激光点阵/敌投掷物）全部代码生成｜受击（无任何特效）",
+  "allow_hue": "140-265,330-25",
+  "allow_components": 3
  },
  {
   "char": "机甲",
@@ -118,6 +99,8 @@
   "cols": 7,
   "frames": 14,
   "chroma": "blue",
-  "note": "BOSS 2.1u / 光刃 2 片／过载熄火式跪亡"
+  "note": "BOSS 2.1u｜本体动作 only，出体物件（导弹/激光点阵/敌投掷物）全部代码生成｜过载跪亡",
+  "allow_hue": "140-265,330-25",
+  "allow_components": 3
  }
 ]

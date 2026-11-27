@@ -98,32 +98,46 @@ def components(w, h, px, min_area=40):
     return out
 
 
-def hsv_bucket(r, g, b):
+def hsv_parts(r, g, b):
+    """返回 (hue 0~360, sat 0~1, val 0~1)；低饱和/低亮度时 hue 返回 -1。"""
     mx = max(r, g, b); mn = min(r, g, b)
     v = mx / 255.0
     s = 0.0 if mx == 0 else (mx - mn) / mx
     if s < SAT_MIN or v < VAL_MIN:
-        return -1
-    if mx == mn:
-        return 0
+        return -1.0, s, v
     d = mx - mn
+    if d == 0:
+        return -1.0, s, v
     if mx == r:
-        hu = (60 * ((g - b) / d)) % 360
+        hu = (60.0 * ((g - b) / d)) % 360.0
     elif mx == g:
-        hu = 60 * ((b - r) / d) + 120
+        hu = 60.0 * ((b - r) / d) + 120.0
     else:
-        hu = 60 * ((r - g) / d) + 240
+        hu = 60.0 * ((r - g) / d) + 240.0
+    return hu, s, v
+
+
+def hsv_bucket(r, g, b):
+    hu, s, v = hsv_parts(r, g, b)
+    if hu < 0:
+        return -1
     return int(hu // (360 // HUE_BINS)) % HUE_BINS
 
 
-def hue_in_allow(bucket, allow):
-    center = bucket * (360 // HUE_BINS) + (360 // HUE_BINS) // 2
+def hue_in_allow(hue, allow):
+    """hue 是精确色相（0~360）。区间可以跨 0°，如 335-25。
+
+    之前按 30° 分桶的中心判，白名单给 140-250 时 240-270 这一桶的中心是 255，
+    光刃深蓝段（约 245~255）会被误判成「蓝幕残留」——粒度太粗，改成按像素实际色相判。
+    """
+    if hue < 0:
+        return True
     for lo, hi in allow:
         if lo <= hi:
-            if lo <= center <= hi:
+            if lo <= hue <= hi:
                 return True
         else:                      # 跨 0°
-            if center >= lo or center <= hi:
+            if hue >= lo or hue <= hi:
                 return True
     return False
 
@@ -167,8 +181,9 @@ def audit(clip_dir, allow, margin, mask_out=None, k=2, allow_components=3):
 
     print('clip = %s   frames = %d   base bbox = (%d,%d)-(%d,%d)  %dx%d'
           % (os.path.basename(clip_dir.rstrip('\\/')), len(frames), bx0, by0, bx1, by1, bw, bh))
-    print('%-10s %5s %5s %6s %6s %7s %7s  %-5s %s'
-          % ('frame', 'h', 'w', 'h/base', 'feetY', 'overR', 'overT', 'comp', 'saturated-hue(area%)'))
+    print('%-10s %5s %5s %6s %6s %7s %7s  %-5s %6s %s'
+          % ('frame', 'h', 'w', 'h/base', 'feetY', 'overR', 'overT', 'comp', 'badHue',
+             'saturated-hue(area%)'))
 
     h_ratios, feet_drift = [], []
     bad = []
@@ -191,6 +206,8 @@ def audit(clip_dir, allow, margin, mask_out=None, k=2, allow_components=3):
         top_lim = by0 - margin
         overR = overT = 0
         hue_area = [0] * HUE_BINS
+        bad_hue_hist = [0] * HUE_BINS
+        bad_hue_px = 0
         total_on = 0
         flag = bytearray(w * h)      # 1 = 可疑，用于出 mask
         for y in range(h):
@@ -206,19 +223,19 @@ def audit(clip_dir, allow, margin, mask_out=None, k=2, allow_components=3):
                 if y < top_lim:
                     overT += 1
                     flag[y * w + x] = 1
-                hb = hsv_bucket(px[i], px[i + 1], px[i + 2])
-                if hb >= 0:
-                    hue_area[hb] += 1
-                    if not hue_in_allow(hb, allow):
+                hu, _sat, _val = hsv_parts(px[i], px[i + 1], px[i + 2])
+                if hu >= 0:
+                    hue_area[int(hu // (360 // HUE_BINS)) % HUE_BINS] += 1
+                    if not hue_in_allow(hu, allow):
+                        bad_hue_px += 1
+                        bad_hue_hist[int(hu // (360 // HUE_BINS)) % HUE_BINS] += 1
                         flag[y * w + x] = 1
 
         overR_pct = 100.0 * overR / max(1, total_on)
         overT_pct = 100.0 * overT / max(1, total_on)
         hue_txt = ' '.join('%d:%02d' % (b * 30, 100 * hue_area[b] // max(1, total_on))
                            for b in range(HUE_BINS) if hue_area[b] > 0)
-        bad_hue = [b for b in range(HUE_BINS)
-                   if hue_area[b] > 0 and not hue_in_allow(b, allow)
-                   and 100.0 * hue_area[b] / max(1, total_on) >= 0.15]
+        bad_pct = 100.0 * bad_hue_px / max(1, total_on)
 
         # 连通块：本体 + 允许的浮空件（如背后两片光刃）；多出来的孤立块 = 碎片/弹体
         #   · 超量块  -> 直接判 fail
@@ -239,8 +256,8 @@ def audit(clip_dir, allow, margin, mask_out=None, k=2, allow_components=3):
                 for xx in range(cx0, cx1 + 1):
                     flag[yy * w + xx] = 1
         comp_txt = '%d块' % len(comps)
-        print('%-10s %5d %5d %6.2f %6d %6.1f%% %6.1f%%  %-5s %s'
-              % (n, fh, fw, hr, y1, overR_pct, overT_pct, comp_txt, hue_txt or '-'))
+        print('%-10s %5d %5d %6.2f %6d %6.1f%% %6.1f%%  %-5s %5.2f%%  %s'
+              % (n, fh, fw, hr, y1, overR_pct, overT_pct, comp_txt, bad_pct, hue_txt or '-'))
 
         if abs(hr - 1.0) > 0.12:
             bad.append('%s 缩放漂移 %.2fx' % (n, hr))
@@ -248,9 +265,11 @@ def audit(clip_dir, allow, margin, mask_out=None, k=2, allow_components=3):
             bad.append('%s 右侧越界 %.1f%%（飞出物/前方漂浮物）' % (n, overR_pct))
         if overT_pct > 2.0:
             bad.append('%s 头顶越界 %.1f%%（上方多出部件）' % (n, overT_pct))
-        for b in bad_hue:
-            bad.append('%s 异物色相 %d° 占 %.2f%%'
-                       % (n, b * 30, 100.0 * hue_area[b] / max(1, total_on)))
+        if bad_pct >= 0.15:
+            top = sorted(range(HUE_BINS), key=lambda b: -bad_hue_hist[b])[:2]
+            where = ' '.join('%d°:%.2f%%' % (b * 30, 100.0 * bad_hue_hist[b] / max(1, total_on))
+                             for b in top if bad_hue_hist[b] > 0)
+            bad.append('%s 白名单外色相 %.2f%%（%s）' % (n, bad_pct, where))
         for (ca, cx0, cy0, cx1, cy1) in extra:
             bad.append('%s 多出孤立块 %dpx @(%d,%d)-(%d,%d)%s'
                        % (n, ca, cx0, cy0, cx1, cy1,

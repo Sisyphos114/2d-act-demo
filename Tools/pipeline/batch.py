@@ -27,7 +27,9 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 INBOX = os.path.join(ROOT, "Enemy", "_inbox")
 OUTBOX = os.path.join(ROOT, "Enemy", "_outbox")
 PY = sys.executable
+AUDIT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "clip_audit.py")
 GEN = os.path.join(INBOX, "_gen_ai.py")  # AI 创作入口 —— 只烧每日免费视频额度，不动 7 天总额度池
+GEN_CHAT = os.path.join(INBOX, "_gen.py")  # 对话入口（更多技能 → 视频生成），参数与 _gen_ai 完全兼容
 RECOVER = os.path.join(INBOX, "_slime_recover.py")  # 出片成功但直链没取到时，从会话页捞回视频（零额度）
 EXTRACT = os.path.join(ROOT, "Tools", "pipeline", "extract.py")
 DEFAULTS = json.load(open(os.path.join(ROOT, "Tools", "pipeline", "spec_defaults.json"),
@@ -236,9 +238,18 @@ def main():
     ap.add_argument("--max", type=int, default=None,
                     help="本轮最多新生成几条；默认取 quota_policy.json 的 dailyCap")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--entry", default="ai", choices=["ai", "chat"],
+                    help="ai = AI 创作入口(_gen_ai.py，默认)；chat = 对话入口(_gen.py)。"
+                         "某些账号在 AI 创作下只回文本/根本不进队列，这时切 chat")
+    ap.add_argument("--audit", action="store_true",
+                    help="抽帧后跑 clip_audit.py，判 fail 就不标 ready（机甲这类硬表面角色必开）")
     ap.add_argument("--paid-credits", action="store_true",
                     help="显式解禁：用户已授权消耗豆包积分时，遇付费确认允许点继续（默认绝不点确认）")
     a = ap.parse_args()
+    global GEN
+    if a.entry == "chat":
+        GEN = GEN_CHAT
+        print("[batch] 入口 = 对话入口 _gen.py（AI 创作入口对本账号不进队列时的退路）")
 
     policy = load_policy()
     max_gen = a.max if a.max is not None else int(policy.get("dailyCap", 2))
@@ -452,6 +463,25 @@ def main():
             fail.append(f"{char}/{act}")
             print(f"  !! {char}/{act} 抽帧后仅 {nfr} 帧，判废（不接进 Unity）")
             continue
+
+        # 出片闸门：按「甲体完整性」机器判据验一遍。
+        # 只在显式开 --audit 时生效，避免影响已经验收过的老批次。
+        if a.audit:
+            au_cmd = [PY, AUDIT, "--clip", spec_dir]
+            if j.get("allow_hue"):
+                au_cmd += ["--allow-hue", j["allow_hue"]]
+            if j.get("allow_components"):
+                au_cmd += ["--allow-components", str(j["allow_components"])]
+            acode, aout = run(au_cmd, timeout=300)
+            if acode != 0:
+                st["attempts"].append({"at": now(), "stage": "audit", "code": acode,
+                                       "tail": aout.strip().split("\n")[-8:]})
+                st["state"] = "failed"
+                save_status(st_path, st)
+                fail.append(f"{char}/{act}")
+                print(f"  !! {char}/{act} 未过甲体完整性审计，判废（不接进 Unity）")
+                print("     " + " / ".join(aout.strip().split("\n")[-4:]))
+                continue
 
         st["state"] = "ready"
         st.setdefault("attempts", []).append({"at": now(), "stage": "done", "code": 0})
