@@ -111,6 +111,11 @@ RisingSlash(上挑) → SlashDown(下劈) → SlashSide(横斩) → SpinKick(回
 1. **重出 `SpinSlash`**（判废）+ `RisingSlash`（今日额度尽）—— 两个通道明天再跑
 2. 补 `Brace` / `Land` / `Fly` / `Hurt` / `Death`
 3. 做机甲 prefab（目前**连 prefab 都没有**），挂 `MechaOrdnance`，`shoulderOffset` 按发射器像素位置量（现值 `(-0.10, 1.42)` 待校）
+
+> 4 个新脚本已于 2026-11-28 02:38 用 `Unity.exe -batchmode -quit` 编过一遍：
+> `Library/ScriptAssemblies/Assembly-CSharp.dll` 重建、日志零 `error CS`、
+> 4 个类型（`EnemyMissile` / `MechaLaserGrid` / `MechaOrdnance` / `ProjectileRegistry`）均在程序集里。
+> **只验了编译，实机行为仍未验。**
 4. 实机验证：导弹飞行命中、点阵能否拦下玩家投掷物
 5. 连招接进 `SeedanceCombatBrain` 的动作序列
 
