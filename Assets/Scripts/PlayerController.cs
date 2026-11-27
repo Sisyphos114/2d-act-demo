@@ -401,6 +401,12 @@ public class PlayerController : MonoBehaviour
         if (groundMask.value == 0)
             groundMask = LayerMask.GetMask("Ground");
 
+        // 桥面单独一层（Bridge，第 11 层）：只有主角把它当地面。
+        // 怪物的 EnemyMotor.groundMask 只含 Ground，桥在它眼里不存在 → 走到桥头判成悬崖停步，
+        // 这就是「主角能过、怪过不去」的全部机制，不需要给 AI 写额外禁行逻辑。
+        int bridgeLayer = LayerMask.NameToLayer("Bridge");
+        if (bridgeLayer >= 0) groundMask |= 1 << bridgeLayer;
+
         EnsureFrictionlessColliders();
 
         _bodyCol = GetComponent<Collider2D>();
