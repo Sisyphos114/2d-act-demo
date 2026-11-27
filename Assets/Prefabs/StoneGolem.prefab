@@ -14,10 +14,11 @@ GameObject:
   - component: {fileID: 3625249586448146384}
   - component: {fileID: 457043066870357150}
   - component: {fileID: 2778858438104700699}
-  - component: {fileID: 9209350963486205091}
   - component: {fileID: 5990384706881057111}
   - component: {fileID: 552868402599385224}
   - component: {fileID: 5467833425558699237}
+  - component: {fileID: 6593035297335801966}
+  - component: {fileID: 1557830748427733980}
   m_Layer: 10
   m_Name: StoneGolem
   m_TagString: Untagged
@@ -283,70 +284,6 @@ MonoBehaviour:
   specialClip: Attack
   specialInterval: 5.5
   specialDuration: 1.4
---- !u!114 &9209350963486205091
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 935789479842009293}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e7ef095a2117e46428fab865dda07671, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  personality:
-    label: "\u901A\u7528"
-    aggression: 0.6
-    patience: 0.5
-    caution: 0.4
-    teamwork: 0.55
-    mobility: 0.5
-    dodgeChance: 0.35
-    reactionTime: 0.22
-    preferredGap: 1.7
-  walkSpeed: 1.6
-  chaseRadius: 9
-  loseExtra: 2.5
-  patrolHalfRange: 3
-  hurtStun: 0.4
-  hurtKnockback: 2.5
-  hurtDecel: 8
-  hurtReplayGuard: 0.18
-  dodgeSpeed: 7
-  dodgeDuration: 0.26
-  dodgeInvincible: 0.18
-  dodgeCooldown: 3.5
-  staggerDuration: 2
-  staggerInterruptsAttack: 1
-  deathHold: 1.85
-  killY: -30
-  stuckHopAfter: 0.8
-  stuckHopHeight: 1
-  stuckHopSpeed: 2.4
-  heavyTelegraphDamage: 22
-  telegraphEnabled: 0
-  attacks: []
-  logBrain: 0
-  drawGizmos: 1
-  flying: 0
-  hoverVy: 0
-  fullAI: 0
-  autoDetectFullAI: 1
-  comboChainWindow: 1.2
-  noDoubleKesa: 1
-  parryGuardHold: 0.18
-  reliableHitDist: 1.7
-  combo2Chance: 0.85
-  combo3Chance: 0.75
-  guardEnabled: 1
-  guardHoldTime: 1.3
-  guardCooldown: 4
-  guardRange: 2.9
-  guardChance: 0.8
-  guardHoldFrame: 5
-  parryStartFrame: 3
-  parryHitstop: 0.1
 --- !u!114 &5990384706881057111
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -421,3 +358,102 @@ MonoBehaviour:
   contactBlockThreshold: 0.3
   ledgeGuard: 1
   hitAnchorOnPivot: 0
+--- !u!114 &6593035297335801966
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 935789479842009293}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ac49ab0282cf4f4b9d3852c8f741404, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  personality:
+    label: "\u83BD\u592B"
+    aggression: 0.85
+    patience: 0.25
+    caution: 0.22
+    teamwork: 0.4
+    mobility: 0.3
+    dodgeChance: 0.18
+    reactionTime: 0.22
+    preferredGap: 1.65
+  walkSpeed: 1.2
+  chaseRadius: 8
+  loseExtra: 2.5
+  patrolHalfRange: 1.6
+  hurtStun: 0.38
+  hurtKnockback: 2.4
+  hurtDecel: 8
+  hurtReplayGuard: 0.18
+  dodgeSpeed: 7
+  dodgeDuration: 0.26
+  dodgeInvincible: 0.18
+  dodgeCooldown: 3.5
+  staggerDuration: 2
+  staggerInterruptsAttack: 1
+  deathHold: 1.85
+  killY: -30
+  stuckHopAfter: 0.8
+  stuckHopHeight: 1
+  stuckHopSpeed: 2.4
+  heavyTelegraphDamage: 22
+  telegraphEnabled: 1
+  attacks: []
+  logBrain: 0
+  drawGizmos: 1
+  style: 0
+  attackClips:
+  - Attack
+  attackDamage: 15
+  attackReach: 1.5
+  attackCooldown: 2.6
+  windupHold: 0.22
+  hitHeightMul: 1
+  hitCenterYMul: 0.5
+  contactRatio: 0.625
+  tunes: []
+  chains: []
+  chainChance: 0.7
+  keepMin: 3.4
+  keepMax: 7.5
+  projectileSpeed: 13
+  projectileHeight: 0.67499995
+  projectileForward: 0.72
+  projectileHitstop: 0.09
+  useBolt: 0
+  telegraphLightColor: {r: 0.45, g: 0.88, b: 1, a: 1}
+  telegraphLightSpan: 1.16
+  telegraphHeavySpan: 1.5
+  telegraphMaxWorld: 2.2
+  noDeathHold: 1.2
+--- !u!114 &1557830748427733980
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 935789479842009293}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 336c76f9efbfb084daed07d99018e60e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  anchorUV: {x: 0.96, y: 0.52}
+  manualTuning: 0
+  anchorFollow: 22
+  lightSpan: 1.45
+  heavySpan: 1.95
+  fallbackSize: 1.6
+  maxWorldSpan: 0
+  brightness: 1.1
+  pulseFloor: 0.68
+  lightColor: {r: 0.45, g: 0.88, b: 1, a: 1}
+  lightPulseHz: 9
+  heavyColor: {r: 1, g: 0.3, b: 0.24, a: 1}
+  heavyPulseHz: 6.5
+  fadeIn: 0.06
+  rampToHit: 0.65
+  burstLead: 0.2

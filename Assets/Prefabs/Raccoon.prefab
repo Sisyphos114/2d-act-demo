@@ -218,11 +218,12 @@ GameObject:
   - component: {fileID: 7403957789926346305}
   - component: {fileID: 506700853180363006}
   - component: {fileID: 3366201668424174788}
-  - component: {fileID: 7368888037094270102}
   - component: {fileID: 2825234269884096919}
   - component: {fileID: 9038472997976081890}
   - component: {fileID: 5373958767529532634}
   - component: {fileID: 793652922014278212}
+  - component: {fileID: 861625370617825354}
+  - component: {fileID: 7374273244903365661}
   m_Layer: 10
   m_Name: Raccoon
   m_TagString: Untagged
@@ -646,70 +647,6 @@ MonoBehaviour:
   specialClip: Attack1
   specialInterval: 4.5
   specialDuration: 1
---- !u!114 &7368888037094270102
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8758086940038850604}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e7ef095a2117e46428fab865dda07671, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  personality:
-    label: "\u901A\u7528"
-    aggression: 0.6
-    patience: 0.5
-    caution: 0.4
-    teamwork: 0.55
-    mobility: 0.5
-    dodgeChance: 0.35
-    reactionTime: 0.22
-    preferredGap: 1.7
-  walkSpeed: 1.6
-  chaseRadius: 9
-  loseExtra: 2.5
-  patrolHalfRange: 3
-  hurtStun: 0.4
-  hurtKnockback: 2.5
-  hurtDecel: 8
-  hurtReplayGuard: 0.18
-  dodgeSpeed: 7
-  dodgeDuration: 0.26
-  dodgeInvincible: 0.18
-  dodgeCooldown: 3.5
-  staggerDuration: 2
-  staggerInterruptsAttack: 1
-  deathHold: 1.85
-  killY: -30
-  stuckHopAfter: 0.8
-  stuckHopHeight: 1
-  stuckHopSpeed: 2.4
-  heavyTelegraphDamage: 22
-  telegraphEnabled: 0
-  attacks: []
-  logBrain: 0
-  drawGizmos: 1
-  flying: 0
-  hoverVy: 0
-  fullAI: 0
-  autoDetectFullAI: 1
-  comboChainWindow: 1.2
-  noDoubleKesa: 1
-  parryGuardHold: 0.18
-  reliableHitDist: 1.7
-  combo2Chance: 0.85
-  combo3Chance: 0.75
-  guardEnabled: 1
-  guardHoldTime: 1.3
-  guardCooldown: 4
-  guardRange: 2.9
-  guardChance: 0.8
-  guardHoldFrame: 5
-  parryStartFrame: 3
-  parryHitstop: 0.1
 --- !u!114 &2825234269884096919
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -801,3 +738,170 @@ MonoBehaviour:
   clip: Hurt
   hold: 1
   keepFacing: 1
+--- !u!114 &861625370617825354
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8758086940038850604}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ac49ab0282cf4f4b9d3852c8f741404, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  personality:
+    label: "\u8001\u7EC3"
+    aggression: 0.62
+    patience: 0.62
+    caution: 0.55
+    teamwork: 0.7
+    mobility: 0.6
+    dodgeChance: 0.4
+    reactionTime: 0.12
+    preferredGap: 1.25
+  walkSpeed: 2.3
+  chaseRadius: 10
+  loseExtra: 2.5
+  patrolHalfRange: 2.4
+  hurtStun: 0.38
+  hurtKnockback: 2.4
+  hurtDecel: 8
+  hurtReplayGuard: 0.18
+  dodgeSpeed: 7
+  dodgeDuration: 0.26
+  dodgeInvincible: 0.18
+  dodgeCooldown: 3.5
+  staggerDuration: 2
+  staggerInterruptsAttack: 1
+  deathHold: 1.85
+  killY: -30
+  stuckHopAfter: 0.8
+  stuckHopHeight: 1
+  stuckHopSpeed: 2.4
+  heavyTelegraphDamage: 22
+  telegraphEnabled: 1
+  attacks: []
+  logBrain: 0
+  drawGizmos: 1
+  style: 0
+  attackClips:
+  - Attack1
+  - Attack2
+  - Attack3
+  - IaiSlash
+  - Combo2
+  - Combo3
+  attackDamage: 9
+  attackReach: 1.05
+  attackCooldown: 1.5
+  windupHold: 0.08
+  hitHeightMul: 0.95
+  hitCenterYMul: 0.5
+  contactRatio: 0.53
+  tunes:
+  - clip: Attack1
+    contactRatio: 0.292
+    damage: 8
+    reach: 0.95
+    cooldown: 1.3
+    windupHold: -1
+    weight: 1.15
+    minRange: -1
+    maxRange: -1
+  - clip: Attack2
+    contactRatio: 0.531
+    damage: 10
+    reach: 1.1
+    cooldown: 1.5
+    windupHold: -1
+    weight: 1
+    minRange: -1
+    maxRange: -1
+  - clip: Attack3
+    contactRatio: 0.781
+    damage: 12
+    reach: 1.1
+    cooldown: 2
+    windupHold: -1
+    weight: 1.05
+    minRange: -1
+    maxRange: -1
+  - clip: IaiSlash
+    contactRatio: 0.469
+    damage: 16
+    reach: 1.75
+    cooldown: 3.4
+    windupHold: 0.14
+    weight: 0.85
+    minRange: -1
+    maxRange: -1
+  - clip: Combo2
+    contactRatio: 0.594
+    damage: 10
+    reach: 1.1
+    cooldown: 1.4
+    windupHold: -1
+    weight: 0.7
+    minRange: -1
+    maxRange: -1
+  - clip: Combo3
+    contactRatio: 0.719
+    damage: 12
+    reach: 1.15
+    cooldown: 1.8
+    windupHold: -1
+    weight: 0.7
+    minRange: -1
+    maxRange: -1
+  chains:
+  - from: Attack1
+    to: Combo2
+    linkAt: 0.92
+  - from: Combo2
+    to: Combo3
+    linkAt: 0.95
+  - from: Attack2
+    to: Attack3
+    linkAt: 0.95
+  chainChance: 0.7
+  keepMin: 3.4
+  keepMax: 7.5
+  projectileSpeed: 13
+  projectileHeight: 0.47249997
+  projectileForward: 0.72
+  projectileHitstop: 0.09
+  useBolt: 0
+  telegraphLightColor: {r: 0.45, g: 0.88, b: 1, a: 1}
+  telegraphLightSpan: 1.12
+  telegraphHeavySpan: 1.45
+  telegraphMaxWorld: 2
+  noDeathHold: 1.2
+--- !u!114 &7374273244903365661
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8758086940038850604}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 336c76f9efbfb084daed07d99018e60e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  anchorUV: {x: 0.96, y: 0.52}
+  manualTuning: 0
+  anchorFollow: 22
+  lightSpan: 1.45
+  heavySpan: 1.95
+  fallbackSize: 1.6
+  maxWorldSpan: 0
+  brightness: 1.1
+  pulseFloor: 0.68
+  lightColor: {r: 0.45, g: 0.88, b: 1, a: 1}
+  lightPulseHz: 9
+  heavyColor: {r: 1, g: 0.3, b: 0.24, a: 1}
+  heavyPulseHz: 6.5
+  fadeIn: 0.06
+  rampToHit: 0.65
+  burstLead: 0.2

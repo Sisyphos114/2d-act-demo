@@ -77,6 +77,7 @@ public class NaiwaAI : MonoBehaviour
     private Rigidbody2D _rb;
     private EnemyHealth _hp;
     private EnemySense _sense;
+    private AttackTelegraph _telegraph;
     private State _state = State.Patrol;
     private float _t;
     private float _chainT;
@@ -104,6 +105,19 @@ public class NaiwaAI : MonoBehaviour
             // 不能写死 1.7s（否则死亡动画播到一半就开始淡出）。
             float deathLen = _actor != null ? _actor.DurationOf("Death") : 0f;
             _hp.SetDeathHold(Mathf.Max(1.7f, deathLen));
+        }
+
+        // 攻击提示（2026-11-27 补）：摆架势那 1.5s 亮一颗红色星辉，玩家能读出「要突进了」。
+        // 之前 Stance 只是站定换姿势，隔屏看几乎看不出要打人 —— 这就是「攻击提示特效没做」。
+        // 星辉是运行时独立实体（AttackTelegraph），不烧进精灵帧。
+        _telegraph = AttackTelegraph.Ensure(gameObject);
+        if (_telegraph != null)
+        {
+            // 奶蛙体型矮（≈1.6u），默认 1.5/2.0 会亮出一颗 3u 的光斑盖住半个身子。
+            _telegraph.Configure(new Vector2(0.90f, 0.52f), 0.95f, 1.25f,
+                                 new Color(0.45f, 0.88f, 1f, 1f));
+            // 轮廓含头顶气泡，按身高倍数算会到 3.3u → 按绝对尺寸封顶
+            _telegraph.maxWorldSpan = 1.35f;
         }
     }
 
@@ -137,6 +151,7 @@ public class NaiwaAI : MonoBehaviour
                 // 到 Enter(Dash) 才锁定，两者永远同源。
                 _dir = AimDir();
                 if (_actor != null) _actor.SetDir(_dir);
+                if (_telegraph != null) _telegraph.SetFacing(_dir);   // 架势期一直对准玩家，光跟着翻
                 _rb.velocity = new Vector2(0f, _rb.velocity.y);
                 if (_t >= stanceDuration) Enter(State.Dash);
                 break;
@@ -170,6 +185,9 @@ public class NaiwaAI : MonoBehaviour
     private void Enter(State s)
     {
         if (_dead) return;
+        // 任何状态切换先收光：星辉只在「架势 → 突进」这一段亮着，
+        // 突进 / 大笑 / 巡逻期间还亮着就成了误导（玩家会以为还要再打一下）。
+        if (_telegraph != null) _telegraph.Stop();
         _state = s;
         Transitions++;
         _t = 0f;
@@ -186,6 +204,8 @@ public class NaiwaAI : MonoBehaviour
                 _dir = AimDir();
                 if (_actor != null) _actor.SetDir(_dir);
                 _actor.Play("Stance", true);
+                // 架势全程亮红灯（重招），命中时刻 ≈ Dash 起手 → 光在起手瞬间自动收掉
+                if (_telegraph != null) _telegraph.Begin(stanceDuration, true, _dir);
                 break;
             case State.Dash:
                 _dashStartX = _rb != null ? _rb.position.x : transform.position.x;

@@ -38,6 +38,10 @@ public class AttackTelegraph : MonoBehaviour
     public float heavySpan = 1.95f;
     [Tooltip("身体高度算不出来时的兜底世界尺寸（正常不会用到）")]
     public float fallbackSize = 1.6f;
+    [Tooltip("星辉绝对尺寸上限（世界单位）。0 = 不限制。\n" +
+             "投弹手 / 奶蛙这类轮廓里含气球或大装饰的角色，按身高倍数算会得到 2.4~3.3u 的巨型光斑，" +
+             "直接把角色糊住（2026-11-27 实机截图验证）—— 用这个值按绝对尺寸封顶。")]
+    public float maxWorldSpan = 0f;
 
     [Header("亮度")]
     [Tooltip("整体亮度倍率（加法混合）。超过 1.2 中心会糊成一片白，别再往上推")]
@@ -123,6 +127,16 @@ public class AttackTelegraph : MonoBehaviour
         _placed = false;
         if (_arm != null) _arm.enabled = false;
         if (_core != null) _core.enabled = false;
+    }
+
+    /// <summary>
+    /// 只改朝向镜像（不重启脉冲 / 不重置淡入）。
+    /// 用于「前摇期角色还会转身跟着玩家」的招式（奶蛙架势 1.5s 内每帧对准玩家）：
+    /// 重新 Begin 会把淡入和包络重置，光会一直忽明忽暗。
+    /// </summary>
+    public void SetFacing(int facing)
+    {
+        _facing = facing;
     }
 
     public bool IsPlaying { get { return _playing; } }
@@ -233,6 +247,8 @@ public class AttackTelegraph : MonoBehaviour
         float span = _heavy ? heavySpan : lightSpan;
         float want = bodyH > 0.01f ? bodyH * span : fallbackSize;
         want *= (0.88f + 0.12f * p) * (0.96f + 0.04f * pulse);
+        // 绝对尺寸封顶：轮廓里含气球 / 大装饰的角色，按身高倍数算会大得糊屏
+        if (maxWorldSpan > 0.01f) want = Mathf.Min(want, maxWorldSpan);
         if (_size <= 0.0001f) _size = want;
         else _size = Mathf.Lerp(_size, want, 1f - Mathf.Exp(-anchorFollow * 0.6f * Time.deltaTime));
 

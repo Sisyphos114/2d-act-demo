@@ -83,6 +83,7 @@ public class BomberAI : MonoBehaviour
     private EnemySense _sense;
     private Rigidbody2D _rb;
     private AudioSource _audio;
+    private AttackTelegraph _telegraph;
     private State _state = State.IdleHover;
     private float _t;
     private int _dir = 1;
@@ -110,6 +111,20 @@ public class BomberAI : MonoBehaviour
         {
             _hp.OnDamaged += HandleDamaged;
             _hp.OnDeath += HandleDeath;
+        }
+
+        // 攻击提示（2026-11-27 补）：Draw（掏弹）→ Reveal（显示弹种）这一整段亮星辉，
+        // 到 Throw 起手收掉。之前投弹手只有「篮子里托着东西」的动作，隔屏读不出要砸下来，
+        // 高处的 Nuke 更是毫无预兆 —— 现在重弹（炸弹 / 核弹）亮红、石头 / 火瓶亮蓝。
+        _telegraph = AttackTelegraph.Ensure(gameObject);
+        if (_telegraph != null)
+        {
+            // 尺寸按「角色可见身高倍数」算，而投弹手的轮廓包含整颗热气球，用默认 1.4/1.85
+            // 会得到一颗 4u 的巨型光斑把画面糊住（2026-11-27 实机截图验证）。
+            _telegraph.Configure(new Vector2(0.86f, 0.60f), 0.55f, 0.72f,
+                                 new Color(0.45f, 0.88f, 1f, 1f));
+            // 绝对尺寸封顶：气球在场时按倍数算不可控，直接给 1.5u 上限
+            _telegraph.maxWorldSpan = 1.50f;
         }
     }
 
@@ -209,6 +224,8 @@ public class BomberAI : MonoBehaviour
     private void Enter(State s)
     {
         if (_dead && s != State.Dead) return;
+        // 状态切换先收光：只让「Draw → Throw」这一段亮着，出手 / 落地 / 休息都该灭
+        if (_telegraph != null) _telegraph.Stop();
         _state = s;
         Transitions++;
         _t = 0f;
@@ -225,6 +242,10 @@ public class BomberAI : MonoBehaviour
                 _actor.Play("Draw", true);
                 _kind = RollKind();
                 LastKind = (int)_kind;
+                // 提示时长 = 掏弹 + 展示弹种，正好到 Throw 起手（命中时刻再往后由弹药自己飞）
+                if (_telegraph != null)
+                    _telegraph.Begin(DurationOf("Draw") + RevealDuration(_kind),
+                                     _kind == AmmoKind.Bomb || _kind == AmmoKind.Nuke, _dir);
                 break;
             case State.Reveal:
                 _actor.HoldLastFrame("Draw");   // 末帧本来就是空手托举姿势，不新出片
