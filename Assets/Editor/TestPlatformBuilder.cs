@@ -12,10 +12,25 @@ using UnityEngine.Tilemaps;
 /// 需求（2026-11-27）：每个 / 每几个怪物一块平台，平台之间悬空、只靠一座桥相连，
 /// 按地形分组（沙漠 / 森林 / 城市）。
 ///
-/// 桥（2026-11-27 二次定稿，按用户给的参考图）：用 <c>Platforms_19</c> 那张「木桩 + 绳栏 + 木板」
+/// 桥（2026-11-27 三次定稿，视觉重做）：用 <c>Platforms_19</c> 那张「木桩 + 绳栏 + 木板」
 /// 的吊桥 sprite，桥面碰撞是一根水平 BoxCollider2D，**顶面严格等于地面顶面 y = 1.0**，
 /// 摆在 <c>Ground</c> 层 —— 主角和所有怪物走的都是同一份地面判定，谁都掉不下去，
 /// 怪物也能追着主角过桥。
+///
+/// 视觉（2026-11-27 16:xx 用户反馈「桥墩悬空」后重做）：
+///   · 贴图里两根木桩是「顶天立地」的（从 sprite 最上一行一直到最下一行），
+///     桥面木板顶面在 115px（0.898u）处。旧做法把 sprite 底对齐到 0.102 让桥面齐平台面，
+///     于是木桩底垂到崖下 0.9u、悬在断崖的虚空里 —— 看起来就是两条腿悬空。
+///   · 现在把整座桥**横向拉宽**，木桩随之内缩到台面上（桩内沿压在崖沿内侧），
+///     桥面木板多出来的那一段压在台面上。
+///   · 再把桥**排到 deco 层**（层序低于 Ground）：压在台面上的木板、埋在台面下的木桩下半段
+///     全被地面 tile 盖住，只在断崖开口处露出来 —— 视觉上木桩就是插进地里的，
+///     桥面从崖壁里伸出来。同场景的 Rocks 装饰也是这个做法。
+///   · 整体再往下压 <see cref="BridgeSink"/>（0.03u），桥面略低于草地，看起来像嵌进去的。
+///   · 贴图另外做了一份「去草根」的派生图 <c>Assets/Art/Tiles/Bridge_Rope.png</c>：
+///     原图两根木桩根部各有一丛草，木桩内缩后那丛草正好露在断崖外侧的空中（看着像悬空杂草）。
+///     由菜单 3 从图集重新生成，把断崖外侧可见的桩根草叶擦透明。
+///     注意：sprite 底部 0..45 行整段清空，所以桩底是平口 —— 但它在台面下 0.9u，永远被地面盖住。
 ///
 /// 为什么碰撞是一根「平的」而不是跟着桥面下垂的弧：桥面木板在贴图里中间比两端低 17px(0.13u)，
 /// 若用阶梯碰撞，角色会被 0.06u 的竖直台阶边挡住（2D 没有 step-up 逻辑）；
@@ -27,14 +42,19 @@ using UnityEngine.Tilemaps;
 /// 菜单：
 ///   Tools/测试场/1 - 分区平台与桥（World_Demo）  —— 幂等：先删旧 Bridges/TestPlates 再重建
 ///   Tools/测试场/2 - 校验分区（只读）            —— 打印台面、断崖、桥、怪物归属
+///   Tools/测试场/3 - 重建桥精灵图（去桩根草叶）  —— 从图集重新派生 Bridge_Rope.png
 /// </summary>
 public static class TestPlatformBuilder
 {
     public const string ScenePath = "Assets/Scenes/World_Demo.unity";
     private const string BackupPath = "Assets/Scenes/_backup/World_Demo_beforePlatforms.unity";
 
-    // 吊桥（木桩 + 绳栏 + 木板），来自 Assets/Art/Tiles/06_Platforms.png 的 Platforms_19
+    // 吊桥（木桩 + 绳栏 + 木板）。预制体引用的是「去草根」的派生图 Bridge_Rope.png，
+    // 源图是 Assets/Art/Tiles/06_Platforms.png 的 Platforms_19，由菜单 3 重新派生。
     private const string BridgePrefabPath = "Assets/Prefabs/Environment/ENV_Bridge_Rope.prefab";
+    private const string AtlasPath = "Assets/Art/Tiles/06_Platforms.png";
+    private const string AtlasSpriteName = "Platforms_19";
+    private const string BridgeSpritePath = "Assets/Art/Tiles/Bridge_Rope.png";
 
     /// <summary>桥面木板顶面距 sprite 底部的距离（单位 u）。逐像素统计贴图 70..350 列的最长不透明段得出。</summary>
     private const float BoardTopFromSpriteBottom = 0.898f;
@@ -44,10 +64,23 @@ public static class TestPlatformBuilder
 
     /// <summary>
     /// 桥向两侧各伸进台面多少（u）。桥的**视觉**总宽 = 断崖宽 + 2×这个值。
-    /// 取 0.22：木桩（贴图左右两根立柱，缩放后半宽约 0.30u）会有一大半压在崖沿土地上，
-    /// 只有外侧一小条露在崖外，看起来像钉在崖边；再大的话木桩会整个悬空。
+    /// 贴图里木桩就在 sprite 的最左/最右边缘（桩体 18..59 / 408..448 px，中心 px 234），
+    /// 换算后桩内沿距 sprite 中心 1.367u（PPU 128）。要让桩内沿落在断崖口外 0.08u 以上，
+    /// 需要 sprite 半宽 ≥ 2.08 → 缩放 ≥ 1.49，取 1.50（= 宽度 5.5u、两侧各 0.75u）。
+    /// 多出来的这一段被 Ground 层的 tile 盖住，不会露出「桥板压在草地上」的怪画面。
     /// </summary>
-    private const float BridgeOverlap = 0.22f;
+    private const float BridgeOverlap = 0.75f;
+
+    /// <summary>桥整体往下压多少（u）。桥面顶面比地面略低一点，看起来像嵌进台面里。</summary>
+    private const float BridgeSink = 0.03f;
+
+    /// <summary>
+    /// 桥的渲染排序：<c>deco</c> 层（层序在 Ground 之下）。
+    /// 关键点 —— 桥必须在**地面 tile 之下**，埋在台面里的木桩下半段和压在草地上的木板才会被地面吃掉。
+    /// 换回 Ground 层会把木桩下半段画在地面上，断崖口两侧就成了两条悬空的腿。
+    /// </summary>
+    private const string BridgeSortingLayer = "deco";
+    private const int BridgeSortingOrder = 20;
 
     /// <summary>
     /// 碰撞体比视觉额外伸出多少（u）。**必须接近 0**：桥面碰撞一旦伸进台面、
@@ -139,6 +172,88 @@ public static class TestPlatformBuilder
     public static void ValidateMenu()
     {
         Debug.Log(Validate());
+    }
+
+    // ============================================================
+    // 桥精灵图派生：擦掉桩根草叶
+    // 图集里 Platforms_19 两根木桩的根部各带一丛草。木桩内缩到台面上以后，
+    // 那丛草会露在断崖外侧的虚空里（看着像悬空的杂草），所以派生一张干净的图给预制体用。
+    // 规则：sprite 局部像素坐标（原点左下）——
+    //   · rows 0..45：整段擦掉（这一带只有桩根和草，全部埋在台面下 0.9u，永远看不到）
+    //   · rows 46..80：只擦绿色（草叶尖），红色/褐色木纹保留
+    //   · 只处理 cols 52..152 与 316..416 两根桩的根部范围
+    // ============================================================
+    [MenuItem("Tools/测试场/3 - 重建桥精灵图（去掉桩根草叶）")]
+    public static void RebuildBridgeSpriteMenu()
+    {
+        RebuildBridgeSprite();
+        Debug.Log("[桥精灵图] 已重建 " + BridgeSpritePath);
+    }
+
+    public static void RebuildBridgeSprite()
+    {
+        Sprite src = null;
+        foreach (var a in AssetDatabase.LoadAllAssetsAtPath(AtlasPath))
+        {
+            var s = a as Sprite;
+            if (s != null && s.name == AtlasSpriteName) { src = s; break; }
+        }
+        if (src == null) throw new System.Exception("图集里找不到 sprite：" + AtlasSpriteName);
+
+        // 图集贴图是不可读的，先 Blit 到 RT 再读回来
+        var tex = src.texture;
+        var rt = new RenderTexture(tex.width, tex.height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+        Graphics.Blit(tex, rt);
+        var prev = RenderTexture.active;
+        RenderTexture.active = rt;
+        var atlas = new Texture2D(tex.width, tex.height, TextureFormat.RGBA32, false);
+        atlas.ReadPixels(new Rect(0, 0, tex.width, tex.height), 0, 0);
+        atlas.Apply();
+        RenderTexture.active = prev;
+        Object.DestroyImmediate(rt);
+
+        int x0 = (int)src.rect.x, y0 = (int)src.rect.y;
+        int w = (int)src.rect.width, h = (int)src.rect.height;
+        var px = atlas.GetPixels(x0, y0, w, h);
+        Object.DestroyImmediate(atlas);
+
+        for (int y = 0; y <= 80; y++)
+        {
+            for (int x = 0; x < w; x++)
+            {
+                bool inBox = (x >= 52 && x <= 152) || (x >= 316 && x <= 416);
+                if (!inBox) continue;
+                var c = px[y * w + x];
+                if (c.a < 0.35f) continue;
+                bool kill = y <= 45 || (c.g > c.b * 1.05f && c.g >= c.r * 0.95f && c.g > 0.04f);
+                if (!kill) continue;
+                c.a = 0f;
+                px[y * w + x] = c;
+            }
+        }
+
+        var outTex = new Texture2D(w, h, TextureFormat.RGBA32, false);
+        outTex.SetPixels(px);
+        outTex.Apply(true);
+        System.IO.File.WriteAllBytes(BridgeSpritePath, outTex.EncodeToPNG());
+        Object.DestroyImmediate(outTex);
+
+        AssetDatabase.ImportAsset(BridgeSpritePath, ImportAssetOptions.ForceUpdate);
+        var ti = (TextureImporter)AssetImporter.GetAtPath(BridgeSpritePath);
+        ti.textureType = TextureImporterType.Sprite;
+        ti.spriteImportMode = SpriteImportMode.Single;
+        ti.spritePixelsPerUnit = src.pixelsPerUnit;
+        ti.filterMode = FilterMode.Point;
+        ti.textureCompression = TextureImporterCompression.Uncompressed;
+        ti.alphaIsTransparency = true;
+        ti.mipmapEnabled = false;
+        ti.wrapMode = TextureWrapMode.Clamp;
+        var st = new TextureImporterSettings();
+        ti.ReadTextureSettings(st);
+        st.spriteAlignment = (int)SpriteAlignment.BottomCenter;
+        st.spriteMeshType = SpriteMeshType.FullRect;
+        ti.SetTextureSettings(st);
+        ti.SaveAndReimport();
     }
 
     public static string Build()
@@ -307,11 +422,11 @@ public static class TestPlatformBuilder
         float scaleX = (gap + BridgeOverlap * 2f) / spriteW;
         go.transform.localScale = new Vector3(scaleX, 1f, 1f);
 
-        sr.sortingLayerName = "Ground";
-        sr.sortingOrder = 20;                   // 高于 GroundShade(2)/GroundStrata(3)，低于 Gameplay 里的角色
+        sr.sortingLayerName = BridgeSortingLayer;   // deco：在地面 tile 之下，木桩下半段被地面盖住
+        sr.sortingOrder = BridgeSortingOrder;
 
-        // 竖直：让「木板顶面」正好落在世界 y = GroundTop
-        go.transform.position = new Vector3((x0 + x1) * 0.5f, GroundTop - BoardTopFromSpriteBottom, 0f);
+        // 竖直：让「木板顶面」落在世界 y = GroundTop 略下一点的位置
+        go.transform.position = new Vector3((x0 + x1) * 0.5f, GroundTop - BoardTopFromSpriteBottom - BridgeSink, 0f);
 
         // 碰撞：一根平顶薄板，顶面 = GroundTop（与两侧地面齐平，走过去不绊脚、不掉缝）
         SetBridgeCollider(go, gap, scaleX);
@@ -333,7 +448,8 @@ public static class TestPlatformBuilder
 
         var bc = go.AddComponent<BoxCollider2D>();
         bc.size = new Vector2(worldW / scaleX, BridgeColliderThickness);   // size 是本地坐标，要除以水平缩放
-        bc.offset = new Vector2(0f, BoardTopFromSpriteBottom - BridgeColliderThickness * 0.5f);
+        // 桥整体下压了 BridgeSink，碰撞体要补回来，保证顶面仍然是世界 y = GroundTop
+        bc.offset = new Vector2(0f, BoardTopFromSpriteBottom + BridgeSink - BridgeColliderThickness * 0.5f);
         bc.sharedMaterial = null;               // 无摩擦材质，避免贴墙/贴边卡住
     }
 
