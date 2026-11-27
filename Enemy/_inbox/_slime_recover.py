@@ -34,6 +34,42 @@ def log(m):
     print(f"[{time.strftime('%H:%M:%S')}] {m}", flush=True)
 
 
+def md5_of(path):
+    import hashlib
+    h = hashlib.md5()
+    with open(path, "rb") as f:
+        for blk in iter(lambda: f.read(1 << 20), b""):
+            h.update(blk)
+    return h.hexdigest()
+
+
+def dup_target(path):
+    """同一角色目录里已经有 md5 完全相同的 mp4 → 说明这是上一条 job 的片子。
+
+    2026-11-28 事故：机甲 MissileFire.mp4 与 MatrixCharge.mp4 md5 相同
+    （c4b10ffd75b152caa60bb101c8214dba），MatrixCharge 的兜底取回抓到的是
+    MissileFire 的会话页。两条都是 4s / 1:1，probe_video 的时长画幅校验拦不住，
+    必须靠「同目录已有同 md5」这条判据。
+    """
+    me = os.path.abspath(path)
+    d = os.path.dirname(me)
+    if not os.path.isdir(d):
+        return None
+    h = md5_of(me)
+    for n in sorted(os.listdir(d)):
+        if not n.lower().endswith(".mp4"):
+            continue
+        p = os.path.join(d, n)
+        if os.path.abspath(p) == me:
+            continue
+        try:
+            if md5_of(p) == h:
+                return n
+        except Exception:
+            continue
+    return None
+
+
 E_VIDEO_SRC = """(() => {
     const vs = [...document.querySelectorAll('video')];
     const s = [];
@@ -54,13 +90,17 @@ E_RES_MP4 = """(() => {
 })()"""
 
 E_COVER = """(() => {
-    const el = document.querySelector('[class*="play-icon-wrapper"]')
-        || document.querySelector('[class*="video-player-wrapper"]')
-        || document.querySelector('img[class*="cover"]');
-    if (!el) return '';
-    const b = el.getBoundingClientRect();
-    if (!b.width || !b.height) return '';
-    return [Math.round(b.x + b.width / 2), Math.round(b.y + b.height / 2)].join(',');
+    // 取**最后一张**视频封面 = 会话里最新的一条。
+    // 2026-11-28：原来用 document.querySelector 取第一条，等于永远点最老的那张卡片，
+    // 会话里有多条视频时必然抓错（机甲 MissileFire / MatrixCharge 串台事故）。
+    const els = [...document.querySelectorAll('[class*="play-icon-wrapper"], [class*="video-player-wrapper"], img[class*="cover"]')];
+    for (let i = els.length - 1; i >= 0; i--) {
+        const b = els[i].getBoundingClientRect();
+        if (b.width > 8 && b.height > 8) {
+            return [Math.round(b.x + b.width / 2), Math.round(b.y + b.height / 2)].join(',');
+        }
+    }
+    return '';
 })()"""
 
 
@@ -101,8 +141,25 @@ async def run(a):
             srcs = await c.js(E_VIDEO_SRC)
             if srcs:
                 log("  ✓ 拿到 <video> 直链（%d 条）" % len(srcs))
-                size = await _gen.download(srcs[0], a.out)
+                for i, u in enumerate(srcs):
+                    log("    [%d] %s" % (i, u[:110]))
+                pick = srcs[a.index] if -len(srcs) <= a.index < len(srcs) else srcs[-1]
+                log("  → 取索引 %d（共 %d 条）" % (srcs.index(pick), len(srcs)))
+                size = await _gen.download(pick, a.out)
                 log("⑩ 下载完成 %.2f MB" % (size / 1024 / 1024))
+                dup = dup_target(a.out)
+                if dup:
+                    # 不删、改后缀：目标路径必须保持不存在，batch 才会判这条 job 失败，
+                    # 而不是把上一条的片子当成新片接进流水线。
+                    bad = a.out + ".dup"
+                    try:
+                        if os.path.exists(bad):
+                            os.remove(bad)
+                        os.rename(a.out, bad)
+                    except Exception as e:
+                        log("  改后缀失败: %s" % e)
+                    log("!! 抓到的是重复片子（与 %s 同 md5），已改名为 %s" % (dup, os.path.basename(bad)))
+                    return "fail:dup(%s)" % dup
                 return "ok"
 
         # 兜底：performance 资源
@@ -113,6 +170,17 @@ async def run(a):
                 try:
                     size = await _gen.download(u, a.out)
                     log("⑩ 下载完成 %.2f MB（%s）" % (size / 1024 / 1024, u[:80]))
+                    dup = dup_target(a.out)
+                    if dup:
+                        bad = a.out + ".dup"
+                        try:
+                            if os.path.exists(bad):
+                                os.remove(bad)
+                            os.rename(a.out, bad)
+                        except Exception as e:
+                            log("  改后缀失败: %s" % e)
+                        log("!! 兜底抓到的也是重复片子（与 %s 同 md5）" % dup)
+                        return "fail:dup(%s)" % dup
                     return "ok"
                 except Exception as e:
                     log("  这条不行: " + str(e)[:120])
@@ -123,6 +191,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default="", help="会话页 URL；留空表示就地取当前页")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--index", type=int, default=-1,
+                    help="取第几条 <video>；默认 -1 = 最新一条（原来固定 srcs[0]，会抓最老的）")
     a = ap.parse_args()
 
     r = subprocess.run([sys.executable, os.path.join(ROOT, "Tools", "pipeline", "ensure_chrome.py"), "--minimized"])
