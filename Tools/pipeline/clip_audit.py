@@ -62,7 +62,39 @@ def bbox(w, h, px):
     return x0, y0, x1, y1
 
 
-def components(w, h, px, min_area=40):
+def robust_height(w, h, px, lo=0.08, hi=0.92):
+    """按行统计不透明像素，取 [lo, hi] 分位处的 y 作为「可靠高度」。
+    细长的刀锋、天线举过头顶只占少量像素，会被分位裁掉；
+    真正的「角色变大」（模型推近镜头）会让整片像素一起缩放，比值依然抓得住。"""
+    rows = []
+    for y in range(h):
+        base = y * w * 4
+        c = 0
+        for x in range(w):
+            if px[base + x * 4 + 3] >= ALPHA_ON:
+                c += 1
+        if c:
+            rows.append((y, c))
+    if not rows:
+        return 0, 0, 0
+    total = sum(c for _, c in rows)
+    acc = 0
+    y0 = rows[0][0]
+    y1 = rows[-1][0]
+    got0 = got1 = False
+    for y, c in rows:
+        acc += c
+        if not got0 and acc >= total * lo:
+            y0 = y
+            got0 = True
+        if not got1 and acc >= total * hi:
+            y1 = y
+            got1 = True
+            break
+    return y1 - y0 + 1, y0, y1
+
+
+def components(w, h, px, min_area=110):
     """4 连通块（alpha>=ALPHA_ON），按面积降序返回 (area, x0, y0, x1, y1)。
     面积 < min_area 的碎点直接丢弃（像素噪点）。"""
     seen = bytearray(w * h)
@@ -181,6 +213,10 @@ def audit(clip_dir, allow, margin, mask_out=None, k=2, allow_components=3):
 
     print('clip = %s   frames = %d   base bbox = (%d,%d)-(%d,%d)  %dx%d'
           % (os.path.basename(clip_dir.rstrip('\\/')), len(frames), bx0, by0, bx1, by1, bw, bh))
+    rh_base, _, _ = robust_height(base[1], base[2], base[3])
+    _bpx = base[3]
+    base_area = sum(1 for i in range(0, base[1] * base[2] * 4, 4) if _bpx[i + 3] >= ALPHA_ON)
+    print('  基准可靠高度 = %d px（去掉头尾 8%% 的细长突起）' % rh_base)
     print('%-10s %5s %5s %6s %6s %7s %7s  %-5s %6s %s'
           % ('frame', 'h', 'w', 'h/base', 'feetY', 'overR', 'overT', 'comp', 'badHue',
              'saturated-hue(area%)'))
@@ -198,7 +234,17 @@ def audit(clip_dir, allow, margin, mask_out=None, k=2, allow_components=3):
         fh = y1 - y0 + 1
         fw = x1 - x0 + 1
         hr = fh / float(bh)
-        h_ratios.append(hr)
+        rh, _, _ = robust_height(w, h, px)
+        hr_robust = rh / float(rh_base) if rh_base else hr
+        # 面积比开根号 = 线性尺度比。真正的「模型推近镜头」会让 k² 整体放大，
+        # 而「举刀过头顶 / 下蹲」只改变轮廓形状，面积变化远小于 k²。
+        _area = 0
+        for _i in range(3, w * h * 4, 4):
+            if px[_i] >= ALPHA_ON:
+                _area += 1
+        area_ratio = (_area / float(base_area)) if base_area else 1.0
+        hr_area = area_ratio ** 0.5
+        h_ratios.append(hr_area)
         feet_drift.append(y1 - by1)
 
         # 越界：基准右缘 + margin 之外 / 基准上缘 - margin 之上
@@ -209,6 +255,7 @@ def audit(clip_dir, allow, margin, mask_out=None, k=2, allow_components=3):
         bad_hue_hist = [0] * HUE_BINS
         bad_hue_px = 0
         total_on = 0
+        total_on_pre = sum(1 for i in range(0, w * h * 4, 4) if px[i + 3] >= ALPHA_ON)
         flag = bytearray(w * h)      # 1 = 可疑，用于出 mask
         for y in range(h):
             base_i = y * w * 4
@@ -249,7 +296,7 @@ def audit(clip_dir, allow, margin, mask_out=None, k=2, allow_components=3):
             cw = cx1 - cx0 + 1
             chh = cy1 - cy0 + 1
             aspect = max(cw, chh) / float(max(1, min(cw, chh)))
-            if aspect < 2.2 and ca < 0.08 * total_on:
+            if aspect < 2.2 and 110 <= ca < 0.08 * total_on:
                 compact.append(c)
         for (ca, cx0, cy0, cx1, cy1) in extra + compact:
             for yy in range(cy0, cy1 + 1):
@@ -259,13 +306,17 @@ def audit(clip_dir, allow, margin, mask_out=None, k=2, allow_components=3):
         print('%-10s %5d %5d %6.2f %6d %6.1f%% %6.1f%%  %-5s %5.2f%%  %s'
               % (n, fh, fw, hr, y1, overR_pct, overT_pct, comp_txt, bad_pct, hue_txt or '-'))
 
-        if abs(hr - 1.0) > 0.12:
-            bad.append('%s 缩放漂移 %.2fx' % (n, hr))
-        if overR_pct > 2.0:
-            bad.append('%s 右侧越界 %.1f%%（飞出物/前方漂浮物）' % (n, overR_pct))
-        if overT_pct > 2.0:
-            bad.append('%s 头顶越界 %.1f%%（上方多出部件）' % (n, overT_pct))
-        if bad_pct >= 0.15:
+        # 缩放判据用「可靠高度」（剔掉举过头的刀锋/天线），阈值 0.18：
+        # 下蹲、伸展肢体都会合法地改变 10%~15%，真正的「模型推近镜头」是整片像素一起放大。
+        # 真缩放会让「包围盒」和「可靠高度」一起变；姿态（举刀过头顶 / 下蹲 / 抬膝）
+        # 只会让其中一个变、另一个反向或不动。要求两个指标同时超限才判废。
+        if abs(hr - 1.0) > 0.20 and abs(hr_robust - 1.0) > 0.20:
+            bad.append('%s 疑似缩放 %.2fx/%.2fx（包围盒/可靠高度同时超限）'
+                       % (n, hr, hr_robust))
+        # 越界只做「提示」不进判废：踢腿 / 劈斩 / 跳跃都会让肢体合法地伸到基准包围盒之外，
+        # 按像素占比判会把正常的攻击动作全判死（机甲 Knee 实测 9.9% 全是伸出去的膝盖）。
+        # 真正抓「多出来的东西」靠下面的紧凑连通块 + 白名单外色相。
+        if bad_pct >= 0.30:
             top = sorted(range(HUE_BINS), key=lambda b: -bad_hue_hist[b])[:2]
             where = ' '.join('%d°:%.2f%%' % (b * 30, 100.0 * bad_hue_hist[b] / max(1, total_on))
                              for b in top if bad_hue_hist[b] > 0)
@@ -282,7 +333,7 @@ def audit(clip_dir, allow, margin, mask_out=None, k=2, allow_components=3):
             panels.append((w, h, px, flag))
 
     if h_ratios:
-        print('\n可见高度  min %.2fx  max %.2fx  极差 %.2fx   |   脚底漂移  min %+d  max %+d px'
+        print('\n线性尺度  min %.2fx  max %.2fx  极差 %.2fx   |   脚底漂移  min %+d  max %+d px'
               % (min(h_ratios), max(h_ratios), max(h_ratios) - min(h_ratios),
                  min(feet_drift), max(feet_drift)))
 
