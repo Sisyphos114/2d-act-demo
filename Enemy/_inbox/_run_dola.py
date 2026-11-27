@@ -177,7 +177,9 @@ def main():
         print(f"{act} extract rc={r.returncode} | " + " / ".join(tail), flush=True)
         results.append((act, "ok" if r.returncode == 0 else "extract-fail"))
 
-        if r.returncode == 0:
+        # 去绿斑只能对绿幕片做：蓝幕主体（机甲、冰系）跑 clean_green 会把蓝色当残留一通洗，
+        # 边缘被啃掉。extract 已经按 --chroma 去过渡边，这里只补绿幕的残留。
+        if r.returncode == 0 and j.get("chroma", "green") == "green":
             for thr in (15, 8):
                 cr = subprocess.run([PY, CLEAN, "--dir", outdir,
                                      "--cols", str(j.get("cols", 4)),
