@@ -81,6 +81,12 @@ public abstract class EnemyAgentBase : MonoBehaviour
     [Tooltip("关闭后这只怪不再显示预警光")]
     public bool telegraphEnabled = true;
 
+    [Header("重击倒地")]
+    [Tooltip("招式实际伤害 ≥ 该值 → 自动把主角打倒地（不用逐招勾 knockdown）。\n" +
+             "默认 14：武士的 14/15/18、掠夺者的 16/18/28、浣熊拔刀斩 16、石像魔 15 都会倒地，\n" +
+             "杂兵 7~12 的普攻以及狼人的单爪 3 不会。招式里的 neverKnockdown 可单独关掉。")]
+    public float knockdownDamage = 14f;
+
     [Header("招式表（数据驱动，加招式不用改代码）")]
     public AttackSpec[] attacks = new AttackSpec[0];
 
@@ -863,11 +869,15 @@ public abstract class EnemyAgentBase : MonoBehaviour
     /// <summary>
     /// 这一招算不算"重攻击"（决定预警光颜色）。
     /// 阈值与 DamageInfo.heavy 一致（damage >= 22），另外带击飞的招式一律按重攻击处理。
+    ///
+    /// 2026-11-28：把"会倒地"的招也算进来（`knockdown` 显式标记 ∨ 伤害 ≥ knockdownDamage）。
+    /// 否则会出现「蓝光轻击抬手，一挨就躺下」——预警光和实际后果对不上，玩家读不出该躲哪一招。
     /// </summary>
     protected virtual bool IsHeavyAttack(AttackSpec spec)
     {
         if (spec == null) return false;
-        return spec.damage >= heavyTelegraphDamage || spec.launch >= 4f;
+        return spec.damage >= heavyTelegraphDamage || spec.launch >= 4f
+               || spec.knockdown || spec.damage >= knockdownDamage;
     }
 
     /// <summary>
@@ -996,6 +1006,12 @@ public abstract class EnemyAgentBase : MonoBehaviour
         }
         DamageInfo info = DamageInfo.Basic(dmg, _dir, kb, launch, spec.hitstop);
         info.heavy = spec.damage >= 22f;
+        // 重击倒地：只在**最后一段**给。
+        // 多段招式的首段就把玩家打倒的话，躺地 1.8s 无敌会把后面几段全吃掉 ——
+        // 表现就是"两刀只疼了一下"，和只有一次判定没区别。
+        bool kdGate = !spec.neverKnockdown && (spec.knockdown || dmg >= knockdownDamage);
+        info.knockdown = kdGate && finalHit;
+        if (info.knockdown) info.heavy = true;      // 倒地一律按重击走受击表现
         info.poiseDamage = 0f;
         info.chainHit = chain;
         info.source = gameObject;

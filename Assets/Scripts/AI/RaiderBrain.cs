@@ -88,11 +88,19 @@ public class RaiderBrain : EnemyAgentBase
                 // 挥击帧在素材第 6 帧（@15fps = 0.40s），windup 0.55 后判定 → 略晚一点，
                 // 留给玩家读招；再长就会"刀已经收回去才掉血"，所以到此为止。
                 // 首帧定格 0.16s：把刀举起来的那个瞬间按住一拍，读招靠它。
+                //
+                // 2026-11-28：**这条 clip 是两刀，不是一刀**（用户反馈"两次攻击只有一次受击判定"）。
+                // Attack1Right.png 是 5×4=20 格 @15fps = 1.267s，逐格量刀身伸展：
+                //   格 7~9 右端 463~466px = 第一刀挥到最前（对应 clip 内 0.50~0.57s，就是现在的 windup 0.55）
+                //   格 10~12 又甩回左侧、格 13~14 右端 443~445px = **第二刀**挥到最前（clip 内 0.87~0.93s）
+                // 所以首段保持 windup 0.55（第一刀），第二刀用 extraHitAt 0.70 × 1.267 ≈ 0.887s 补一刀。
+                // 伤害从 18 拆成 9+9：总伤不变，但两刀各自走「判定 → 卡肉 → 火花」。
                 windupHold = 0.16f,
-                minRange = 0f, maxRange = 2.0f, windup = 0.55f, active = 0.12f, recover = 0.55f,
-                cooldown = 2.6f, damage = 18f, poiseDamage = 10f,
+                minRange = 0f, maxRange = 2.0f, windup = 0.55f, active = 0.12f, recover = 0.42f,
+                cooldown = 2.6f, damage = 9f, poiseDamage = 6f,
                 knockback = 3.0f, hitstop = 0.10f,
                 hitOffsetX = 0.85f, hitWidth = 1.35f, hitHeight = 1.9f, hitOffsetY = 0.95f,
+                hitCount = 2, extraHitAt = new float[] { 0.70f },
                 needsToken = true, weight = 1.0f,
             },
             new AttackSpec
@@ -102,7 +110,7 @@ public class RaiderBrain : EnemyAgentBase
                 minRange = 3.0f, maxRange = 8.5f, windup = 0.55f, active = 0.10f, recover = 0.45f,
                 // 冲撞是「特殊技能」：前摇后 9u/s 撞过来，命中必须要有一记重的卡肉
                 cooldown = 6.0f, damage = 16f, poiseDamage = 12f,
-                knockback = 3.6f, hitstop = 0.18f,
+                knockback = 3.6f, hitstop = 0.18f, knockdown = true,
                 hitOffsetX = 0.80f, hitWidth = 1.60f, hitHeight = 1.9f, hitOffsetY = 0.90f,
                 lungeSpeed = 9.0f, gapCloseFrom = 0.2f, hitDuringLunge = true, lungeMaxTime = 1.1f,
                 needsToken = true, weight = 1.15f,
@@ -120,7 +128,7 @@ public class RaiderBrain : EnemyAgentBase
                 // JumpSlam 专用动画尚未出片（当晚豆包改版+网络劣化，5 次尝试零额度失败），
                 // 素材入库后再拆成独立「跳砸」招式（actionId=JumpSlam），改动已备好。
                 cooldown = 8f, damage = 28f, poiseDamage = 30f,
-                knockback = 4.2f, launch = 3.0f, hitstop = 0.25f,
+                knockback = 4.2f, launch = 3.0f, hitstop = 0.25f, knockdown = true,
                 hitOffsetX = 0.95f, hitWidth = 1.80f, hitHeight = 2.2f, hitOffsetY = 0.95f,
                 leapHeight = 1.8f, leapMinRange = 2.4f, leapMaxDist = 4.6f, leapAhead = 0.5f,
                 needsToken = true, interruptibleByHeavy = true, weight = 1.3f,

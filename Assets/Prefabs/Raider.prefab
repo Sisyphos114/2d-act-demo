@@ -203,6 +203,7 @@ MonoBehaviour:
   hp: 240
   hitInvincible: 0
   invincible: 0
+  chainHitWindow: 0.45
   showWorldBar: 1
   showTopBar: 0
   sendDeathMessage: 1
@@ -286,6 +287,7 @@ MonoBehaviour:
   stuckHopSpeed: 2.4
   heavyTelegraphDamage: 22
   telegraphEnabled: 1
+  knockdownDamage: 14
   attacks:
   - name: "\u6A2A\u626B"
     actionId: 2
@@ -294,14 +296,19 @@ MonoBehaviour:
     windupHold: 0.16
     windup: 0.55
     active: 0.12
-    recover: 0.55
+    recover: 0.42
     hitTimeOverride: 0
     cooldown: 2.6
-    damage: 18
-    poiseDamage: 10
+    damage: 9
+    poiseDamage: 6
     knockback: 3
     launch: 0
     hitstop: 0.1
+    knockdown: 0
+    neverKnockdown: 0
+    hitCount: 2
+    extraHitAt:
+    - 0.7
     ranged: 0
     hitOffsetX: 0.85
     hitWidth: 1.35
@@ -336,6 +343,10 @@ MonoBehaviour:
     knockback: 3.6
     launch: 0
     hitstop: 0.18
+    knockdown: 1
+    neverKnockdown: 0
+    hitCount: 1
+    extraHitAt: []
     ranged: 0
     hitOffsetX: 0.8
     hitWidth: 1.6
@@ -370,6 +381,10 @@ MonoBehaviour:
     knockback: 4.2
     launch: 3
     hitstop: 0.25
+    knockdown: 1
+    neverKnockdown: 0
+    hitCount: 1
+    extraHitAt: []
     ranged: 0
     hitOffsetX: 0.95
     hitWidth: 1.8

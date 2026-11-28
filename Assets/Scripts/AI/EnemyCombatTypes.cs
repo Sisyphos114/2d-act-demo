@@ -187,6 +187,15 @@ public class AttackSpec
              "杂兵普攻 0.08~0.10；精英特殊技能（冲撞/跳砸/飞踢）0.15~0.25")]
     public float hitstop = 0f;
 
+    [Header("重击倒地")]
+    [Tooltip("命中把主角打倒地（大写镜头 / 躺地 1.8s 无敌）。\n" +
+             "**多段招式只在最后一段生效** —— 首段就把人打倒的话，后面几段会被倒地无敌全吃掉。\n" +
+             "不勾也会按「实际伤害 ≥ knockdownDamage（默认 14）」自动倒地，见 EnemyAgentBase")]
+    public bool knockdown = false;
+    [Tooltip("永不倒地：覆盖「伤害够高就自动倒地」的规则。\n" +
+             "轻招、连段的中间段、或者你不想让玩家躺下的招都勾它")]
+    public bool neverKnockdown = false;
+
     [Header("多段命中（连抓 / 多段连击）")]
     [Tooltip("这一招一共结算几次命中（含首段）。1 = 单段；3 = 三连抓。\n" +
              "每一段都独立走「判定盒 → 伤害 → 卡肉 → 火花」，所以打中的是同一批人就会得到多次卡肉。")]

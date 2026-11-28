@@ -202,6 +202,7 @@ MonoBehaviour:
   hp: 50
   hitInvincible: 0
   invincible: 0
+  chainHitWindow: 0.45
   showWorldBar: 1
   showTopBar: 0
   sendDeathMessage: 1
@@ -268,6 +269,7 @@ MonoBehaviour:
   stuckHopSpeed: 2.4
   heavyTelegraphDamage: 22
   telegraphEnabled: 1
+  knockdownDamage: 14
   attacks:
   - name: "\u7A81\u523A"
     actionId: 2
@@ -284,6 +286,10 @@ MonoBehaviour:
     knockback: 3.5
     launch: 0
     hitstop: 0.09
+    knockdown: 0
+    neverKnockdown: 0
+    hitCount: 1
+    extraHitAt: []
     ranged: 0
     hitOffsetX: 0.75
     hitWidth: 1.2
