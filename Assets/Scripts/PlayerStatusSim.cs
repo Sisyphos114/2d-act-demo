@@ -24,6 +24,13 @@ public struct DamageInfo
     /// </summary>
     public float poiseDamage;
 
+    /// <summary>
+    /// 同一招式的后续段（三连抓的第 2/3 爪、多段连击的后续拍）。
+    /// true 时：可以穿过「这一招自己上一次命中给的受击无敌」，但**不刷新硬直、不刷新无敌**。
+    /// 由攻击方在 AttackSpec.hitCount &gt; 1 时对第 2 段起置位（EnemyAgentBase.DefaultMeleeHit）。
+    /// </summary>
+    public bool chainHit;
+
     public static DamageInfo Basic(float dmg, int dirSign, float kx = 3.5f, float ky = 2.5f,
                                    float hitstop = 0f)
     {
@@ -36,6 +43,7 @@ public struct DamageInfo
         // 精英怪的特殊技能应该在 AttackSpec.hitstop 里显式给值，不走兜底。
         d.hitstop = hitstop;
         d.source = null;
+        d.chainHit = false;
         return d;
     }
 }
@@ -90,6 +98,9 @@ public class PlayerStatusSim : MonoBehaviour, IDamageable
     public float hitStunTime = 1.05f;
     [Tooltip("受击后多久允许用闪避取消硬直（秒）")]
     public float dodgeCancelAfter = 0.25f;
+    [Tooltip("连段追打窗口（秒）：同一招的后续爪在这段时间内可以穿过自己上一爪给的受击无敌。\n" +
+             "要比招式内两拍之间的间隔大、比 0.55s 受击无敌小。三连抓实测两爪间隔 0.167s（+卡肉），取 0.45 够宽")]
+    public float chainHitWindow = 0.45f;
     [Tooltip("受伤卡肉：小伤害的保底时长（秒）。攻击方在 DamageInfo.hitstop 里填了值就用它的")]
     public float hurtHitstop = 0.08f;
     [Tooltip("受伤卡肉：大伤害的上限（秒）。按 damage 在 [hurtHitstopDamageLow, hurtHitstopDamageHigh] 之间线性插值")]
@@ -168,6 +179,25 @@ public class PlayerStatusSim : MonoBehaviour, IDamageable
         }
     }
     public bool IsHpBelow(float ratio) { return Hp01 < ratio; }
+
+    /// <summary>
+    /// 连段追打是否放行（只对「同一来源、同一招的后续爪」生效）。
+    ///
+    /// 为什么需要：受击无敌 0.55s，而三连抓的两爪只隔 0.167s —— 不放行的话后两爪全被判成免伤，
+    /// 表现就是"狼人抓三下，只有第一下有卡肉/掉血"。但不能无脑放行，下面几种情况必须挡住：
+    ///   · 玩家翻滚/闪避的无敌帧 → 躲开了就是躲开了，不能被同一招继续追打；
+    ///   · 击倒（躺地免伤）与重生保护 → 这两样是保命机制，任何招式都不许穿；
+    ///   · 换了来源（另一只怪、另一招）→ 那是新的攻击，该重新走无敌判定。
+    /// </summary>
+    private bool ChainHitAllowed(DamageInfo info)
+    {
+        if (!info.chainHit) return false;
+        if (info.source == null || info.source != _chainSource) return false;
+        if (_knockTimer > 0f || _respawnInvulnLeft > 0f) return false;
+        if (_pc != null && _pc.IsInvincible) return false;
+        if (_invulnLeft <= 0f) return true;   // 本来就没有受击无敌：正常结算
+        return _hitElapsed > 0f && _hitElapsed <= chainHitWindow;
+    }
 
     // ---------------- 控制：催眠（臭企鹅） ----------------
     /// <summary>
@@ -335,6 +365,7 @@ public class PlayerStatusSim : MonoBehaviour, IDamageable
     private float _atkDebuffMul = 1f;   // 悲伤减益倍率
     private float _debuffFlash;         // 减益紫闪剩余
     private float _hitElapsed;          // 受击已过时间（>0 = 仍在硬直）
+    private GameObject _chainSource;    // 上一次命中的来源（连段追打要核对是不是同一招同一个人）
     private float _knockTimer;          // 击倒剩余
     private float _dazeLeft;            // 催眠剩余（>0 = 失控中）
     private float _hypnoImmuneLeft;     // 变身恢复后的催眠免疫剩余
@@ -527,7 +558,9 @@ public class PlayerStatusSim : MonoBehaviour, IDamageable
         }
 
         // ① 无敌判定（闪避无敌帧 ∨ 受击无敌 ∨ 重生无敌）
-        if (IsInvincible)
+        //    `chainHit` 是「同一招的后续爪」：拦的只是**这一招自己**上一次命中的受击无敌，
+        //    否则 0.55s 的受击无敌会把三连抓的后两爪全吃掉 —— 表现就是"三爪只有一爪有反馈"。
+        if (IsInvincible && !ChainHitAllowed(info))
         {
             // 免伤反馈分两种：
             //   正在闪避     → 交给 PlayerController 演「闪避成功」（冲击环 + 火花，完美档金色）
@@ -554,13 +587,23 @@ public class PlayerStatusSim : MonoBehaviour, IDamageable
         if (_pc != null) _pc.ApplyHurtKnockback();
 
         // ④ 进入硬直 + 受击无敌
-        _hitElapsed = 0.0001f;
-        _invulnLeft = hitInvincibleTime;
-        if (_pc != null)
+        //    连段追打（第 2/3 爪）**不重置**这两样：重置会让硬直一轮一轮续到 3.15s（三爪 = 三次满硬直），
+        //    玩家从第一爪起就彻底动不了。追打的语义是"在原有硬直里再挨一下"，所以只扣血、只补卡肉。
+        _chainSource = info.source;
+        if (info.chainHit && _hitElapsed > 0f)
         {
-            // Hit_* 状态没有移动打断转换，但 PlayerController 仍会按输入推速度 →
-            // 必须显式吞掉输入，否则会出现「播着受击动画却在滑行」
-            _pc.hurtLockTimer = info.knockdown ? Mathf.Max(knockdownDuration, hitStunTime) : hitStunTime;
+            // 留着已有的 _hitElapsed / _invulnLeft / hurtLockTimer
+        }
+        else
+        {
+            _hitElapsed = 0.0001f;
+            _invulnLeft = hitInvincibleTime;
+            if (_pc != null)
+            {
+                // Hit_* 状态没有移动打断转换，但 PlayerController 仍会按输入推速度 →
+                // 必须显式吞掉输入，否则会出现「播着受击动画却在滑行」
+                _pc.hurtLockTimer = info.knockdown ? Mathf.Max(knockdownDuration, hitStunTime) : hitStunTime;
+            }
         }
 
         // ⑤ 播动作：先就位朝向，再发 Trigger（与 FireAction 约定一致）

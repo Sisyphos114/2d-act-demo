@@ -39,6 +39,8 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     public float hitInvincible = 0f;
     [Tooltip("永久无敌（调试 / 剧情无敌用）。技能无敌请用 SetInvincibleFor(秒)，不要勾这里")]
     public bool invincible = false;
+    [Tooltip("连段追打窗口（秒）：同一招的后续爪可以穿过自己上一爪给的受击无敌（同 PlayerStatusSim.chainHitWindow）")]
+    public float chainHitWindow = 0.45f;
 
     [Header("血条")]
     [Tooltip("头顶血条（跟随角色，世界空间）")]
@@ -111,6 +113,8 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     // ---------------- 内部 ----------------
     private bool _dead;
     private float _invulnLeft;
+    private GameObject _chainSource;   // 上一次命中的来源（连段追打核对用）
+    private float _chainUntil;         // 追打窗口截止（Time.time）
     private SpriteRenderer _sr;
     private Color _baseColor = Color.white;
 
@@ -163,10 +167,14 @@ public class EnemyHealth : MonoBehaviour, IDamageable
             info.damage *= incomingDamageMul;
         if (info.damage <= 0f) return DamageResult.Ignored;
 
-        if (_invulnLeft > 0f || invincible) return DamageResult.Dodged;
+        if ((_invulnLeft > 0f || invincible) && !ChainHitAllowed(info)) return DamageResult.Dodged;
+
+        // 连段追打：只在第一段刷新无敌帧，否则后续爪会把自己锁在无敌里
+        _chainSource = info.source;
+        _chainUntil = Time.time + Mathf.Max(0f, chainHitWindow);
 
         hp = Mathf.Max(0f, hp - info.damage);
-        if (hitInvincible > 0f) _invulnLeft = hitInvincible;
+        if (hitInvincible > 0f && !info.chainHit) _invulnLeft = hitInvincible;
 
         OnHealthChanged?.Invoke(Hp01);
         OnDamaged?.Invoke(info, Hp01);
@@ -177,6 +185,20 @@ public class EnemyHealth : MonoBehaviour, IDamageable
             return DamageResult.Killed;
         }
         return DamageResult.Applied;
+    }
+
+    /// <summary>
+    /// 连段追打是否放行（同一来源、同一招的后续爪）。
+    /// 与 PlayerStatusSim.ChainHitAllowed 同一口径：只穿"自己上一爪给的受击无敌"，
+    /// 永久无敌（剧情/调试）与换了来源的攻击一律照常吃无敌帧。
+    /// </summary>
+    private bool ChainHitAllowed(DamageInfo info)
+    {
+        if (!info.chainHit) return false;
+        if (invincible) return false;
+        if (info.source == null || info.source != _chainSource) return false;
+        if (Time.time > _chainUntil) return false;
+        return _invulnLeft > 0f;
     }
 
     /// <summary>便捷重载：只要伤害数字（旧调用方 / 调试键用）。</summary>

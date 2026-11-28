@@ -184,6 +184,7 @@ MonoBehaviour:
   hp: 45
   hitInvincible: 0
   invincible: 0
+  chainHitWindow: 0.45
   showWorldBar: 1
   showTopBar: 0
   sendDeathMessage: 1
@@ -448,7 +449,7 @@ MonoBehaviour:
     mobility: 0.8
     dodgeChance: 0.45
     reactionTime: 0.14
-    preferredGap: 1.25
+    preferredGap: 1.35
   walkSpeed: 3
   chaseRadius: 11
   loseExtra: 2.5
@@ -477,19 +478,33 @@ MonoBehaviour:
   attackClips:
   - Attack
   attackDamage: 9
-  attackReach: 1.05
+  attackReach: 1.2
   attackCooldown: 1.25
   windupHold: 0.06
   hitHeightMul: 0.92
   hitCenterYMul: 0.5
   contactRatio: 0.458
-  tunes: []
+  tunes:
+  - clip: Attack
+    contactRatio: 0.458
+    damage: 3
+    reach: 1.2
+    cooldown: 1.25
+    windupHold: -1
+    weight: 1
+    minRange: -1
+    maxRange: 1.46
+    hitCount: 3
+    extraHitAt:
+    - 0.625
+    - 0.792
+    hitstop: 0.1
   chains: []
   chainChance: 0.7
   keepMin: 3.4
   keepMax: 7.5
   projectileSpeed: 13
-  projectileHeight: 0.47249997
+  projectileHeight: 0.54
   projectileForward: 0.72
   projectileHitstop: 0.09
   useBolt: 0

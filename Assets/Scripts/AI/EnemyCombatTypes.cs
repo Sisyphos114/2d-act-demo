@@ -187,6 +187,15 @@ public class AttackSpec
              "杂兵普攻 0.08~0.10；精英特殊技能（冲撞/跳砸/飞踢）0.15~0.25")]
     public float hitstop = 0f;
 
+    [Header("多段命中（连抓 / 多段连击）")]
+    [Tooltip("这一招一共结算几次命中（含首段）。1 = 单段；3 = 三连抓。\n" +
+             "每一段都独立走「判定盒 → 伤害 → 卡肉 → 火花」，所以打中的是同一批人就会得到多次卡肉。")]
+    public int hitCount = 1;
+    [Tooltip("第 2 段起各次命中的时刻（占 clip 长度的比例 0~1，从早到晚，不含首段）。\n" +
+             "例：狼人三连抓实测爪尖峰值帧 f5.5/f7.5/f9.5 of 12 → 首段 contact=0.458，这里填 [0.625, 0.792]。\n" +
+             "留空 = 从首段时刻到 0.90 均分。")]
+    public float[] extraHitAt = new float[0];
+
     [Header("远程（弓手）")]
     [Tooltip("远程招式：不做判定盒命中，改为在命中时刻 spawn 投射物（见 ArcherBrain.OnAttackHit）")]
     public bool ranged = false;
@@ -267,6 +276,18 @@ public class AttackSpec
             // 连段从第 N 帧起播：那 N 帧的时间不用再等
             return Mathf.Max(0.02f, t - Mathf.Max(0f, runtimeSkipTime));
         }
+    }
+
+    /// <summary>
+    /// 第 i 段（i 从 1 开始 = 首段之后的第 1 个补段）命中的绝对时刻（秒，从出招起算）。
+    /// 比例是相对 clip 长度的，跟 fps 无关；首帧定格会把整段动画往后推，所以 hold 要加回来。
+    /// </summary>
+    public float ExtraHitTime(int i)
+    {
+        if (extraHitAt == null || i - 1 < 0 || i - 1 >= extraHitAt.Length) return HitTime;
+        float hold = Mathf.Max(0f, windupHold);
+        float t = hold + Mathf.Clamp01(extraHitAt[i - 1]) * Mathf.Max(0.01f, clipLength);
+        return Mathf.Max(HitTime + 0.02f, t - Mathf.Max(0f, runtimeSkipTime));
     }
 
     /// <summary>整招占用时长：不低于动画长度，避免动画被打断</summary>

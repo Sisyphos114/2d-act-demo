@@ -195,6 +195,15 @@ public abstract class EnemyAgentBase : MonoBehaviour
     /// <summary>命中结算：默认是近身单体判定，远程怪重写成 spawn 投射物</summary>
     protected virtual void OnAttackHit(AttackSpec spec) { DefaultMeleeHit(spec); }
 
+    /// <summary>
+    /// 本次 OnAttackHit 属于这一招的第几段（0 = 首段，1.. = 连抓的后续爪）。
+    /// 只由 AttackRoutine 在调用前后写入/清零；结算侧用它把后续段标成 `DamageInfo.chainHit`，
+    /// 这样受击方知道「这是同一招的追打」，可以穿过自己上一爪给的受击无敌、但不刷新硬直。
+    /// 做成字段而不是改签名：派生脑（SeedanceBrain / ArcherBrain / SeedanceCombatBrain）
+    /// 全部重写过 `OnAttackHit(AttackSpec)`，改签名会同时断掉这三处。
+    /// </summary>
+    protected int _hitIndex;
+
     /// <summary>这一帧想干什么（子类核心逻辑）</summary>
     protected abstract EnemyIntent Decide();
 
@@ -652,6 +661,7 @@ public abstract class EnemyAgentBase : MonoBehaviour
 
         float t = 0f;
         bool hitResolved = false;
+        _hitIndex = 0;
 
         // 腾空招式：滞空时间由"最高点高度"反推，保证跳起来的高度与落地时刻自洽
         // （对称抛物线：最高点 H = g·T² / 8 → T = √(8H/g)，g 取刚体实际重力加速度）
@@ -777,6 +787,26 @@ public abstract class EnemyAgentBase : MonoBehaviour
             }
             OnAttackHit(spec);
             hitResolved = true;
+
+            // ---------- 多段命中（连抓 / 多段连击） ----------
+            // 一条 clip 里有 3 次爪击 → 就该结算 3 次，每段各自走「判定盒 → 伤害 → 卡肉 → 火花」。
+            // 只打一次的话，表现上是「三爪只有一爪有肉感」，而且后两爪完全不掉血。
+            if (spec.hitCount > 1 && spec.extraHitAt != null && spec.extraHitAt.Length > 0)
+            {
+                for (int h = 1; h < spec.hitCount; h++)
+                {
+                    float at = spec.ExtraHitTime(h);
+                    while (t < at)
+                    {
+                        if (!AliveCommitted()) yield break;
+                        t += Time.deltaTime;
+                        yield return null;
+                    }
+                    _hitIndex = h;
+                    OnAttackHit(spec);
+                }
+                _hitIndex = 0;
+            }
         }
 
         // 已经打出去了：立刻收光，光只在"前摇→命中"这一段亮着
@@ -940,10 +970,33 @@ public abstract class EnemyAgentBase : MonoBehaviour
             Debug.Log("[AI] " + name + " " + spec.name + " 命中 dx=" + _sense.Dx.ToString("0.00"), this);
 
         float dmg = spec.damage * _damageMul;
-        DamageInfo info = DamageInfo.Basic(dmg, _dir, spec.knockback, Mathf.Max(2.2f, spec.launch),
-                                           spec.hitstop);
+        // 多段招式的击退分配（三连抓必须这么给，否则"只有一爪有肉感"）：
+        //   · **中间几爪完全不给击退**：狼人抓的时候自己原地不动，把玩家推开 0.2u 就等于
+        //     把自己推出判定盒 —— 实机日志里就是「命中 dx=-1.42 → 挥空 dx=-1.65 ×2」；
+        //   · **最后一爪才打飞**（85%）：这一下才是"收尾"，也正好把玩家送到下一招的距离外。
+        // 单段招式（hitCount==1）保持原样，不受这条影响。
+        bool chain = _hitIndex > 0;
+        bool multi = spec.hitCount > 1;
+        bool finalHit = _hitIndex >= spec.hitCount - 1;
+        float kb = spec.knockback;
+        float launch = Mathf.Max(2.2f, spec.launch);
+        if (multi && !finalHit)
+        {
+            kb = 0f;          // 定身：让后两爪打得到
+            launch = 0f;
+        }
+        else if (multi)
+        {
+            kb *= 0.85f;
+        }
+        else if (chain)       // 理论上不会走到（多段必然会命中上面两个分支），兜底
+        {
+            kb *= 0.5f;
+        }
+        DamageInfo info = DamageInfo.Basic(dmg, _dir, kb, launch, spec.hitstop);
         info.heavy = spec.damage >= 22f;
         info.poiseDamage = 0f;
+        info.chainHit = chain;
         info.source = gameObject;
         return status.TakeDamage(info);
     }

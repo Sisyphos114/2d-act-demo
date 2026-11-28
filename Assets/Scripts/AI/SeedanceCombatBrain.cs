@@ -94,6 +94,12 @@ public class SeedanceCombatBrain : EnemyAgentBase
         public float minRange = -1f;
         [Tooltip("最大距离；<0 = 用 reach + 1.6（远程用 keepMax + 1）")]
         public float maxRange = -1f;
+        [Tooltip("这一招一共结算几次命中（含首段）。0/1 = 单段；3 = 三连抓")]
+        public int hitCount = 0;
+        [Tooltip("第 2 段起各次命中的时刻（占 clip 比例）；留空 = 从首段到 0.90 均分")]
+        public float[] extraHitAt = new float[0];
+        [Tooltip("命中卡肉时长（秒）；<0 = 按 damage 自动分级")]
+        public float hitstop = -1f;
     }
     public ClipTune[] tunes = new ClipTune[0];
 
@@ -316,8 +322,25 @@ public class SeedanceCombatBrain : EnemyAgentBase
             // 近战的 maxRange 就取「判定盒真实够到 + 玩家半宽余量」，不要在够不着的地方出招
             // （否则原地挥空刷屏，看起来像 AI 坏了）；远程射程按 keepMax 给。
             // 余量从 0.6 收到 0.4（2026-11-27 实机：1.57u 处连出 Attack2/3，判定盒到 1.45u，全是空刀）。
+            // 2026-11-28 再收到 0.30：主角胶囊体半宽 = 0.35u（Hero CapsuleCollider2D size.x 0.7），
+            // 所以只要 maxRange ≤ reach + 0.30，出招那一刻判定盒**一定**能碰到人；
+            // 取 0.4 会留 0.10u 的"看起来够得着、其实差一点"的空刀带（狼人实测就是这里挥空）。
             float maxR = t != null && t.maxRange > 0f ? t.maxRange
-                       : (style == CombatStyle.Ranged ? keepMax + 1.2f : reach + 0.4f);
+                       : (style == CombatStyle.Ranged ? keepMax + 1.2f : reach + 0.30f);
+
+            // 多段命中：hitCount > 1 时把"拍子"算出来，后续段的时刻按 clip 比例定（跟 fps 无关）
+            int hits = t != null && t.hitCount > 1 ? t.hitCount : 1;
+            float[] extraHits = t != null && t.extraHitAt != null ? t.extraHitAt : new float[0];
+            if (hits > 1 && extraHits.Length == 0)
+            {
+                // 没显式给拍子：从首段之后到 0.90 均分
+                float first = t != null && t.contactRatio > 0f ? t.contactRatio : contactRatio;
+                extraHits = new float[hits - 1];
+                for (int h = 0; h < extraHits.Length; h++)
+                    extraHits[h] = Mathf.Lerp(first, 0.90f, (h + 1f) / hits);
+            }
+            float stop = t != null && t.hitstop >= 0f ? t.hitstop
+                       : (dmg >= 14f ? 0.16f : (dmg >= 9f ? 0.11f : 0.09f));
 
             arr[i] = new AttackSpec
             {
@@ -334,7 +357,9 @@ public class SeedanceCombatBrain : EnemyAgentBase
                 damage = dmg,
                 poiseDamage = Mathf.Max(4f, dmg * 0.9f),
                 knockback = 2.0f + dmg * 0.08f,
-                hitstop = dmg >= 14f ? 0.16f : (dmg >= 9f ? 0.11f : 0.09f),
+                hitstop = stop,
+                hitCount = hits,
+                extraHitAt = extraHits,
                 ranged = style == CombatStyle.Ranged,
                 // 判定盒：中心在身前 55% 处、宽度 90% → 最远端正好 = reach
                 hitOffsetX = reach * 0.55f,

@@ -64,6 +64,29 @@ public static class SeedanceCombatSetup
         Debug.Log(Build());
     }
 
+    /// <summary>
+    /// 只重建一个角色。全量表会把 6 个已验收角色的 prefab 全部重写一遍 ——
+    /// 改单个角色的手感参数时不要动别人的序列化数据。
+    /// </summary>
+    [MenuItem("Tools/敌人/12b - 只重建狼人战斗 AI")]
+    public static void BuildWerewolfMenu() { Debug.Log(RebuildOnly("Werewolf")); }
+
+    /// <summary>批处理入口：Unity.exe -executeMethod SeedanceCombatSetup.BuildWerewolfBatch</summary>
+    public static void BuildWerewolfBatch() { Debug.Log(RebuildOnly("Werewolf")); }
+
+    public static string RebuildOnly(string key)
+    {
+        foreach (Cfg c in Configs())
+        {
+            if (c.prefab != key) continue;
+            string r = Apply(c);
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
+            return "[只重建 " + key + "]\n" + r;
+        }
+        return "[只重建] 找不到配置：" + key;
+    }
+
     public static string Build()
     {
         StringBuilder sb = new StringBuilder("[新角色战斗 AI] 写入 prefab\n");
@@ -186,14 +209,28 @@ public static class SeedanceCombatSetup
                 persona = "brute", lightSpan = 1.10f, heavySpan = 1.30f, maxTelegraph = 1.60f,
             },
 
-            // 狼人：双爪连抓（f5 / f9 两次前伸），取第一击 f5.5/12
+            // 狼人：双爪连抓 —— **一条 clip 里三爪**，所以是一条招式结算 3 次命中（hitCount=3），
+            // 不是三条 clip 串连段。三爪的爪尖峰值帧实测 f5.5 / f7.5 / f9.5 of 12（12fps → 1.000s）：
+            // 首段 contact = 5.5/12 = 0.458，后两拍 7.5/12 = 0.625、9.5/12 = 0.792。
+            // reach 1.05 → 1.20：逐帧量爪尖到身体轴 130px，1u = 106.9px → 1.217u，旧值 1.05 短了 0.17u；
+            // 再叠加「在 reach+0.4 处就出招」，判定盒最远 1.05 而人要 1.10 才碰得到 → 全是空刀。
             new Cfg
             {
                 prefab = "Werewolf", ranged = false,
                 clips = new string[] { "Attack" },
-                damage = 9f, reach = 1.05f, cooldown = 1.25f, windupHold = 0.06f, contact = 0.458f,
+                damage = 9f, reach = 1.20f, cooldown = 1.25f, windupHold = 0.06f, contact = 0.458f,
                 walkSpeed = 3.0f, chaseRadius = 11f, patrolHalf = 2.8f,
                 persona = "pack", lightSpan = 1.10f, heavySpan = 1.30f, maxTelegraph = 1.60f,
+                tunes = new SeedanceCombatBrain.ClipTune[]
+                {
+                    // 伤害按爪拆分：9 是整招总量，每爪 3（不然三爪全中就变成 27，比石头人还高）
+                    new SeedanceCombatBrain.ClipTune
+                    {
+                        clip = "Attack", contactRatio = 0.458f, damage = 3f, reach = 1.20f,
+                        cooldown = 1.25f, weight = 1.0f, maxRange = 1.46f,
+                        hitCount = 3, extraHitAt = new float[] { 0.625f, 0.792f }, hitstop = 0.10f,
+                    },
+                },
             },
 
             // 石像魔：10fps 重砸，f7.5/12 帧 → 0.625；伤害高、冷却长、走得慢
