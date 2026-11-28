@@ -932,6 +932,7 @@ public abstract class EnemyAgentBase : MonoBehaviour
         ReleaseToken();
         _currentAttack = null;
         _currentAttackIndex = -1;
+        _hitIndex = 0;          // 多段计数归零：中途被打断也不会把「第 3 段」的标记漏到下一招
         _state = AiState.Idle;
         _stateTimer = 0.12f;
         ApplyPose(ActionIdle, _dir);
