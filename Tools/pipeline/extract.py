@@ -323,7 +323,7 @@ def pick_even(items, n):
 
 
 def normalize(frames, cell_w, cell_h, feet_px, target_height=235, loop=True, ref_height=None,
-              frame_scale=None, preserve_airborne=False):
+              frame_scale=None, preserve_airborne=False, airborne_peak=None):
     """
     统一缩放 + 脚底对齐 + 水平居中。
 
@@ -359,6 +359,12 @@ def normalize(frames, cell_w, cell_h, feet_px, target_height=235, loop=True, ref
     clamped = 0
     frame_scale = frame_scale or {}
     corrected = 0
+
+    # ── 预扫：先算每帧缩放后的尺寸与「原始抬升」，用来定腾空压缩系数 ──
+    # 脚底线以上只有 foot_line-4 px 可用，而模型画的大跳常抬升 150~200px，
+    # 按原样 alpha_composite 会被静默切掉头顶。这里统一按比例压到放得下为止：
+    # 游戏里真正的位移由 SeedanceLocomotion.realJump 的冲量给，帧内只需「离地」观感。
+    plan = []
     for fi, f in enumerate(frames):
         st = f["st"]
         # 逐帧补偿：模型偶发在单个动作里把某几帧整体放大/缩小（实测掠夺者 Hurt #4~#8 大 10~18%）。
@@ -379,6 +385,23 @@ def normalize(frames, cell_w, cell_h, feet_px, target_height=235, loop=True, ref
             k = min(cell_w / w2, safe_h / h2)
             w2, h2 = max(1, int(w2 * k)), max(1, int(h2 * k))
             clamped += 1
+        lift = max(0.0, (y1_ground - st["y1"]) * sc) if preserve_airborne else 0.0
+        plan.append((st, crop, w2, h2, lift, sc))
+
+    air_k = 1.0
+    if preserve_airborne:
+        max_lift = max(p[4] for p in plan)
+        headroom = min(foot_line - 4 - p[3] for p in plan)
+        if max_lift > 1e-6:
+            if headroom < max_lift:
+                air_k = max(0.0, headroom / max_lift)
+            if airborne_peak is not None and airborne_peak > 0:
+                air_k = min(air_k, float(airborne_peak) / max_lift)
+            if air_k < 0.999:
+                print("  [airborne] 抬升 %.0fpx / 格内可用 %.0fpx → 压到 %.2f（峰值 %.0fpx）"
+                      % (max_lift, headroom, air_k, max_lift * air_k))
+
+    for st, crop, w2, h2, lift, sc in plan:
         crop = crop.resize((w2, h2), Image.NEAREST)
 
         # ⚠️ 画布必须全透明：这里曾经写死 (0,255,0,255) 绿底，
@@ -386,12 +409,7 @@ def normalize(frames, cell_w, cell_h, feet_px, target_height=235, loop=True, ref
         cell = Image.new("RGBA", (cell_w, cell_h), (0, 0, 0, 0))
         dx = (st["cx"] - cx_ref) * sc
         px = int(round(cell_w / 2 + dx - w2 / 2))
-        py = int(round(foot_line - h2))     # ← 脚底贴 foot_line
-        if preserve_airborne:
-            # y1 是原图 bbox 底边（PIL y 向下增大）；腾空帧 y1 更小 → lift>0 → 角色上移。
-            # 只保留「离地」，不保留「陷地」（max(0,...)），避免坏帧被抬起来。
-            lift = max(0.0, (y1_ground - st["y1"]) * sc)
-            py = int(round(foot_line - h2 - lift))
+        py = int(round(foot_line - h2 - lift * air_k))     # ← 脚底贴 foot_line（腾空帧按压缩后的抬升上移）
         cell.alpha_composite(crop, (max(0, min(cell_w - w2, px)), max(0, py)))
         out.append(cell)
     if clamped:
@@ -499,6 +517,9 @@ def main():
     ap.add_argument("--preserve-airborne", action="store_true",
                     help="保留画面内的腾空位移（跳扑/跳跃攻击用）。默认会把每帧 bbox 底边贴到统一"
                          "脚底基线，模型画出来的离地会被拉回地面；开启后以首尾贴地帧为地面基线保留上移量")
+    ap.add_argument("--airborne-peak", type=float, default=None,
+                    help="配合 --preserve-airborne：把腾空抬升的峰值压到指定像素（等比压缩）。"
+                         "不传则只在超出格子可用空间时自动压缩，绝不静默切头顶")
     ap.add_argument("--skip-raw", default="",
                     help="丢掉指定的**原始帧序号**（1 起，逗号分隔，支持 a-b 区间）。"
                          "用于单帧崩坏（挥砍画出刀光残影/多出一只手）——只剔那几帧再重抽，"
@@ -589,7 +610,8 @@ def main():
             raise SystemExit(f"--frame-scale 索引越界：{badk}（当前 {len(frames)} 帧）")
     cells, nstat = normalize(frames, args.cell_w, args.cell_h, args.feet_px, args.target_height,
                              ref_height=args.ref_height, frame_scale=fmap,
-                             preserve_airborne=args.preserve_airborne)
+                             preserve_airborne=args.preserve_airborne,
+                             airborne_peak=args.airborne_peak)
     n_cells = len(cells)
     use_cols = args.cols
     if n_cells % use_cols != 0:

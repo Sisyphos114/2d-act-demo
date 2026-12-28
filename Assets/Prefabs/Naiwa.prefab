@@ -182,6 +182,7 @@ MonoBehaviour:
   hp: 45
   hitInvincible: 0
   invincible: 0
+  chainHitWindow: 0.45
   showWorldBar: 1
   showTopBar: 0
   sendDeathMessage: 1
@@ -347,6 +348,34 @@ MonoBehaviour:
     - {fileID: -59646234, guid: 59be0720bd92e9745aee722e26f43705, type: 3}
     fps: 10
     loop: 0
+  - name: Taunt
+    frames:
+    - {fileID: -1180657431, guid: 438f3f361d716a247a9b59099d227987, type: 3}
+    - {fileID: 330520598, guid: 438f3f361d716a247a9b59099d227987, type: 3}
+    - {fileID: 1672502457, guid: 438f3f361d716a247a9b59099d227987, type: 3}
+    - {fileID: -1540793047, guid: 438f3f361d716a247a9b59099d227987, type: 3}
+    - {fileID: 479505703, guid: 438f3f361d716a247a9b59099d227987, type: 3}
+    - {fileID: -91096463, guid: 438f3f361d716a247a9b59099d227987, type: 3}
+    - {fileID: -606854370, guid: 438f3f361d716a247a9b59099d227987, type: 3}
+    - {fileID: -649942790, guid: 438f3f361d716a247a9b59099d227987, type: 3}
+    - {fileID: -808699762, guid: 438f3f361d716a247a9b59099d227987, type: 3}
+    - {fileID: 1880698194, guid: 438f3f361d716a247a9b59099d227987, type: 3}
+    - {fileID: 275924822, guid: 438f3f361d716a247a9b59099d227987, type: 3}
+    - {fileID: 596628114, guid: 438f3f361d716a247a9b59099d227987, type: 3}
+    - {fileID: -1946264346, guid: 438f3f361d716a247a9b59099d227987, type: 3}
+    - {fileID: 416363617, guid: 438f3f361d716a247a9b59099d227987, type: 3}
+    - {fileID: 383895217, guid: 438f3f361d716a247a9b59099d227987, type: 3}
+    - {fileID: 918185668, guid: 438f3f361d716a247a9b59099d227987, type: 3}
+    - {fileID: 1258441583, guid: 438f3f361d716a247a9b59099d227987, type: 3}
+    - {fileID: -1015426792, guid: 438f3f361d716a247a9b59099d227987, type: 3}
+    - {fileID: -852753348, guid: 438f3f361d716a247a9b59099d227987, type: 3}
+    - {fileID: 946377794, guid: 438f3f361d716a247a9b59099d227987, type: 3}
+    - {fileID: 1875508158, guid: 438f3f361d716a247a9b59099d227987, type: 3}
+    - {fileID: -1726254720, guid: 438f3f361d716a247a9b59099d227987, type: 3}
+    - {fileID: 879187926, guid: 438f3f361d716a247a9b59099d227987, type: 3}
+    - {fileID: 33987971, guid: 438f3f361d716a247a9b59099d227987, type: 3}
+    fps: 9
+    loop: 1
   spriteFacesLeft: 0
   oppositeBodyFacingClips: []
   idleClip: Idle
@@ -396,6 +425,7 @@ MonoBehaviour:
   stuckHopSpeed: 2.4
   heavyTelegraphDamage: 22
   telegraphEnabled: 0
+  knockdownDamage: 14
   attacks: []
   logBrain: 0
   drawGizmos: 1

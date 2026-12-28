@@ -112,42 +112,6 @@ MonoBehaviour:
   - clip: Hurt
     px: {x: 3, y: -14}
   frameOffsets:
-  - clip: Jump
-    frame: 0
-    px: {x: 0, y: -2}
-  - clip: Jump
-    frame: 1
-    px: {x: 0, y: -7}
-  - clip: Jump
-    frame: 2
-    px: {x: 0, y: -27}
-  - clip: Jump
-    frame: 3
-    px: {x: 0, y: 18}
-  - clip: Jump
-    frame: 4
-    px: {x: 0, y: 0}
-  - clip: Jump
-    frame: 5
-    px: {x: 0, y: -17}
-  - clip: Jump
-    frame: 6
-    px: {x: 0, y: -14}
-  - clip: Jump
-    frame: 7
-    px: {x: 0, y: -26}
-  - clip: Jump
-    frame: 8
-    px: {x: 0, y: -29}
-  - clip: Jump
-    frame: 9
-    px: {x: 0, y: -25}
-  - clip: Jump
-    frame: 10
-    px: {x: 0, y: -1}
-  - clip: Jump
-    frame: 11
-    px: {x: 0, y: -1}
   - clip: Attack3
     frame: 0
     px: {x: 0, y: -2}
@@ -196,6 +160,42 @@ MonoBehaviour:
   - clip: Attack3
     frame: 15
     px: {x: 0, y: -2}
+  - clip: Jump
+    frame: 0
+    px: {x: 0, y: -16}
+  - clip: Jump
+    frame: 1
+    px: {x: 0, y: -20}
+  - clip: Jump
+    frame: 2
+    px: {x: 0, y: 21}
+  - clip: Jump
+    frame: 3
+    px: {x: 0, y: 47}
+  - clip: Jump
+    frame: 4
+    px: {x: 0, y: 62}
+  - clip: Jump
+    frame: 5
+    px: {x: 0, y: 70}
+  - clip: Jump
+    frame: 6
+    px: {x: 0, y: 73}
+  - clip: Jump
+    frame: 7
+    px: {x: 0, y: 70}
+  - clip: Jump
+    frame: 8
+    px: {x: 0, y: 56}
+  - clip: Jump
+    frame: 9
+    px: {x: 0, y: 34}
+  - clip: Jump
+    frame: 10
+    px: {x: 0, y: -15}
+  - clip: Jump
+    frame: 11
+    px: {x: 0, y: -4}
   pixelsPerUnit: 128
   orderOffset: 1
   visible: 1
@@ -388,6 +388,7 @@ MonoBehaviour:
   hp: 40
   hitInvincible: 0
   invincible: 0
+  chainHitWindow: 0.45
   showWorldBar: 1
   showTopBar: 0
   sendDeathMessage: 1
@@ -781,6 +782,7 @@ MonoBehaviour:
   stuckHopSpeed: 2.4
   heavyTelegraphDamage: 22
   telegraphEnabled: 1
+  knockdownDamage: 14
   attacks: []
   logBrain: 0
   drawGizmos: 1
@@ -809,6 +811,9 @@ MonoBehaviour:
     weight: 1.15
     minRange: -1
     maxRange: -1
+    hitCount: 0
+    extraHitAt: []
+    hitstop: -1
   - clip: Attack2
     contactRatio: 0.531
     damage: 10
@@ -818,6 +823,9 @@ MonoBehaviour:
     weight: 1
     minRange: -1
     maxRange: -1
+    hitCount: 0
+    extraHitAt: []
+    hitstop: -1
   - clip: Attack3
     contactRatio: 0.781
     damage: 12
@@ -827,6 +835,9 @@ MonoBehaviour:
     weight: 1.05
     minRange: -1
     maxRange: -1
+    hitCount: 0
+    extraHitAt: []
+    hitstop: -1
   - clip: IaiSlash
     contactRatio: 0.469
     damage: 16
@@ -836,6 +847,9 @@ MonoBehaviour:
     weight: 0.85
     minRange: -1
     maxRange: -1
+    hitCount: 0
+    extraHitAt: []
+    hitstop: -1
   - clip: Combo2
     contactRatio: 0.594
     damage: 10
@@ -845,6 +859,9 @@ MonoBehaviour:
     weight: 0.7
     minRange: -1
     maxRange: -1
+    hitCount: 0
+    extraHitAt: []
+    hitstop: -1
   - clip: Combo3
     contactRatio: 0.719
     damage: 12
@@ -854,6 +871,9 @@ MonoBehaviour:
     weight: 0.7
     minRange: -1
     maxRange: -1
+    hitCount: 0
+    extraHitAt: []
+    hitstop: -1
   chains:
   - from: Attack1
     to: Combo2
@@ -865,6 +885,45 @@ MonoBehaviour:
     to: Attack3
     linkAt: 0.95
   chainChance: 0.7
+  enrageBelow: 0
+  enrageScoreBonus: 0.45
+  enrageSpeedMul: 1.25
+  volleyCount: 1
+  volleyGap: 0.16
+  quakeDamageMul: 0
+  quakeSpeed: 9.5
+  quakeRange: 4.4
+  quakeHitstop: 0.1
+  quakeBackRatio: 0.55
+  quakeCore: {r: 0.95, g: 0.88, b: 0.62, a: 1}
+  quakeGlow: {r: 0.72, g: 0.92, b: 0.55, a: 1}
+  chargeFrom: 0
+  chargeSpeed: 9.5
+  chargeMaxTime: 0.55
+  chargeCooldown: 6
+  chargeDamageMul: 1.35
+  chargeKnockback: 4.6
+  chargeHitstop: 0.2
+  chargeScore: 1.95
+  thornDamageMul: 0
+  thornRange: 6
+  thornSpacing: 0.82
+  thornStart: 0.55
+  thornCount: 6
+  thornInterval: 0.09
+  thornWarnTime: 0.32
+  thornHeight: 1.45
+  thornCooldown: 8
+  thornEnrageOnly: 1
+  thornScore: 1.85
+  thornKnockback: 2.2
+  thornKnockbackY: 0.9
+  thornHitstop: 0.07
+  thornCore: {r: 0.88, g: 1, b: 0.55, a: 1}
+  thornGlow: {r: 0.45, g: 0.86, b: 0.32, a: 1}
+  wallStunTime: 0
+  wallStunBounce: 2.6
+  wallStunSlide: 0.28
   keepMin: 3.4
   keepMax: 7.5
   projectileSpeed: 13
@@ -872,6 +931,14 @@ MonoBehaviour:
   projectileForward: 0.72
   projectileHitstop: 0.09
   useBolt: 0
+  projectileCore: {r: 0, g: 0, b: 0, a: 0}
+  projectileGlow: {r: 0, g: 0, b: 0, a: 0}
+  vfxElement: 
+  vfxBreath: 1
+  vfxMeleeImpact: 0
+  groundVfx: 
+  groundVfxForward: 0.8
+  groundVfxScale: 1
   telegraphLightColor: {r: 0.45, g: 0.88, b: 1, a: 1}
   telegraphLightSpan: 1.12
   telegraphHeavySpan: 1.45

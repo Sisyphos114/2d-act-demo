@@ -127,6 +127,96 @@ public static class EnemyMount
             parentName = "Enemies",
             position   = new Vector3(20.2f, 1.0f, 0f),
         },
+        // 2026-11-28 机甲（BOSS）：地面单位，体高 3.42u（boss 档手调到 1.6x）、宽约 4u，
+        // 玩家出生点右侧 x∈[7,20.5] 已被 8 只怪排满、塞不下，放到撑到 x≈20.6 之后的台地上。
+        // y 交给 snapToGround 吸地（台地顶面 y=3.0），不手填 —— 免得改地形后悬空/陷地。
+        // 若实机里和 x≥23 的老敌人实例叠精灵，先挪老实例，别动机甲（它要留出挥刀半径）。
+        new MountEntry
+        {
+            prefabPath = "Assets/Prefabs/Mecha.prefab",
+            parentName = "Enemies",
+            // 2026-11-29 实测：x=23.6 正好落在石拱门下的高草丛里，Foreground 层的灌木/仙人掌
+            // 会把机甲下半身整个盖住（角色在 Gameplay 层，压不过 Foreground）。右移到 25.2 的空地，
+            // 那里是台地边缘、没有前景植被。y 仍交给 snapToGround。
+            position   = new Vector3(31.0f, 3.0f, 0f),
+        },
+        // 2026-11-30 蜥蜴人（Wave1 12）：地面段 x∈[7,20.5] 已被 8 只怪排满，放到台地上。
+        // 机甲占 29~33，取 27 与它拉开；y 交给 snapToGround（台地顶面 y=3.0）。
+        // 若实机被 Foreground 草丛盖住（机甲在 23.6 中过这个坑），往右挪到空地，别动其他角色。
+        new MountEntry
+        {
+            prefabPath = "Assets/Prefabs/Lizardman.prefab",
+            parentName = "Enemies",
+            position   = new Vector3(27f, 3.0f, 0f),
+        },
+        // 2026-11-30 蝙蝠（Wave1 06）：飞行远程，吊在地面段上空。
+        // 地面段 x∈[7,20.5] 已被 8 只怪排满，放到台地上空 x=24（机甲 29~33 左侧、蜥蜴人 27 左侧）。
+        // 离地 1.6u：贴地怪身高都在 1.1~1.9u，蝙蝠悬在 1.6+ 不会被前景植被盖住，也高不过相机顶。
+        new MountEntry
+        {
+            prefabPath = "Assets/Prefabs/Bat.prefab",
+            parentName = "Enemies",
+            position   = new Vector3(24f, 2.6f, 0f),
+            snapToGround = false,
+        },
+        // 2026-12-01 哥布林蜥（Wave1 13）：四足大型，体高 1.85u、身长 ~2.8u，比蜥蜴人占地方。
+        // 台地上 蜥蜴人 27 / 机甲 31 / 蝙蝠 24（悬空 2.6）。放到台地左缘 x=21.5 ——
+        // 与蝙蝠（24）拉开 2.5u，不会被它的悬空高度压住，也不挤机甲的挥刀半径。
+        new MountEntry
+        {
+            prefabPath = "Assets/Prefabs/GoblinLizard.prefab",
+            parentName = "Enemies",
+            position   = new Vector3(21.5f, 3.0f, 0f),
+        },
+        // ---- 2026-12-05 Wave1 14-17（熊 / 岩石巨人 / 飞龙 / 森林守卫）----
+        // 地面段 x∈[7,20.5] 已被 8 只怪排满；台地 21.5(哥布林蜥) / 24(蝙蝠悬空) / 27(蜥蜴人) /
+        // 31(机甲 29~33) 也只剩零碎空隙。四个大体积角色（熊身长 ~3u、岩巨/森林守卫更高）
+        // 依次往右排到 35.5 ~ 46，间距 ≥3u 不叠精灵。y 一律交给 snapToGround：
+        // 台地顶面 y=3.0，改地形后自动跟随。若某条告警「14 单位内没有地面」，说明台地没铺到那里，
+        // 把它往左挪到空隙里，别动机甲和森林守卫的挥击半径。
+        new MountEntry
+        {
+            prefabPath = "Assets/Prefabs/Bear.prefab",
+            parentName = "Enemies",
+            position   = new Vector3(36.5f, 1.0f, 0f),
+        },
+        new MountEntry
+        {
+            prefabPath = "Assets/Prefabs/RockGiant.prefab",
+            parentName = "Enemies",
+            position   = new Vector3(42f, 1.0f, 0f),
+        },
+        new MountEntry
+        {
+            prefabPath = "Assets/Prefabs/Wyvern.prefab",
+            parentName = "Enemies",
+            position   = new Vector3(48f, 1.0f, 0f),
+        },
+        new MountEntry
+        {
+            prefabPath = "Assets/Prefabs/ForestGuardian.prefab",
+            parentName = "Enemies",
+            position   = new Vector3(55f, 1.0f, 0f),
+        },
+        // Wave1 18-20（2026-12-06）：沿用 14-17 的间距节奏（36.5 → 42 → 48 → 55，每档 5.5~7u）
+        new MountEntry
+        {
+            prefabPath = "Assets/Prefabs/UndeadKnight.prefab",
+            parentName = "Enemies",
+            position   = new Vector3(61f, 1.0f, 0f),
+        },
+        new MountEntry
+        {
+            prefabPath = "Assets/Prefabs/FrostDragon.prefab",
+            parentName = "Enemies",
+            position   = new Vector3(68f, 1.0f, 0f),
+        },
+        new MountEntry
+        {
+            prefabPath = "Assets/Prefabs/Witch.prefab",
+            parentName = "Enemies",
+            position   = new Vector3(74f, 1.0f, 0f),
+        },
     };
 
     /// <summary>只给「新角色接入」用：放这些，绝不重放老敌人。</summary>
@@ -140,6 +230,14 @@ public static class EnemyMount
         "Assets/Prefabs/Werewolf.prefab",
         "Assets/Prefabs/OrcCrossbow.prefab",
         "Assets/Prefabs/SkeletonMage.prefab",
+        "Assets/Prefabs/Mecha.prefab",
+        "Assets/Prefabs/Lizardman.prefab",
+        "Assets/Prefabs/Bat.prefab",
+        "Assets/Prefabs/GoblinLizard.prefab",   // 2026-12-01 Wave1 13
+        "Assets/Prefabs/Bear.prefab",           // 2026-12-05 Wave1 14
+        "Assets/Prefabs/RockGiant.prefab",      // Wave1 15
+        "Assets/Prefabs/Wyvern.prefab",         // Wave1 16
+        "Assets/Prefabs/ForestGuardian.prefab", // Wave1 17
     };
 
     // 将来会有的角色 prefab（现在可能还不存在）。只给排序层统一器/ActorSorting 用，
@@ -158,6 +256,10 @@ public static class EnemyMount
         "Assets/Prefabs/Werewolf.prefab",
         "Assets/Prefabs/OrcCrossbow.prefab",
         "Assets/Prefabs/SkeletonMage.prefab",
+        "Assets/Prefabs/Mecha.prefab",
+        "Assets/Prefabs/Lizardman.prefab",
+        "Assets/Prefabs/Bat.prefab",
+        "Assets/Prefabs/GoblinLizard.prefab",   // 2026-12-01 Wave1 13
     };
 
     // 对外暴露：排序层统一 / 自检要遍历的角色
@@ -215,6 +317,77 @@ public static class EnemyMount
 
     [MenuItem("Tools/敌人/12e - 只放浣熊浪人进场景", false, 12)]
     public static void MountRaccoonMenu() { MountRaccoon(); }
+
+    /// <summary>增量入口：只放机甲，不动其他角色的场景实例。</summary>
+    public static void MountMecha()
+    {
+        MountAllInternal(true, new[] { "Assets/Prefabs/Mecha.prefab" });
+    }
+
+    [MenuItem("Tools/敌人/12i - 只放机甲进场景", false, 12)]
+    public static void MountMechaMenu() { MountMecha(); }
+
+    /// <summary>2026-12-01 Wave1 13 哥布林蜥：只放它一个，不动其他实例。</summary>
+    public static void MountGoblinLizard()
+    {
+        MountAllInternal(true, new[] { "Assets/Prefabs/GoblinLizard.prefab" });
+    }
+
+    [MenuItem("Tools/敌人/12s - 只放哥布林蜥进场景", false, 12)]
+    public static void MountGoblinLizardMenu() { MountGoblinLizard(); }
+
+    /// <summary>2026-12-05 Wave1 14-17：只放熊/岩石巨人/飞龙/森林守卫，不动其他实例。</summary>
+    public static void MountWave1b()
+    {
+        MountAllInternal(true, new[]
+        {
+            "Assets/Prefabs/Bear.prefab",
+            "Assets/Prefabs/RockGiant.prefab",
+            "Assets/Prefabs/Wyvern.prefab",
+            "Assets/Prefabs/ForestGuardian.prefab",
+        });
+    }
+
+    /// <summary>
+    /// 批处理入口（-executeMethod EnemyMount.MountWave1bInWorldDemo）：
+    /// 只重摆这四只并存场景，不重切图 / 不重跑体型（调间距时用，秒级完成）。
+    /// batchmode 必须先显式打开 World_Demo。
+    /// </summary>
+    public static void MountWave1bInWorldDemo()
+    {
+        const string path = "Assets/Scenes/World_Demo.unity";
+        if (EditorSceneManager.GetActiveScene().path != path)
+            EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
+        MountWave1b();
+    }
+
+    /// <summary>2026-12-06 Wave1 18-20（亡灵骑士 / 冰霜巨龙 / 魔女）：只摆这三只，不动已验收角色。</summary>
+    public static void MountWave1c()
+    {
+        MountAllInternal(true, new[]
+        {
+            "Assets/Prefabs/UndeadKnight.prefab",
+            "Assets/Prefabs/FrostDragon.prefab",
+            "Assets/Prefabs/Witch.prefab",
+        });
+    }
+
+    /// <summary>增量入口：只放蜥蜴人，不动其他角色的场景实例。</summary>
+    public static void MountLizardman()
+    {        MountAllInternal(true, new[] { "Assets/Prefabs/Lizardman.prefab" });
+    }
+
+    [MenuItem("Tools/敌人/12n - 只放蜥蜴人进场景", false, 12)]
+    public static void MountLizardmanMenu() { MountLizardman(); }
+
+    /// <summary>增量入口：只放蝙蝠，不动其他角色的场景实例。</summary>
+    public static void MountBat()
+    {
+        MountAllInternal(true, new[] { "Assets/Prefabs/Bat.prefab" });
+    }
+
+    [MenuItem("Tools/敌人/12q - 只放蝙蝠进场景", false, 12)]
+    public static void MountBatMenu() { MountBat(); }
 
     /// <summary>
     /// 批处理入口（-executeMethod）：batchmode **不会**恢复上次打开的场景，

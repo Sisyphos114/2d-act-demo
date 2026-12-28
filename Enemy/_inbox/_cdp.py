@@ -147,10 +147,46 @@ class CDP:
         return None
 
     async def upload_via_chooser(self, xy, files):
+        """点「+」上传。两条路径（2026-12-05 补）：
+
+        * AI 创作页（/chat/create-image）：`+` 直接开系统文件选择器；
+        * 会话页（/chat/<id>）：`+` 弹菜单，必须再点「上传文件或图片」。
+          且该页的 BUTTON 对 `Input.dispatchMouseEvent` 不响应（点了不弹菜单），
+          必须先对 BUTTON 派发完整指针事件序列把菜单顶出来，
+          再用真实鼠标点菜单项 —— 菜单项反过来只认真实鼠标。
+        """
         await self.send("Page.enable")
         await self.send("Page.setInterceptFileChooserDialog", enabled=True)
         await self.click_at(*xy)
-        ev = await self.wait_event("Page.fileChooserOpened", timeout=12)
+        ev = await self.wait_event("Page.fileChooserOpened", timeout=8)
+
+        if not ev or not ev.get("backendNodeId"):
+            # 兜底：会话页菜单路径。
+            # 注意：上面的 click_at 有可能**已经**把菜单顶出来了（不同时刻行为不一致），
+            # 此时再补一次 tap 会把它切回去 —— 所以先查菜单，只有没有菜单才补 tap。
+            MENU = r"""(() => {
+              const kw = /上传文件|上传图片/;
+              const cand = [];
+              for (const el of document.querySelectorAll('div,span,li,button')) {
+                const t = (el.innerText || '').trim();
+                if (!t || t.length > 16 || !kw.test(t)) continue;
+                const b = el.getBoundingClientRect();
+                if (!b.width || !b.height) continue;
+                cand.push([b.width * b.height, Math.round(b.x + b.width / 2),
+                           Math.round(b.y + b.height / 2)]);
+              }
+              cand.sort((a, b) => a[0] - b[0]);
+              return cand[0] ? [cand[0][1], cand[0][2]] : null;
+            })()"""
+            item = await self.js(MENU)
+            if not item:
+                await self._tap_expr(xy[0], xy[1])
+                await asyncio.sleep(1.2)
+                item = await self.js(MENU)
+            if item:
+                await self.click_at(item[0], item[1])
+                ev = await self.wait_event("Page.fileChooserOpened", timeout=12)
+
         try:
             await self.send("Page.setInterceptFileChooserDialog", enabled=False)
         except Exception:
@@ -162,6 +198,22 @@ class CDP:
                         backendNodeId=ev["backendNodeId"])
         return {"ok": True, "backendNodeId": ev["backendNodeId"], "xy": xy,
                 "files": [os.path.basename(p) for p in paths]}
+
+    async def _tap_expr(self, x, y):
+        """对坐标下的 BUTTON 派发完整指针事件序列（React 会响应，CDP 鼠标不会）"""
+        return await self.js(r"""(() => {
+          const e = document.elementFromPoint(%d, %d);
+          const b = e && (e.closest('button,[role=button],li') || e);
+          if (!b) return null;
+          const r = b.getBoundingClientRect();
+          const cx = r.x + r.width / 2, cy = r.y + r.height / 2;
+          const o = {bubbles: true, cancelable: true, composed: true,
+                     clientX: cx, clientY: cy, view: window, button: 0, pointerId: 1};
+          for (const t of ['pointerover', 'pointerenter', 'pointerdown', 'mousedown',
+                           'pointerup', 'mouseup', 'click'])
+            b.dispatchEvent(new (t.startsWith('pointer') ? PointerEvent : MouseEvent)(t, o));
+          return b.tagName;
+        })()""" % (x, y))
 
     async def focus_type(self, selector, text):
         """聚焦输入框并用原生输入方式写入（兼容 React）"""

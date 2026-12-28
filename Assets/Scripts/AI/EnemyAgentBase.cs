@@ -32,6 +32,11 @@ public abstract class EnemyAgentBase : MonoBehaviour
 
     [Header("移动")]
     public float walkSpeed = 1.6f;
+    [Tooltip("远距离接近时的小跑倍率。Run 动画步频是 Walk 的 1.6 倍（0.84s vs 1.33s），" +
+             "速度不提就会滑步；提太多又会破坏追击平衡，1.5 是折中值")]
+    public float runSpeedMul = 1.5f;
+    [Tooltip("超过这个距离才小跑；贴到这个距离内改回走，避免顶着玩家冲刺")]
+    public float runThreshold = 2.6f;
     [Tooltip("发现玩家的水平距离")]
     public float chaseRadius = 9f;
     [Tooltip("丢失目标的宽容距离")]
@@ -181,6 +186,12 @@ public abstract class EnemyAgentBase : MonoBehaviour
     protected abstract int ActionWalk { get; }
     protected abstract int ActionHurt { get; }
     protected abstract int ActionDeath { get; }
+    /// <summary>
+    /// 追击 / 撤退时用的移动动作。默认退回 Walk —— 没做 Run 素材的角色行为完全不变。
+    /// 有 Run 的角色（目前只有哥布林）override 成自己的 Run，追击时步频更快。
+    /// 注意：这里只换动画，不改移动速度，所以不要指望它带来追击速度变化。
+    /// </summary>
+    protected virtual int ActionRun { get { return ActionWalk; } }
     /// <summary>破防动作；返回 -1 表示该角色没有破防动作（则原地待机代替）</summary>
     protected virtual int ActionStagger { get { return -1; } }
     /// <summary>闪避专用动作（后撤步）。没做的角色返回 -1，TryDodge 会退回借用 Walk 循环演出。</summary>
@@ -200,6 +211,27 @@ public abstract class EnemyAgentBase : MonoBehaviour
 
     /// <summary>命中结算：默认是近身单体判定，远程怪重写成 spawn 投射物</summary>
     protected virtual void OnAttackHit(AttackSpec spec) { DefaultMeleeHit(spec); }
+
+    /// <summary>
+    /// 冲撞（hitDuringLunge）撞到墙的回调 —— 撞墙不是"挥空"，而是这招打在了墙上。
+    /// 派生脑据此做「撞墙硬直」（撞懵 → 一段不能攻击的破绽窗口），必须在 EndAttack 之后才起效，
+    /// 因为此刻 AttackRoutine 还在跑，状态仍归它管。
+    /// at = 墙面接触点（世界坐标），用来放墙体崩尘 / 硬直烟尘。
+    /// </summary>
+    protected virtual void OnLungeWallHit(Vector2 at) { }
+
+    /// <summary>撞墙点：优先取碰撞盒前缘中点（体型差异大，不能用固定偏移估）</summary>
+    protected Vector2 WallContactPoint(int dir)
+    {
+        Collider2D c = GetComponent<Collider2D>();
+        if (c != null)
+        {
+            Bounds b = c.bounds;
+            return new Vector2(b.center.x + Mathf.Sign(dir) * (b.extents.x + 0.10f),
+                               b.min.y + b.size.y * 0.50f);
+        }
+        return new Vector2(transform.position.x + Mathf.Sign(dir) * 0.5f, FeetWorldY() + 0.8f);
+    }
 
     /// <summary>
     /// 本次 OnAttackHit 属于这一招的第几段（0 = 首段，1.. = 连抓的后续爪）。
@@ -229,7 +261,12 @@ public abstract class EnemyAgentBase : MonoBehaviour
 
         _motor = GetComponent<EnemyMotor>();
         if (_motor == null) _motor = gameObject.AddComponent<EnemyMotor>();
-        _motor.gravityScale = _rb != null ? Mathf.Max(0.01f, _rb.gravityScale) : 4f;
+        // 2026-11-30：原来无条件 Mathf.Max(0.01f, rb.gravityScale)。飞行单位在装配时
+        // rb.gravityScale 就是 0，被夹成 0.01 后会有「残余重力」—— 蝙蝠实测 8 秒从
+        // y=3.14 一路飘到贴地 y=1.02。真·悬浮单位必须保持 0，贴地怪照旧走 4/原值。
+        if (_rb == null) _motor.gravityScale = 4f;
+        else if (_rb.gravityScale <= 0.001f) { _motor.gravityScale = 0f; _rb.gravityScale = 0f; }
+        else _motor.gravityScale = Mathf.Max(0.01f, _rb.gravityScale);
 
         _poise = GetComponent<EnemyPoise>();
         _wisdom = new BattleWisdom(personality);
@@ -463,6 +500,13 @@ public abstract class EnemyAgentBase : MonoBehaviour
     {
         _state = AiState.Chase;
 
+        // 距离远时小跑接近：Run 的步频是 Walk 的 1.6 倍，速度不跟上就是「脚在打滑」；
+        // 但全程冲刺会让玩家没法躲，所以贴近到 runThreshold 内就退回走。
+        // 没有独立 Run 素材的角色（ActionRun 退回 ActionWalk）不提速 —— 否则等于把 Walk 播着却加速，滑步更明显。
+        bool hasRunClip = ActionRun != ActionWalk;
+        bool running = hasRunClip && _sense.HasTarget && _sense.Dist > runThreshold;
+        float spd = running ? speed * runSpeedMul : speed;
+
         // 别顶着玩家走：朝玩家方向移动且已贴身时停住。
         // （敌人碰撞体是实心的，一直往前走会把玩家铲到地图外 —— 实测会一路推到悬崖）
         if (_sense.HasTarget && _sense.Dist < 0.9f && Mathf.Sign(_sense.Dx) == dir)
@@ -517,11 +561,11 @@ public abstract class EnemyAgentBase : MonoBehaviour
         // 不再在这里无条件清零 _stuckTimer：卡住分支每 0.30s 才进一次，
         // 下一帧走正常路径就会把累计抹掉，脱困小跳永远攒不到 stuckHopAfter。
         // 清零统一交给 TrackChaseStall 在「真的动了」的那一帧做。
-        ApplyActionIfChanged(ActionWalk);
+        ApplyActionIfChanged(running ? ActionRun : ActionWalk);
 
         // SetVxChecked：速度被悬崖保护清掉时返回 false。
         // 这时**必须把动画切回 Idle** —— 否则就是玩家看到的「走路动画原地踏步」。
-        _chasePrevWrote = _motor.SetVxChecked(dir * speed);
+        _chasePrevWrote = _motor.SetVxChecked(dir * spd);
         if (!_chasePrevWrote)
         {
             ApplyActionIfChanged(ActionIdle);
@@ -559,8 +603,10 @@ public abstract class EnemyAgentBase : MonoBehaviour
         _state = AiState.Chase;
         FaceTowardsTarget();
         int away = Mathf.Abs(_sense.Dx) > 0.01f ? (_sense.Dx > 0f ? -1 : 1) : -_dir;
-        _motor.SetVx(away * BuffedWalkSpeed * speedScale);
-        ApplyActionIfChanged(ActionWalk);
+        // 撤退播的是 Run，速度同样要跟上步频，否则也是滑步；没 Run 素材的角色不提速
+        bool hasRun = ActionRun != ActionWalk;
+        _motor.SetVx(away * BuffedWalkSpeed * (hasRun ? runSpeedMul : 1f) * speedScale);
+        ApplyActionIfChanged(ActionRun);
     }
 
     protected void ApplyActionIfChanged(int actionId)
@@ -658,6 +704,13 @@ public abstract class EnemyAgentBase : MonoBehaviour
     /// <summary>连段下一招在 attacks 里的下标；-1 = 不接。</summary>
     protected virtual int ComboFollowUp(AttackSpec spec) { return -1; }
 
+    /// <summary>
+    /// 本招额外起手定格（秒），默认 0 = 原时序。
+    /// 派生类用它给特定招式加「聚波」前摇（火球/冰棱）：起手先站定聚气 extraHold 秒，再播攻击 clip。
+    /// 不走改写共享 AttackSpec.windupHold 的路子 —— 被打断时不需要还原，也不会把脏数据留给下一招。
+    /// </summary>
+    protected virtual float AttackExtraHold(AttackSpec spec) { return 0f; }
+
     protected virtual IEnumerator AttackRoutine(AttackSpec spec)
     {
         _state = AiState.Attack;
@@ -674,8 +727,9 @@ public abstract class EnemyAgentBase : MonoBehaviour
         // 距离小于 leapMinRange 时不出手腾空，就地砸 —— 否则贴脸还往上跳很蠢
         bool willLeap = spec.leapHeight > 0f && _sense.Dist >= spec.leapMinRange;
         float leapAirTime = 0f;
-        float hold = Mathf.Max(0f, spec.windupHold);
-        float eta = spec.HitTime;
+        float extraHold = Mathf.Max(0f, AttackExtraHold(spec));
+        float hold = Mathf.Max(0f, spec.windupHold) + extraHold;
+        float eta = spec.HitTime + extraHold;
         if (willLeap)
         {
             leapAirTime = Mathf.Sqrt(8f * Mathf.Max(0.1f, spec.leapHeight) / _motor.Gravity);
@@ -741,14 +795,58 @@ public abstract class EnemyAgentBase : MonoBehaviour
             // 冲撞：一路冲，撞到就停；被墙挡住 / 超时就收脚进后摇
             float dashT = 0f;
             float stalled = 0f;
+            float dashDust = 0f;
+            float wallT = 0f;           // 持续贴墙时长（区分"撞到玩家"与"撞到墙"）
+
+            // 起步那一记明显的蹬地尘：冲刺真正开始的第一帧才冒（不能放在出招起手，
+            // 起手到冲刺还有 0.5~0.7s 的蓄势，尘早冒出去就读成"还没冲就扬灰"）
+            {
+                int fxLayer0 = SortingLayer.NameToID("Gameplay");
+                FxBurst.Spawn(new Vector3(transform.position.x - _dir * 0.35f, FeetWorldY() + 0.10f, 0f),
+                              0.95f, fxLayer0, 9,
+                              new Color(0.92f, 0.86f, 0.72f, 0.70f),
+                              new Color(0.74f, 0.66f, 0.52f, 0.45f),
+                              0.34f, 5, BuffFxAssets.Dot, 0.14f, 0.62f, 2.2f);
+            }
+
             while (dashT < Mathf.Max(0.1f, spec.lungeMaxTime) && !hitResolved)
             {
                 if (!AliveCommitted()) yield break;
                 FaceTowardsTarget();
 
-                bool stop = _motor.BlockedOrCliff(_dir) || _sense.Dist < 0.7f;
+                bool wall = _motor.WallAhead(_dir);
+                bool stop = wall || _motor.BlockedOrCliff(_dir) || _sense.Dist < 0.7f;
                 if (stop) { _motor.StopX(); stalled += Time.deltaTime; }
                 else { _motor.SetVx(_dir * spec.lungeSpeed); stalled = 0f; }
+                wallT = wall ? wallT + Time.deltaTime : 0f;
+
+                // 冲撞扬尘：脚下每 0.08s 撒一撮。只有配了 hitDuringLunge 的招式会走到这条
+                // 分支（目前是熊的冲撞扑击），所以不影响其它近战怪。
+                if (!stop)
+                {
+                    dashDust += Time.deltaTime;
+                    if (dashDust >= 0.06f)
+                    {
+                        dashDust = 0f;
+                        int fxLayer = SortingLayer.NameToID("Gameplay");
+                        FxBurst.Spawn(new Vector3(transform.position.x, FeetWorldY() + 0.08f, 0f),
+                                      0.58f, fxLayer, 9,
+                                      new Color(0.92f, 0.85f, 0.70f, 0.62f),
+                                      new Color(0.74f, 0.66f, 0.52f, 0.40f),
+                                      0.30f, 3, BuffFxAssets.Dot, 0.12f, 0.48f, 1.9f);
+                    }
+                }
+
+                // 撞墙（不是撞到玩家）：冲撞类怪该"撞懵"一下，而不是撞完就当没事发生。
+                // 判据是被墙持续顶住 —— 单帧射线在 tilemap 接缝上会误判，0.10s 才算真的撞上了。
+                // 结算顺序在 InHitBox 之前：撞在墙上时判定盒本来也够不到人，先认墙更符合画面。
+                if (wallT >= 0.10f)
+                {
+                    _motor.StopX();
+                    OnLungeWallHit(WallContactPoint(_dir));
+                    hitResolved = true;
+                    break;
+                }
 
                 if (InHitBox(spec))
                 {
@@ -757,7 +855,7 @@ public abstract class EnemyAgentBase : MonoBehaviour
                     hitResolved = true;
                     break;
                 }
-                if (stalled > 0.25f) break;      // 一直被墙顶着：认了
+                if (stalled > 0.25f) break;      // 一直被墙（或玩家）顶着：认了
 
                 dashT += Time.deltaTime;
                 t += Time.deltaTime;
@@ -822,7 +920,11 @@ public abstract class EnemyAgentBase : MonoBehaviour
 
         // ---------- 阶段 3：后摇 ----------
         // 连段优先：到了接续点就把控制权交给下一段（不出收刀帧、不释放令牌）。
-        float total = Mathf.Max(spec.TotalTime, t + spec.active + spec.recover);
+        // extraHold 不在共享 spec 里：HitTime/TotalTime 都要补回这一段，且 clip 是在 hold 之后才起播，
+        // 所以 clip 结束时刻 = hold + clipLength（hold 已含 extraHold）。
+        float clipEnd = hold + Mathf.Max(0.01f, spec.clipLength);
+        float total = Mathf.Max(spec.TotalTime + extraHold,
+                                Mathf.Max(t + spec.active + spec.recover, clipEnd));
         float linkAt = ComboLinkTime(spec);
         while (t < total)
         {
@@ -972,8 +1074,8 @@ public abstract class EnemyAgentBase : MonoBehaviour
             return DamageResult.Ignored;
         }
 
-        PlayerStatusSim status = _sense.Player.GetComponent<PlayerStatusSim>();
-        if (status == null) return DamageResult.Ignored;
+        IDamageable victim = ResolvePlayerVictim();
+        if (victim == null) return DamageResult.Ignored;
 
         StatHits++;
         StatMaxHitDist = Mathf.Max(StatMaxHitDist, Mathf.Abs(_sense.Dx));
@@ -1015,7 +1117,33 @@ public abstract class EnemyAgentBase : MonoBehaviour
         info.poiseDamage = 0f;
         info.chainHit = chain;
         info.source = gameObject;
-        return status.TakeDamage(info);
+        return victim.TakeDamage(info);
+    }
+
+    /// <summary>
+    /// 解析「当前被打的那个身体」。
+    ///
+    /// 历史：这条管线原来写死 `GetComponent&lt;PlayerStatusSim&gt;()`，因为过去只有武士能当玩家。
+    /// 2026-11-29 加了「玩家操控机甲试玩」（<see cref="PlayableMecha"/>）：
+    /// 机甲的受击体是 EnemyHealth（它没有 Animator，套 PlayerStatusSim 会刷一屏警告），
+    /// 于是这里补一条兜底 —— 玩家目标身上的任何**已启用** IDamageable 都算数。
+    /// 主角仍然优先走 PlayerStatusSim，原有手感/无敌帧/倒地逻辑一字未动。
+    /// </summary>
+    private IDamageable ResolvePlayerVictim()
+    {
+        if (_sense.Player == null) return null;
+
+        PlayerStatusSim status = _sense.Player.GetComponent<PlayerStatusSim>();
+        if (status != null) return status;
+
+        IDamageable[] list = _sense.Player.GetComponents<IDamageable>();
+        for (int i = 0; i < list.Length; i++)
+        {
+            var b = list[i] as Behaviour;
+            if (b != null && !b.enabled) continue;
+            return list[i];
+        }
+        return null;
     }
 
     /// <summary>
@@ -1413,4 +1541,17 @@ public abstract class EnemyAgentBase : MonoBehaviour
         }
     }
 #endif
+
+    /// <summary>角色真实脚底的世界 y（精灵可见下缘）。这些 prefab 的根节点在精灵中心，
+    /// 直接拿 transform.position.y 撒扬尘会撒在肚子上。</summary>
+    protected float FeetWorldY()
+    {
+        // 碰撞盒下缘才是真脚底（ActorRig 拟合时已经把底边压到脚线，场景探针也是这么核的）。
+        // 精灵 bounds 不可靠：sheet 是 512 整格，格底比脚低 129px（1.0u），会算到地下去。
+        Collider2D c = GetComponent<Collider2D>();
+        if (c != null) return c.bounds.min.y;
+        SpriteRenderer sr = GetComponent<SpriteRenderer>();
+        if (sr != null) return sr.bounds.min.y;
+        return transform.position.y;
+    }
 }

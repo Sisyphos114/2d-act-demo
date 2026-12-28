@@ -24,7 +24,8 @@ public class RaiderNPC : MonoBehaviour
         Stagger = 6,   // 破防：韧性归零，停 2s
         Death = 7,     // 终态，播完停在最后一帧
         Backstep = 8,  // 后撤步闪避（2026-10-25 新增，EnemyAgentBase.TryDodge 用）
-        JumpSlam = 9   // 跳跃突进（2026-10-27 新增，跳砸专用动画：腾空位移由代码 leap 驱动）
+        JumpSlam = 9,  // 跳跃突进（2026-10-27 新增，跳砸专用动画：腾空位移由代码 leap 驱动）
+        Run = 10       // 追击/撤退用，复用 Walk 的帧、节奏快 59%（2026-12-08 加）
     }
 
     public ActionId action = ActionId.Idle;

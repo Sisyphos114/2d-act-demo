@@ -571,6 +571,9 @@ public class PlayerStatusSim : MonoBehaviour, IDamageable
             return DamageResult.Dodged;
         }
 
+        // 受击点附近植被短时剧烈摇晃
+        DecorWind.Pulse(transform.position, 1.4f);
+
         // ② 扣血
         hp = Mathf.Max(0f, hp - info.damage);
         _flashRed = 0.12f;

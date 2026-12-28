@@ -153,6 +153,11 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         if (_dead) return DamageResult.Ignored;
         if (info.damage <= 0f) return DamageResult.Ignored;
 
+        // ⓪ 友伤过滤（2026-12-15）：主角与召唤物同属玩家方。
+        //    主角的攻击判定用的是 LayerMask（轻攻击默认 ~0，会扫到所有层），
+        //    光靠层分不开，所以在这一层统一按阵营挡掉，避免砍自己人。
+        if (FactionMember.SameSide(info.source, gameObject)) return DamageResult.Ignored;
+
         // ① 先问拦截器（格挡 / 防反）。必须在无敌帧与扣血之前 ——
         //    格挡要的是"这一下根本不进结算"，而不是"扣了再补"。
         if (interceptor != null)
@@ -168,6 +173,9 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         if (info.damage <= 0f) return DamageResult.Ignored;
 
         if ((_invulnLeft > 0f || invincible) && !ChainHitAllowed(info)) return DamageResult.Dodged;
+
+        // 命中点附近植被短时剧烈摇晃
+        DecorWind.Pulse(transform.position, 1.6f);
 
         // 连段追打：只在第一段刷新无敌帧，否则后续爪会把自己锁在无敌里
         _chainSource = info.source;

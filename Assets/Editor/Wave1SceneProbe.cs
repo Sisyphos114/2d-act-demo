@@ -19,6 +19,8 @@ public static class Wave1SceneProbe
     private static readonly string[] Targets =
     {
         "Naiwa", "Bomber", "Samurai", "Skeleton", "Raccoon",
+        // 2026-12-05 Wave1 14-17（摆在台地右侧 x=35.5~46，验收要逐只核脚底与地面）
+        "Bear", "RockGiant", "Wyvern", "ForestGuardian",
     };
 
     [MenuItem("Tools/敌人/14 - 场景摆位探针（只读）", false, 14)]
@@ -94,9 +96,9 @@ public static class Wave1SceneProbe
         // 相机视野里各 x 的地面高度（摆位决策用）—— 覆盖玩家两侧各 12u
         if (cam != null || player != null)
         {
-            sb.AppendLine("--- 地面高度扫描（x = 玩家x ± 12，步长 0.5）---");
+            sb.AppendLine("--- 地面高度扫描（x = 18~72，步长 0.5；新角色 21.5~46 全在台地上）---");
             var row = new StringBuilder();
-            float lo = px - 12f, hi = px + 12f;
+            float lo = 18f, hi = 72f;
             for (float x = lo; x <= hi; x += 0.5f)
             {
                 RaycastHit2D h = Physics2D.Raycast(new Vector2(x, 12f), Vector2.down, 26f,

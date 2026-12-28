@@ -36,6 +36,8 @@ public class RaiderBrain : EnemyAgentBase
 
     protected override int ActionIdle { get { return (int)RaiderNPC.ActionId.Idle; } }
     protected override int ActionWalk { get { return (int)RaiderNPC.ActionId.Walk; } }
+    // 追击 / 撤退走 Run（同帧不同节奏，2026-12-08 加）
+    protected override int ActionRun { get { return (int)RaiderNPC.ActionId.Run; } }
     protected override int ActionHurt { get { return (int)RaiderNPC.ActionId.Hurt; } }
     protected override int ActionDeath { get { return (int)RaiderNPC.ActionId.Death; } }
     protected override int ActionStagger { get { return (int)RaiderNPC.ActionId.Stagger; } }
@@ -156,6 +158,7 @@ public class RaiderBrain : EnemyAgentBase
             case RaiderNPC.ActionId.Hurt: return "Hurt";
             case RaiderNPC.ActionId.Death: return "Death";
             case RaiderNPC.ActionId.Walk: return "Walk";
+            case RaiderNPC.ActionId.Run: return "Run";
             case RaiderNPC.ActionId.Backstep: return "Backstep";
             default: return "Idle";
         }

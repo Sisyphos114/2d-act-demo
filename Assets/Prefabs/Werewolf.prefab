@@ -471,6 +471,7 @@ MonoBehaviour:
   stuckHopSpeed: 2.4
   heavyTelegraphDamage: 22
   telegraphEnabled: 1
+  knockdownDamage: 14
   attacks: []
   logBrain: 0
   drawGizmos: 1
@@ -501,6 +502,45 @@ MonoBehaviour:
     hitstop: 0.1
   chains: []
   chainChance: 0.7
+  enrageBelow: 0
+  enrageScoreBonus: 0.45
+  enrageSpeedMul: 1.25
+  volleyCount: 1
+  volleyGap: 0.16
+  quakeDamageMul: 0
+  quakeSpeed: 9.5
+  quakeRange: 4.4
+  quakeHitstop: 0.1
+  quakeBackRatio: 0.55
+  quakeCore: {r: 0.95, g: 0.88, b: 0.62, a: 1}
+  quakeGlow: {r: 0.72, g: 0.92, b: 0.55, a: 1}
+  chargeFrom: 0
+  chargeSpeed: 9.5
+  chargeMaxTime: 0.55
+  chargeCooldown: 6
+  chargeDamageMul: 1.35
+  chargeKnockback: 4.6
+  chargeHitstop: 0.2
+  chargeScore: 1.95
+  thornDamageMul: 0
+  thornRange: 6
+  thornSpacing: 0.82
+  thornStart: 0.55
+  thornCount: 6
+  thornInterval: 0.09
+  thornWarnTime: 0.32
+  thornHeight: 1.45
+  thornCooldown: 8
+  thornEnrageOnly: 1
+  thornScore: 1.85
+  thornKnockback: 2.2
+  thornKnockbackY: 0.9
+  thornHitstop: 0.07
+  thornCore: {r: 0.88, g: 1, b: 0.55, a: 1}
+  thornGlow: {r: 0.45, g: 0.86, b: 0.32, a: 1}
+  wallStunTime: 0
+  wallStunBounce: 2.6
+  wallStunSlide: 0.28
   keepMin: 3.4
   keepMax: 7.5
   projectileSpeed: 13
@@ -508,6 +548,14 @@ MonoBehaviour:
   projectileForward: 0.72
   projectileHitstop: 0.09
   useBolt: 0
+  projectileCore: {r: 0, g: 0, b: 0, a: 0}
+  projectileGlow: {r: 0, g: 0, b: 0, a: 0}
+  vfxElement: 
+  vfxBreath: 1
+  vfxMeleeImpact: 0
+  groundVfx: 
+  groundVfxForward: 0.8
+  groundVfxScale: 1
   telegraphLightColor: {r: 0.45, g: 0.88, b: 1, a: 1}
   telegraphLightSpan: 1.1
   telegraphHeavySpan: 1.3

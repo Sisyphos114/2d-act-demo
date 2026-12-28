@@ -79,6 +79,17 @@ public class SeedanceActor : MonoBehaviour
         if (on) { _inSpecial = false; _idleT = 0f; _specialT = 0f; }
     }
 
+    /// <summary>
+    /// 播放速率倍率（1 = 按 clip 自身 fps 播）。
+    ///
+    /// 为什么需要它：机甲这套 clip 是按「重型机兵慢慢挪」调的 —— Walk 12 帧只有 3.5fps
+    /// （3.4 秒一个步循环），当 BOSS 时和 1.1u/s 的位移正好匹配。但玩家操控时它要跑到
+    /// 2.6~4.4u/s，同一套 fps 就变成"幻灯片 + 严重滑步"。直接改 prefab 的 fps 又会把
+    /// 已经验收过的 BOSS 手感推翻，所以把「播放倍率」做成运行时可调：
+    /// 玩家接管期间由 <see cref="PlayableMecha"/> 覆盖，让位时复位成 1，BOSS 侧零影响。
+    /// </summary>
+    public float PlaybackRate { get; set; }
+
     private SpriteRenderer _sr;
     private Clip _cur;
     private float _t;
@@ -86,12 +97,15 @@ public class SeedanceActor : MonoBehaviour
     private float _specialT;
     private bool _inSpecial;
     private bool _stopped;
+    private int _frameStep = 1;    // +1 正播 / -1 倒播（起跳下蹲前摇用）
+    private int _stopFrame = -1;   // 倒播停在哪一帧（<0 = 第 0 帧）
 
     private void Awake()
     {
         _sr = GetComponent<SpriteRenderer>();
         Dir = 1;
         CurrentClip = "";
+        PlaybackRate = 1f;
         ApplyFacing();     // 原始帧朝左的角色，一开始就是「朝右」状态，必须先镜像
         Play(idleClip, true);
     }
@@ -130,17 +144,25 @@ public class SeedanceActor : MonoBehaviour
     private void TickFrames(float dt)
     {
         if (_cur == null || _cur.frames == null || _cur.frames.Length == 0 || _sr == null || Finished) return;
-        float step = 1f / Mathf.Max(0.01f, _cur.fps);
+        float rate = Mathf.Max(0.01f, PlaybackRate);
+        float step = 1f / Mathf.Max(0.01f, _cur.fps * rate);
         _t += dt;
         while (_t >= step)
         {
             _t -= step;
-            int next = CurrentFrame + 1;
-            if (next >= _cur.frames.Length)
+            int next = CurrentFrame + _frameStep;
+
+            if (_frameStep < 0)
+            {
+                int stop = _stopFrame < 0 ? 0 : _stopFrame;
+                if (next <= stop) { next = stop; Finished = true; }
+            }
+            else if (next >= _cur.frames.Length)
             {
                 if (_cur.loop) next = 0;
                 else { next = _cur.frames.Length - 1; Finished = true; }
             }
+
             CurrentFrame = next;
             if (_cur.frames[CurrentFrame] != null) _sr.sprite = _cur.frames[CurrentFrame];
             if (Finished) break;
@@ -200,6 +222,8 @@ public class SeedanceActor : MonoBehaviour
         CurrentClip = next.name;
         Finished = false;
         _t = 0f;
+        _frameStep = 1;          // 任何一次正常 Play 都回到正播
+        _stopFrame = -1;
         int sf = restart ? Mathf.Clamp(startFrame, 0, next.frames.Length - 1)
                          : Mathf.Clamp(CurrentFrame, 0, next.frames.Length - 1);
         CurrentFrame = sf;
@@ -207,6 +231,37 @@ public class SeedanceActor : MonoBehaviour
         if (_sr != null && next.frames[CurrentFrame] != null) _sr.sprite = next.frames[CurrentFrame];
         // 切 clip 可能换了一套朝向基准（武士移动类 vs 攻击类），必须立刻重刷 flipX。
         ApplyFacing();
+    }
+
+    /// <summary>
+    /// 按「绝对 fps」播放（内部换算成倍率）。
+    ///
+    /// 机甲 Walk 在 prefab 里是 3.5fps（配 BOSS 的 1.1u/s），玩家操控要 12fps 才跟得上手感。
+    /// 这个重载让调用方直接写"我要多少 fps"，不用自己算 12/3.5 这种比值。
+    /// </summary>
+    public void PlayAtFps(string name, float fps, bool restart = true)
+    {
+        Play(name, restart);
+        float baseFps = FpsOf(CurrentClip);
+        PlaybackRate = baseFps > 0.01f ? Mathf.Clamp(fps / baseFps, 0.02f, 40f) : 1f;
+    }
+
+    /// <summary>
+    /// 倒着播一段（<paramref name="fromFrame"/> 递减到 <paramref name="toFrame"/> 停住）。
+    ///
+    /// 唯一用途：机甲的起跳前摇。它没有专门的「下蹲蓄力」clip，但 Land 的动作是
+    /// **触地屈膝(f0) → 站直(f9)**，倒过来播就是**站直 → 屈膝**，正好是起跳该有的下蹲。
+    /// 播到 toFrame 时置 Finished，精灵停在那一帧，蓄多久就蹲多久。
+    /// </summary>
+    public void PlayReverse(string name, int fromFrame, int toFrame, float fps)
+    {
+        Play(name, true, fromFrame);
+        if (_cur == null) return;
+        _frameStep = -1;
+        _stopFrame = Mathf.Clamp(toFrame, 0, _cur.frames.Length - 1);
+        Finished = false;
+        float baseFps = FpsOf(CurrentClip);
+        PlaybackRate = baseFps > 0.01f ? Mathf.Clamp(fps / baseFps, 0.02f, 40f) : 1f;
     }
 
     /// <summary>

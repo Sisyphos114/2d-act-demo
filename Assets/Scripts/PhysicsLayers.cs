@@ -72,6 +72,9 @@ public static class PhysicsLayers
         // ② 主角与怪常驻穿透：走动、跑动、闪避都直接穿过，双方互不推挤。
         //    这是一次性的全局设置（不再随闪避开关反复切换），攻击判定见类注释。
         Physics2D.IgnoreLayerCollision(PlayerLayer, EnemyLayer, true);
+        // ③ 玩家方之间不碰撞：召唤物（2026-12-15）与主角同层，若互相挡路会把主角卡住。
+        //    攻击判定不依赖层碰撞，关掉它不影响任何命中。
+        Physics2D.IgnoreLayerCollision(PlayerLayer, PlayerLayer, true);
     }
 
     /// <summary>把玩家碰撞体的层校正到 Player（场景里旧实例可能还是 Default）</summary>

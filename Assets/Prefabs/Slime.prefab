@@ -180,6 +180,7 @@ MonoBehaviour:
   hp: 100
   hitInvincible: 0
   invincible: 0
+  chainHitWindow: 0.45
   showWorldBar: 1
   showTopBar: 0
   sendDeathMessage: 1
@@ -280,6 +281,20 @@ MonoBehaviour:
     - {fileID: -1734722444, guid: 606302d863c6fd3488fea641993bb9e9, type: 3}
     fps: 12
     loop: 0
+  - action: 6
+    frames:
+    - {fileID: 94073487, guid: 474c752d88628604c9a9df4b88c22b9c, type: 3}
+    - {fileID: 316915222, guid: 474c752d88628604c9a9df4b88c22b9c, type: 3}
+    - {fileID: 717011088, guid: 474c752d88628604c9a9df4b88c22b9c, type: 3}
+    - {fileID: 31970672, guid: 474c752d88628604c9a9df4b88c22b9c, type: 3}
+    - {fileID: -503560550, guid: 474c752d88628604c9a9df4b88c22b9c, type: 3}
+    - {fileID: 1752996535, guid: 474c752d88628604c9a9df4b88c22b9c, type: 3}
+    - {fileID: -862851123, guid: 474c752d88628604c9a9df4b88c22b9c, type: 3}
+    - {fileID: 2009438689, guid: 474c752d88628604c9a9df4b88c22b9c, type: 3}
+    - {fileID: -1087603817, guid: 474c752d88628604c9a9df4b88c22b9c, type: 3}
+    - {fileID: -1220458619, guid: 474c752d88628604c9a9df4b88c22b9c, type: 3}
+    fps: 20
+    loop: 1
   action: 0
   dir: 1
   squashX: 1.22
@@ -367,6 +382,7 @@ MonoBehaviour:
   stuckHopSpeed: 2.4
   heavyTelegraphDamage: 22
   telegraphEnabled: 1
+  knockdownDamage: 14
   attacks:
   - name: "\u8DF3\u6251\u649E\u51FB"
     actionId: 5
@@ -383,6 +399,10 @@ MonoBehaviour:
     knockback: 2.4
     launch: 0
     hitstop: 0.08
+    knockdown: 0
+    neverKnockdown: 0
+    hitCount: 1
+    extraHitAt: []
     ranged: 0
     hitOffsetX: 0.45
     hitWidth: 1.05

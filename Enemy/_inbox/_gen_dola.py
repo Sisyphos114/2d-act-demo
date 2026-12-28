@@ -314,7 +314,11 @@ async def main():
         raise SystemExit("prompt 还有没渲染的占位符")
 
     async with CDP() as c:
-        if "dola.com/chat" not in (c.cur or ""):
+        # 2026-11-29：原来只判 URL 有没有 dola.com/chat。上一轮跑完页面停在
+        # `https://www.dola.com/chat`（无尾斜杠）的**旧会话**，URL 判定通过、页面却没回到
+        # 新建输入态 → 点 + 不弹文件选择器（upload: no fileChooserOpened），连续两条白跑。
+        # 现在非 --no-setup 时一律重载回干净的 /chat/ 落地页（6 秒，比废一条额度便宜）。
+        if not a.no_setup:
             await c.nav("https://www.dola.com/chat/")
             await asyncio.sleep(6)
         if not a.no_setup:
@@ -356,7 +360,10 @@ async def main():
             if (!e.offsetParent || (e.innerText || '').trim()) continue;
             const r = e.getBoundingClientRect();
             if (r.width < 18 || r.width > 46 || r.height < 18 || r.height > 46) continue;
-            if (r.x < innerWidth * 0.3) continue;          // 排除左侧栏图标
+            if (r.x < innerWidth * 0.2) continue;          // 排除左侧栏图标
+            // 2026-11-29：阈值原为 0.3，新版 Dola 把 composer 加号挪到 x≈381（视口 1280 时
+            // 0.3 宽 = 384），加号被当成侧栏图标滤掉 → 取到最右的麦克风，upload 必然
+            // 「no fileChooserOpened」。侧栏图标实际都在 x<260，0.2 足够安全。
             if (Math.abs(r.y + r.height / 2 - rowY) > 20) continue;
             cand.push([Math.round(r.x + r.width / 2), Math.round(r.y + r.height / 2)]);
           }

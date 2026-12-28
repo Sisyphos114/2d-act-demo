@@ -182,6 +182,7 @@ MonoBehaviour:
   hp: 35
   hitInvincible: 0
   invincible: 0
+  chainHitWindow: 0.45
   showWorldBar: 1
   showTopBar: 0
   sendDeathMessage: 1
@@ -356,6 +357,7 @@ MonoBehaviour:
   stuckHopSpeed: 2.4
   heavyTelegraphDamage: 22
   telegraphEnabled: 0
+  knockdownDamage: 14
   attacks: []
   logBrain: 0
   drawGizmos: 1

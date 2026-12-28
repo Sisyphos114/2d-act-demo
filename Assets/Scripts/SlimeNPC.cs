@@ -17,7 +17,8 @@ public class SlimeNPC : MonoBehaviour
 {
     // 2026-11-14：追加 5=AttackHop（跳起来撞向人）。**只追加、不重编号** ——
     // prefab 里 clips 是按 action 整数序列化的，改编号会让整套动作错位。
-    public enum ActionId { Idle = 0, Walk = 1, Attack = 2, Hurt = 3, Death = 4, AttackHop = 5 }
+    // Run = 6：复用 Walk 的帧、fps 从 12 提到 20（2026-12-08 加，追击/撤退用）
+    public enum ActionId { Idle = 0, Walk = 1, Attack = 2, Hurt = 3, Death = 4, AttackHop = 5, Run = 6 }
 
     [Serializable]
     public class Clip

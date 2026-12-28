@@ -3,8 +3,13 @@ using UnityEngine;
 /// <summary>
 /// 哥布林外观控制：把 Action / Dir 同步到 Goblin.controller 的两个 Int 参数。
 ///
-///   Action: 0=Idle 待机, 1=Walk 行走, 2=Attack 突刺, 3=Hurt 受击, 4=Death 死亡
+///   Action: 0=Idle 待机, 1=Walk 行走, 2=Attack 突刺, 3=Hurt 受击, 4=Death 死亡, 5=Run 小跑
 ///   Dir:    1=朝右, -1=朝左（精灵表是预翻转的双向表，靠参数切状态，不做 flipX）
+///
+/// Run（2026-12-08 新增）不是新美术：图生图做 Run 三次全废（模型把 chibi 体型重画了），
+/// 改成「复用 Walk 的同一批 sprite，只把 key 间隔从 0.0667s 压到 0.04s」——
+/// 时长 1.333s → 0.8s，步频快 66%，造型 100% 一致。
+/// 生成脚本 Tools/pipeline/make_run_from_walk.py。
 ///
 /// 为什么不做 flipX：本项目所有敌人（臭企鹅 / 哥布林）都是「右向源表 + 逐格镜像出左向表」，
 /// 用 Dir 参数切到 *_Left 状态。flipX 会让精灵的脚底 pivot 左右不对称，站位会漂。
@@ -22,7 +27,8 @@ public class GoblinNPC : MonoBehaviour
         Walk = 1,
         Attack = 2,   // 突刺：前摇 0.4~0.7s（见 Docs/PHASE1_落地对齐.md §2.3）
         Hurt = 3,
-        Death = 4     // 终态，播完停在最后一帧
+        Death = 4,    // 终态，播完停在最后一帧
+        Run = 5       // 追击/撤退用，复用 Walk 的帧、节奏快 66%
     }
 
     public ActionId action = ActionId.Idle;

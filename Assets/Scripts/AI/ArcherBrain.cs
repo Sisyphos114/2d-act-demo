@@ -45,6 +45,8 @@ public class ArcherBrain : EnemyAgentBase
 
     protected override int ActionIdle { get { return (int)ArcherNPC.ActionId.Idle; } }
     protected override int ActionWalk { get { return (int)ArcherNPC.ActionId.Walk; } }
+    // 追击 / 撤退走 Run（同帧不同节奏，2026-12-08 加）
+    protected override int ActionRun { get { return (int)ArcherNPC.ActionId.Run; } }
     protected override int ActionHurt { get { return (int)ArcherNPC.ActionId.Hurt; } }
     protected override int ActionDeath { get { return (int)ArcherNPC.ActionId.Death; } }
 
@@ -113,6 +115,7 @@ public class ArcherBrain : EnemyAgentBase
         {
             case ArcherNPC.ActionId.Attack: return "Attack";
             case ArcherNPC.ActionId.Walk: return "Walk";
+            case ArcherNPC.ActionId.Run: return "Run";
             case ArcherNPC.ActionId.Hurt: return "Hurt";
             case ArcherNPC.ActionId.Death: return "Death";
             default: return "Idle";

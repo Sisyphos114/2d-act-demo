@@ -419,10 +419,13 @@ async def is_video_mode(c):
     """
     return await c.js("""(() => {
         return [...document.querySelectorAll('*')].some(e => {
-            const t = (e.textContent || '');
-            if (!t.includes('Seedance') || t.length >= 40 || e.children.length > 1) return false;
+            const t = (e.textContent || '').trim();
+            if (!t.includes('Seedance') || t.length >= 40) return false;
+            // 2026-11-30 新版 chip 变成「图标 + 文本」两层，children>1 才导致误判 False；
+            // 放宽到 4，同时用宽度上限排除整条底栏大容器（>400px）
+            if (e.children.length > 4) return false;
             const r = e.getBoundingClientRect();
-            return r.width > 0 && r.height > 0;
+            return r.width > 0 && r.height > 0 && r.width < 400;
         });
     })()""")
 
@@ -854,35 +857,42 @@ async def run(args):
 
         # 3. 上传参考图 —— 必须走「点 + → 拦截文件选择器」，不能直塞 input[type=file]
         log("③ 上传参考图")
-        plus = None
-        for _ in range(8):            # 视频模式刚切过来时 chip 行还没渲染完
-            plus = await c.js(E_PLUS)
-            if plus:
-                break
-            await asyncio.sleep(1.5)
-        log(f"  composer 的 + 按钮 @ {plus}")
-        if not plus:
-            await c.shot(os.path.join(SHOTS, f"{args.tag}_noplus.png"))
-            log("!! 定位不到 + 按钮，中止（未发送）")
-            return None
-        r = await c.upload_via_chooser(plus, list(args.ref))
-        log(f"  upload -> {r} ({len(args.ref)} 张: {[os.path.basename(x) for x in args.ref]})")
-        if not r.get("ok"):
-            await c.shot(os.path.join(SHOTS, f"{args.tag}_nofile.png"))
-            log("!! 文件选择器拦截失败，中止（未发送）")
-            return None
-        await asyncio.sleep(6)
-        # 上传后页面主线程会被占住（豆包在读图），此时发 Runtime.evaluate 会干等 120s
-        if not await wait_page_idle():
-            log("!! 页面无响应，中止（未发送）")
-            return None
-        # 挂上参考图后底栏会从「自动 · 10s」变成「1:1 · Ns」；没变就是没挂上
-        chk_ratio, chk_sec = await composer_chip(c)
-        if chk_ratio is None:
-            await c.shot(os.path.join(SHOTS, f"{args.tag}_noref.png"))
-            log("!! 参考图未挂上（底栏仍是「自动 · 10s」），中止（未发送）")
-            return None
-        log(f"  参考图已挂上（底栏 {chk_ratio} · {chk_sec}s）")
+        # --ref none / - / text = 纯文字出片（不给参考图）。尘烟这类无定形特效必须走这条路：
+        # 一旦喂了参考图，模型会照着参考图的形状画，把「尘」画成实心土块堆（2026-12-08 实测）。
+        TEXT_ONLY = (not args.ref) or str(args.ref[0]).strip().lower() in ("none", "-", "text")
+        if TEXT_ONLY:
+            args.ref = []
+            log("  纯文字出片：跳过参考图上传与挂图校验")
+        else:
+            plus = None
+            for _ in range(8):            # 视频模式刚切过来时 chip 行还没渲染完
+                plus = await c.js(E_PLUS)
+                if plus:
+                    break
+                await asyncio.sleep(1.5)
+            log(f"  composer 的 + 按钮 @ {plus}")
+            if not plus:
+                await c.shot(os.path.join(SHOTS, f"{args.tag}_noplus.png"))
+                log("!! 定位不到 + 按钮，中止（未发送）")
+                return None
+            r = await c.upload_via_chooser(plus, list(args.ref))
+            log(f"  upload -> {r} ({len(args.ref)} 张: {[os.path.basename(x) for x in args.ref]})")
+            if not r.get("ok"):
+                await c.shot(os.path.join(SHOTS, f"{args.tag}_nofile.png"))
+                log("!! 文件选择器拦截失败，中止（未发送）")
+                return None
+            await asyncio.sleep(6)
+            # 上传后页面主线程会被占住（豆包在读图），此时发 Runtime.evaluate 会干等 120s
+            if not await wait_page_idle():
+                log("!! 页面无响应，中止（未发送）")
+                return None
+            # 挂上参考图后底栏会从「自动 · 10s」变成「1:1 · Ns」；没变就是没挂上
+            chk_ratio, chk_sec = await composer_chip(c)
+            if chk_ratio is None:
+                await c.shot(os.path.join(SHOTS, f"{args.tag}_noref.png"))
+                log("!! 参考图未挂上（底栏仍是「自动 · 10s」），中止（未发送）")
+                return None
+            log(f"  参考图已挂上（底栏 {chk_ratio} · {chk_sec}s）")
 
         # 4. 填 prompt —— 必须排在「设置参数」**之前**。
         # 2026-11-12 实测：参数浮层一打开就把编辑器的真实输入焦点截走，
@@ -947,8 +957,15 @@ async def run(args):
 
         # 4.5 参数硬校验：浮层按钮没有 aria-checked，点了有没有生效**只能**看底栏 chip 文字。
         # 2026-11-12 之前就是漏了这一步，两份片子都按「自动 · 10s」出，白烧一倍时长。
-        ratio, sec_now = await composer_chip(c)
-        log(f"  底栏 chip = {ratio} · {sec_now}s（目标 1:1 · {args.sec}s）")
+        # chip 文字更新有 3~8s 延迟（2026-11-30 实测：滑轨 aria=0、页面 3s 后已显示
+        # 1:1 · 4s，但脚本 3s 时读到 15s 就误判失败并中止，白等一轮）→ 改成轮询
+        ratio, sec_now, tries = "", 0, 0
+        for tries in range(1, 13):
+            ratio, sec_now = await composer_chip(c)
+            if ratio == "1:1" and sec_now in (4, 5):
+                break
+            await asyncio.sleep(1)
+        log(f"  底栏 chip = {ratio} · {sec_now}s（目标 1:1 · {args.sec}s，轮询 {tries} 次）")
         # 4s 与 5s 同属合规区间（抽帧按去重挑帧，时长差 1s 不影响），只卡「不是 1:1」或「跑到 10s/15s」
         if ratio != "1:1" or sec_now not in (4, 5):
             await c.shot(os.path.join(SHOTS, f"{args.tag}_param_mismatch.png"))
@@ -982,6 +999,18 @@ async def run(args):
             await c.shot(os.path.join(SHOTS, f"{args.tag}_noref.png"))
             log("!! 参考图已丢失，中止（否则会变成纯文生视频）")
             return None
+
+        # 5.8 仅准备模式（--prepare-only）：参考图 / 参数 / prompt 全部就位后**停手**，
+        #     不发消息、不点生成，等人自己按「发送」。用户 2026-12-01 明确要求。
+        if getattr(args, "prepare_only", False):
+            await c.shot(os.path.join(SHOTS, f"{args.tag}_prepared.png"))
+            log("【仅准备·停手】参考图 + 参数 + prompt 已就位，**未发送**，等人手点")
+            log(f"  参考图 = {[os.path.basename(x) for x in args.ref]}")
+            log(f"  参数   = {ratio} · {sec_now}s（目标 1:1 · {args.sec}s）")
+            log(f"  prompt = {os.path.basename(args.prompt)} / {len(args.prompt_text)} 字")
+            open(os.path.join(SHOTS, f"{args.tag}_PREPARED.txt"), "w", encoding="utf-8").write(
+                "\n".join(LOG))
+            return "prepared"
 
         # 6. 发送
         log("⑥ 发送（第一遍：参数确认卡）")
@@ -1060,6 +1089,8 @@ def main():
                     help="prompt 幕色占位符渲染口径，新角色一律 blue")
     ap.add_argument("--url-out", default="")
     ap.add_argument("--skip-nav", action="store_true", help="不新建对话，沿用当前页面")
+    ap.add_argument("--prepare-only", action="store_true",
+                    help="只上传参考图/设参数/填 prompt，停在发送前不动手（等人自己点）")
     a = ap.parse_args()
 
     # 2026-11-13：_gen.py 直连豆包此前**不渲染**幕色占位符，{screen}/{color} 是原样发给模型的，
@@ -1075,7 +1106,7 @@ def main():
         print("!! prompt 幕色渲染失败，中止（不发送）：", e)
         sys.exit(2)
     res = asyncio.run(run(a))
-    if res:
+    if res and res != "prepared":
         open(os.path.join(SHOTS, f"{a.tag}_OK.txt"), "w", encoding="utf-8").write(
             "\n".join(LOG))
     print("RESULT:", res)

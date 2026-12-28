@@ -404,8 +404,13 @@ def main():
             # `fail:plan`（不带 blocked: 前缀）。旧判定漏掉它 → 被当成普通失败，
             # 既不写停机标记也不整批停机，下一轮还会继续空跑烧时间。
             # 该文案已实测证伪为「当日免费创作额度用尽」，0 点刷新即解除，不是永久 ban。
+            # 2026-11-29 补：对话入口 `_gen.py` 撞闸时只打印「闸门命中：quota」并返回
+            # `RESULT: None`（不带 fail:quota），旧判定把它当普通失败 → 不写停机标记、
+            # 也不整批停机，后面每条都要白等一次排队才被判掉。
             if ("blocked:paid-quota" in out or "blocked:plan-required" in out
-                    or "fail:plan" in out or "免费额度已用完" in out or "额度已耗尽" in out):
+                    or "fail:plan" in out or "fail:quota" in out
+                    or "闸门命中：quota" in out or "闸门命中：plan" in out
+                    or "免费额度已用完" in out or "额度已耗尽" in out):
                 st["state"] = "blocked_quota"
             else:
                 st["state"] = "failed"
@@ -414,7 +419,8 @@ def main():
             if st["state"] == "blocked_quota" or "额度已耗尽" in out:
                 blocked = True
                 reason = ("当日免费创作额度用尽（体验套餐文案，0 点刷新即解除）"
-                          if ("fail:plan" in out or "blocked:plan-required" in out)
+                          if ("fail:plan" in out or "blocked:plan-required" in out
+                              or "闸门命中：plan" in out)
                           else "额度耗尽")
                 json.dump({"at": now(), "job": f"{char}/{act}", "reason": reason},
                           open(quota_stop, "w", encoding="utf-8"),

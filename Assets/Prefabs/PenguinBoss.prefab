@@ -216,6 +216,7 @@ MonoBehaviour:
   hp: 400
   hitInvincible: 0
   invincible: 0
+  chainHitWindow: 0.45
   showWorldBar: 1
   showTopBar: 1
   sendDeathMessage: 1

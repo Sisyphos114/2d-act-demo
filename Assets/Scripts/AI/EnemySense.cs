@@ -21,6 +21,16 @@ public class EnemySense : MonoBehaviour
     [Tooltip("目标丢失后仍记住最后位置的时长（秒）")]
     public float memoryTime = 2.5f;
 
+    [Header("阵营（召唤物仇恨）")]
+    [Tooltip("开着时：除了主角，还会把离得更近的玩家方召唤物当成目标")]
+    public bool retargetAllies = true;
+    [Tooltip("多久重新挑一次目标（秒）。太大反应迟钝，太小会来回横跳")]
+    public float retargetInterval = 0.45f;
+    [Tooltip("换目标的距离迟滞（世界单位）：新目标必须比当前目标近这么多才会换")]
+    public float retargetHysteresis = 0.8f;
+    [Tooltip("召唤物的感知距离倍数（相对 sightRadius）")]
+    public float allySightScale = 1.2f;
+
     // ---------------- 对外只读快照 ----------------
     public bool HasTarget { get; private set; }
     /// <summary>玩家是否在视野内（有目标 且 没丢失）</summary>
@@ -72,6 +82,8 @@ public class EnemySense : MonoBehaviour
     private float _lostTimer;
     private float _selfHalfWidth = 0.5f;
     private Collider2D _playerCol;
+    private Transform _heroT;
+    private float _retargetTimer;
 
     private void Awake()
     {
@@ -84,6 +96,12 @@ public class EnemySense : MonoBehaviour
     public void Refresh()
     {
         if (Player == null) ResolvePlayer();
+
+        if (retargetAllies)
+        {
+            _retargetTimer -= Time.deltaTime;
+            if (_retargetTimer <= 0f) { _retargetTimer = Mathf.Max(0.1f, retargetInterval); Retarget(); }
+        }
 
         if (Player == null)
         {
@@ -134,12 +152,62 @@ public class EnemySense : MonoBehaviour
 
     private void ResolvePlayer()
     {
-        GameObject go = GameObject.FindGameObjectWithTag("Player");
-        if (go == null) return;
-        Player = go.transform;
-        _playerLight = go.GetComponent<LightAttackCombo>();
-        _playerCtrl = go.GetComponent<PlayerController>();
-        _playerStatus = go.GetComponent<PlayerStatusSim>();
+        var hero = HeroTransform;
+        if (hero == null) return;
+        Bind(hero);
+    }
+
+    /// <summary>主角（标签 Player）。缓存一次，避免每个怪每帧 Find。</summary>
+    private Transform HeroTransform
+    {
+        get
+        {
+            if (_heroT != null) return _heroT;
+            GameObject go = GameObject.FindGameObjectWithTag("Player");
+            if (go != null) _heroT = go.transform;
+            return _heroT;
+        }
+    }
+
+    /// <summary>切换目标时把「目标身上的表现组件」一并重绑，否则会拿前任的攻击/闪避状态做决策</summary>
+    private void Bind(Transform t)
+    {
+        Player = t;
+        _playerLight = t.GetComponent<LightAttackCombo>();
+        _playerCtrl = t.GetComponent<PlayerController>();
+        _playerStatus = t.GetComponent<PlayerStatusSim>();
+        _playerCol = t.GetComponent<Collider2D>();
+    }
+
+    /// <summary>
+    /// 重新挑目标：主角 与 玩家方召唤物 里取更近的那个。
+    ///
+    /// 摆在这里而不是各个 Brain 里，是因为所有怪（近战/远程/首领）都读同一份 _sense，
+    /// 一处改完，30 种怪的行为一起生效，不会出现「加了新怪忘了接仇恨」。
+    /// </summary>
+    private void Retarget()
+    {
+        Transform hero = HeroTransform;
+        Transform best = hero;
+        float bestD = hero != null ? Mathf.Abs(hero.position.x - transform.position.x) : float.MaxValue;
+
+        var ally = FactionMember.Nearest(transform.position, FactionId.Player,
+                                         Mathf.Max(sightRadius, 1f) * Mathf.Max(0.1f, allySightScale), hero);
+        if (ally != null && ally.IsAlive)
+        {
+            float d = Mathf.Abs(ally.transform.position.x - transform.position.x);
+            // 迟滞：只有明显更近（差 retargetHysteresis 以上）才换，避免两个目标之间来回横跳
+            if (d + retargetHysteresis < bestD) { best = ally.transform; bestD = d; }
+        }
+
+        if (best == null) return;
+        if (best != Player)
+        {
+            Bind(best);
+            HasTarget = true;
+            LastKnownPos = best.position;
+            _lostTimer = 0f;
+        }
     }
 
     private void RefreshPlayerCombat()

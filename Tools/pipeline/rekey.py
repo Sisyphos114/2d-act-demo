@@ -137,6 +137,9 @@ def main():
     ap.add_argument("--role", required=True)
     ap.add_argument("--only", default="")
     ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--ref-height", default=None, type=float,
+                    help="直接钉住整体缩放基准 ref_h_px（通常传 build.json 里的历史值）："
+                         "只修素材内部的逐帧比例漂移，不改整体大小")
     ap.add_argument("--shared-base", default="Idle",
                     help="角色级缩放基准动作名（默认 Idle）：先拿它的 ref_h_px，所有动作共用同一个 scale。传空字符串退回老行为（各动作各自定标 → 大小不一）")
     ap.add_argument("--pick-frames", default=None, type=int,
@@ -172,7 +175,12 @@ def main():
         dirs = [d for d in dirs if os.path.basename(d) == a.only]
 
     ref = None
-    if a.shared_base:
+    if a.ref_height:
+        # 显式钉住整体缩放基准：只修「素材内部的逐帧漂移」时用，
+        # 避免 extract 用翻身/倒地帧重算 median 把整片放大或缩小。
+        ref = float(a.ref_height)
+        print(f"\n[基准] 命令行钉住 ref_h_px = {ref}（不改整体大小，只叠加逐帧补偿）")
+    elif a.shared_base:
         base_dir = os.path.join(role_dir, a.shared_base)
         ref = read_ref_h(base_dir)
         if not ref:

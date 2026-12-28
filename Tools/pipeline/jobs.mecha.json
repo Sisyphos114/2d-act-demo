@@ -8,7 +8,7 @@
   "cols": 4,
   "frames": 12,
   "chroma": "blue",
-  "allow_hue": "140-265,330-25",
+  "allow_hue": "140-265,330-55",
   "allow_components": 3,
   "note": "BOSS 2.1u｜本体动作 only，出体物件全部代码生成｜本体待机"
  },
@@ -21,7 +21,7 @@
   "cols": 4,
   "frames": 12,
   "chroma": "blue",
-  "allow_hue": "140-265,330-25",
+  "allow_hue": "140-265,330-55",
   "allow_components": 3,
   "note": "BOSS 2.1u｜本体动作 only，出体物件全部代码生成｜上挑（自下向上撩斩）"
  },
@@ -34,7 +34,7 @@
   "cols": 4,
   "frames": 12,
   "chroma": "blue",
-  "allow_hue": "140-265,330-25",
+  "allow_hue": "140-265,330-55",
   "allow_components": 3,
   "note": "BOSS 2.1u｜本体动作 only，出体物件全部代码生成｜下劈（举过头顶的重劈）"
  },
@@ -47,7 +47,7 @@
   "cols": 4,
   "frames": 12,
   "chroma": "blue",
-  "allow_hue": "140-265,330-25",
+  "allow_hue": "140-265,330-55",
   "allow_components": 3,
   "note": "BOSS 2.1u｜本体动作 only，出体物件全部代码生成｜横斩（大幅转体）"
  },
@@ -60,7 +60,7 @@
   "cols": 4,
   "frames": 12,
   "chroma": "blue",
-  "allow_hue": "140-265,330-25",
+  "allow_hue": "140-265,330-55",
   "allow_components": 3,
   "note": "BOSS 2.1u｜本体动作 only，出体物件全部代码生成｜回旋踢（转一圈）"
  },
@@ -73,7 +73,7 @@
   "cols": 4,
   "frames": 12,
   "chroma": "blue",
-  "allow_hue": "140-265,330-25",
+  "allow_hue": "140-265,330-55",
   "allow_components": 3,
   "note": "BOSS 2.1u｜本体动作 only，出体物件全部代码生成｜回旋劈（转体下劈）"
  },
@@ -86,7 +86,7 @@
   "cols": 4,
   "frames": 12,
   "chroma": "blue",
-  "allow_hue": "140-265,330-25",
+  "allow_hue": "140-265,330-55",
   "allow_components": 3,
   "note": "BOSS 2.1u｜本体动作 only，出体物件全部代码生成｜膝击"
  },
@@ -99,7 +99,7 @@
   "cols": 4,
   "frames": 12,
   "chroma": "blue",
-  "allow_hue": "140-265,330-25",
+  "allow_hue": "140-265,330-55",
   "allow_components": 3,
   "note": "BOSS 2.1u｜本体动作 only，出体物件全部代码生成｜起跳"
  },
@@ -112,7 +112,7 @@
   "cols": 4,
   "frames": 12,
   "chroma": "blue",
-  "allow_hue": "140-265,330-25",
+  "allow_hue": "140-265,330-55",
   "allow_components": 3,
   "note": "BOSS 2.1u｜本体动作 only，出体物件全部代码生成｜行走"
  },
@@ -125,7 +125,7 @@
   "cols": 4,
   "frames": 12,
   "chroma": "blue",
-  "allow_hue": "140-265,330-25",
+  "allow_hue": "140-265,330-55",
   "allow_components": 3,
   "note": "BOSS 2.1u｜本体动作 only，出体物件全部代码生成｜奔跑"
  },
@@ -138,7 +138,7 @@
   "cols": 4,
   "frames": 12,
   "chroma": "blue",
-  "allow_hue": "140-265,330-25",
+  "allow_hue": "140-265,330-55",
   "allow_components": 3,
   "note": "BOSS 2.1u｜本体动作 only，出体物件全部代码生成｜后撤步抗后坐"
  },
@@ -151,7 +151,7 @@
   "cols": 4,
   "frames": 12,
   "chroma": "blue",
-  "allow_hue": "140-265,330-25",
+  "allow_hue": "140-265,330-55",
   "allow_components": 3,
   "note": "BOSS 2.1u｜本体动作 only，出体物件全部代码生成｜落地缓冲"
  },
@@ -164,7 +164,7 @@
   "cols": 4,
   "frames": 12,
   "chroma": "blue",
-  "allow_hue": "140-265,330-25",
+  "allow_hue": "140-265,330-55",
   "allow_components": 3,
   "note": "BOSS 2.1u｜本体动作 only，出体物件全部代码生成｜悬浮飞行姿态"
  },
@@ -177,7 +177,7 @@
   "cols": 4,
   "frames": 12,
   "chroma": "blue",
-  "allow_hue": "140-265,330-25",
+  "allow_hue": "140-265,330-55",
   "allow_components": 3,
   "note": "BOSS 2.1u｜本体动作 only，出体物件全部代码生成｜受击（无特效）"
  },
@@ -190,7 +190,7 @@
   "cols": 7,
   "frames": 14,
   "chroma": "blue",
-  "allow_hue": "140-265,330-25",
+  "allow_hue": "140-265,330-55",
   "allow_components": 3,
   "note": "BOSS 2.1u｜本体动作 only，出体物件全部代码生成｜过载跪亡"
  }

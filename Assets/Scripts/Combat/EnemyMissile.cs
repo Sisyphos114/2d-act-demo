@@ -35,6 +35,9 @@ public class EnemyMissile : MonoBehaviour, IInterceptable
     public float trailInterval = 0.035f;
     public float trailLife = 0.42f;
 
+    [Header("爆炸特效（VfxLibrary 名，空 = 退回 FxBurst）")]
+    public string impactVfx = VfxLibrary.ImpactFire;
+
     public static readonly Color MissileBody = new Color(0.86f, 0.88f, 0.93f, 1f);
     public static readonly Color MissileGlow = new Color(1f, 0.55f, 0.18f, 1f);
     public static readonly Color TrailColor = new Color(0.62f, 0.62f, 0.66f, 1f);
@@ -241,12 +244,16 @@ public class EnemyMissile : MonoBehaviour, IInterceptable
         if (!silent)
         {
             int layerID = SortingLayer.NameToID("Gameplay");
-            FxBurst.Spawn(transform.position, hit ? 1.16f : 0.78f, layerID, 15,
-                          new Color(1f, 0.72f, 0.32f, 1f),
-                          new Color(1f, 0.38f, 0.10f, 1f),
-                          hit ? 0.40f : 0.28f, hit ? 12 : 7,
-                          BuffFxAssets.Diamond, 0.32f, hit ? 1.75f : 1.2f,
-                          hit ? 3.4f : 2.2f);
+            // 序列帧爆炸优先（橙色火球炸开 36 帧）；素材缺失才退回菱形火花
+            if (VfxLibrary.Spawn(impactVfx, transform.position, hit ? 1.4f : 1.1f, 15, _dir) == null)
+            {
+                FxBurst.Spawn(transform.position, hit ? 1.16f : 0.78f, layerID, 15,
+                              new Color(1f, 0.72f, 0.32f, 1f),
+                              new Color(1f, 0.38f, 0.10f, 1f),
+                              hit ? 0.40f : 0.28f, hit ? 12 : 7,
+                              BuffFxAssets.Diamond, 0.32f, hit ? 1.75f : 1.2f,
+                              hit ? 3.4f : 2.2f);
+            }
         }
         Destroy(gameObject);
     }
@@ -258,6 +265,9 @@ public class EnemyMissile : MonoBehaviour, IInterceptable
 /// </summary>
 public class MissileSmoke : MonoBehaviour
 {
+    [Tooltip("尺寸倍率：玩家导弹尾迹要更粗才在浅色天空上读得出来，敌人侧保持 1")]
+    public float scaleMul = 1f;
+
     private SpriteRenderer _sr;
     private float _t;
     private float _life = 0.4f;
@@ -284,7 +294,7 @@ public class MissileSmoke : MonoBehaviour
         Color c = _base;
         c.a = (1f - k) * 0.55f;
         _sr.color = c;
-        _sr.transform.localScale = Vector3.one * Mathf.Lerp(0.30f, 0.78f, k);
+        _sr.transform.localScale = Vector3.one * Mathf.Lerp(0.30f, 0.78f, k) * Mathf.Max(0.1f, scaleMul);
         if (k >= 1f) gameObject.SetActive(false);
     }
 }

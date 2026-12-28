@@ -10,7 +10,8 @@ using UnityEngine;
 ///   · 胆怯：短时间内连挨三下 → 掉头就跑 1.2s，一边跑一边呼救（把远处的同伴叫醒）；
 ///   · 同伴死得多 → 变得更急（aggression 临时上调），符合"群狼失去掩护后疯狂反扑"。
 ///
-/// 素材只有 5 个动作，所以"跑"复用 Walk、"胆怯撤退"也是 Walk —— 不新增美术。
+/// 素材只有 5 个动作 + Run（2026-12-08 用 Walk 帧压节奏生成），
+/// "跑"走 Run、"胆怯撤退"也走 Run —— 不新增美术。
 /// </summary>
 [DisallowMultipleComponent]
 [RequireComponent(typeof(GoblinNPC))]
@@ -45,6 +46,8 @@ public class GoblinBrain : EnemyAgentBase
 
     protected override int ActionIdle { get { return (int)GoblinNPC.ActionId.Idle; } }
     protected override int ActionWalk { get { return (int)GoblinNPC.ActionId.Walk; } }
+    // 追击 / 胆怯撤退走 Run（同帧不同节奏，2026-12-08 加）：步频快 66%，不再"跑着像走路"
+    protected override int ActionRun { get { return (int)GoblinNPC.ActionId.Run; } }
     protected override int ActionHurt { get { return (int)GoblinNPC.ActionId.Hurt; } }
     protected override int ActionDeath { get { return (int)GoblinNPC.ActionId.Death; } }
 
@@ -146,6 +149,7 @@ public class GoblinBrain : EnemyAgentBase
         {
             case GoblinNPC.ActionId.Attack: return "Attack";
             case GoblinNPC.ActionId.Walk: return "Walk";
+            case GoblinNPC.ActionId.Run: return "Run";
             case GoblinNPC.ActionId.Hurt: return "Hurt";
             case GoblinNPC.ActionId.Death: return "Death";
             default: return "Idle";

@@ -27,6 +27,43 @@ public static class ActorRig
     // alpha 阈值：低于此视为透明（贴图有半透明边缘）
     private const byte AlphaCut = 40;
 
+    /// <summary>
+    /// 躯干列法失效的角色：细长腿/天线/横持武器的造型里，满足「列高 ≥ 70% 帧高」的连续列
+    /// 只剩中间一小条（机甲实测 158px 体宽只量出 38px），碰撞盒会窄到打不中。
+    /// 这里按像素实测体宽手填（只覆盖宽度，高度仍由像素拟合）。
+    /// 机甲：bbox 158px 宽（含腰前横持的刀）→ 取 0.95u ≈ 122px，覆盖肩宽与躯干，不吃刀的虚宽。
+    /// </summary>
+    private static readonly Dictionary<string, float> WidthOverride = new Dictionary<string, float>
+    {
+        { "Mecha", 0.95f },
+        // 蜥蜴人：竖持的长矛是画面里唯一"通高"的竖条，70% 阈值只量到矛身（16px），
+        // 撞出来的盒子宽 0.13 —— 打不中。像素实测躯干段（40% 阈值）宽 86.5px、中心偏左 8.8px，
+        // 换算到世界单位（scale 1.0616 / PPU 128）：宽 0.72u、中心 -0.069 局部单位。
+        { "Lizardman", 0.72f },
+        // 飞龙（2026-12-05）：翼展 429px 是全宽的绝对主体，70% 阈值只量到躯干中缝 **21px**，
+        // 撞出来的盒子宽 0.16u ≈ 一条线，物理上会被玩家直接穿过、也压不住地面缝隙。
+        // 取世界宽 1.10u ≈ 躯干+四足（不含翼），局部 = 1.10/1.1685 = 0.94。
+        // 中心保持像素测得的 +0.71（头颈在右、翼在后），盒子只框躯干不框翼膜。
+        { "Wyvern", 0.94f },
+        // 岩石巨人：291px 宽、两条粗腿之间有大空隙，70% 段只剩 110px → 盒宽 0.83u，
+        // 比它自己的臂展（2.18u）窄一半，贴身时玩家能从腿缝里穿过去。
+        // 世界宽 1.60u（局部 0.98），覆盖双腿+躯干，仍小于肩宽。
+        { "RockGiant", 0.98f },
+        // 森林守卫 BOSS：260px 宽但枝叶是碎块拼接，70% 段 188px 里被枝杈切碎，
+        // 拟合出 1.47 局部（世界 2.74u）过宽，会把玩家顶到 reach 之外。
+        // 世界宽 1.60u（局部 0.86），留出 3.20 reach 的攻击余量。
+        { "ForestGuardian", 0.86f },
+    };
+
+    /// <summary>
+    /// 与 WidthOverride 配套：躯干段中心对 pivot 的横向偏移（sprite 局部单位，正面 = +x）。
+    /// 只改宽度不改中心会出现"盒子一边贴身子、一边空出去"，攻击判定的可及距离左右不对称。
+    /// </summary>
+    private static readonly Dictionary<string, float> CenterXOverride = new Dictionary<string, float>
+    {
+        { "Lizardman", -0.069f },
+    };
+
     private static readonly Dictionary<int, Color32[]> TexCache = new Dictionary<int, Color32[]>();
 
     [MenuItem("Tools/敌人/3 - 按像素适配碰撞箱（幂等）", false, 3)]
@@ -163,6 +200,11 @@ public static class ActorRig
         float top = Median(topL) / ppu;
         float width = Median(wL) / ppu;
         float centerX = Median(cL) / ppu;
+
+        float wOv;
+        if (WidthOverride.TryGetValue(go.name, out wOv)) width = wOv;
+        float cOv;
+        if (CenterXOverride.TryGetValue(go.name, out cOv)) centerX = cOv;
 
         if (top - feet < 0.2f) { info = go.name + " 测出的高度异常"; return false; }
 

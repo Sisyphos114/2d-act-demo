@@ -22,6 +22,16 @@ public class FxSpriteBurst : MonoBehaviour
     public bool useUnscaledTime = true;
     [Tooltip("播完是否自动销毁；关掉则留给 Prefab 自己的生命周期逻辑")]
     public bool destroyWhenDone = true;
+    [Tooltip("循环播放（飞行中的弹体用）：播到最后一帧回绕，不销毁")]
+    public bool loop = false;
+    [Tooltip("起播帧号。很多素材前 3~5 帧几乎是空的（刚点燃/刚成形），\n" +
+             "而角色的动作窗口又很短 —— 从 0 帧起播会出现「喷了但什么都没看见」。")]
+    public int startFrame = 0;
+
+    [Header("发光层（可选，与本体共用一个帧号）")]
+    [Tooltip("加法混合的副渲染器；一般由 Editor 生成 prefab 时自动填")]
+    public SpriteRenderer lightRenderer;
+    public Sprite[] lightFrames;
 
     private SpriteRenderer _sr;
     private float _t;
@@ -34,12 +44,26 @@ public class FxSpriteBurst : MonoBehaviour
 
     void OnEnable()
     {
-        _t = 0f;
+        _t = Mathf.Max(0, startFrame) / Mathf.Max(1f, fps);
         _inited = false;
         if (frames != null && frames.Length > 0)
         {
             _sr.sprite = frames[0];
             _inited = true;
+        }
+    }
+
+    /// <summary>运行期改起播帧（VfxLibrary.Spawn 用）：让"已经成形"的那一帧立刻可见。</summary>
+    public void SkipToFrame(int frame)
+    {
+        startFrame = Mathf.Max(0, frame);
+        _t = startFrame / Mathf.Max(1f, fps);
+        if (frames != null && frames.Length > 0)
+        {
+            int i = Mathf.Clamp(startFrame, 0, frames.Length - 1);
+            _sr.sprite = frames[i];
+            if (lightRenderer != null && lightFrames != null && lightFrames.Length > 0)
+                lightRenderer.sprite = lightFrames[Mathf.Min(i, lightFrames.Length - 1)];
         }
     }
 
@@ -60,9 +84,21 @@ public class FxSpriteBurst : MonoBehaviour
         int i = Mathf.FloorToInt(_t * Mathf.Max(1f, fps));
         if (i >= frames.Length)
         {
-            if (destroyWhenDone) Destroy(gameObject);
-            return;
+            if (loop)
+            {
+                // 循环特效（飞行中的弹体）：时间回绕，别销毁
+                _t -= frames.Length / Mathf.Max(1f, fps);
+                i = Mathf.FloorToInt(_t * Mathf.Max(1f, fps));
+                if (i >= frames.Length) i = 0;
+            }
+            else
+            {
+                if (destroyWhenDone) Destroy(gameObject);
+                return;
+            }
         }
         _sr.sprite = frames[i];
+        if (lightRenderer != null && lightFrames != null && lightFrames.Length > 0)
+            lightRenderer.sprite = lightFrames[Mathf.Min(i, lightFrames.Length - 1)];
     }
 }

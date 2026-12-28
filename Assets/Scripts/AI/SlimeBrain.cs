@@ -39,6 +39,8 @@ public class SlimeBrain : EnemyAgentBase
 
     protected override int ActionIdle { get { return (int)SlimeNPC.ActionId.Idle; } }
     protected override int ActionWalk { get { return (int)SlimeNPC.ActionId.Walk; } }
+    // 追击 / 撤退走 Run（复用 Walk 帧、fps 12→20，2026-12-08 加）
+    protected override int ActionRun { get { return (int)SlimeNPC.ActionId.Run; } }
     protected override int ActionHurt { get { return (int)SlimeNPC.ActionId.Hurt; } }
     protected override int ActionDeath { get { return (int)SlimeNPC.ActionId.Death; } }
 
@@ -139,6 +141,7 @@ public class SlimeBrain : EnemyAgentBase
         switch ((SlimeNPC.ActionId)actionId)
         {
             case SlimeNPC.ActionId.Walk: return "Walk";
+            case SlimeNPC.ActionId.Run: return "Run";
             case SlimeNPC.ActionId.Attack: return "Attack";
             case SlimeNPC.ActionId.AttackHop: return "AttackHop";
             case SlimeNPC.ActionId.Hurt: return "Hurt";

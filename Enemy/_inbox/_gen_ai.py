@@ -21,6 +21,7 @@ import argparse
 import asyncio
 import json
 import os
+import re
 import sys
 import time
 
@@ -356,13 +357,23 @@ async def set_seconds(c, sec):
 async def set_params(c, sec):
     """点 chip 展开 → 1:1 → 秒数 → 关面板后读 chip 复核"""
     log("④ 设置参数")
+    # 2026-12-03 修：click_el 找不到元素是**立即返回**，原来 4 次重试全挤在同一秒
+    # （10:33:29 岩石巨人 Jump 就这么白丢一条）。改成轮询等 chip 渲染，最多 ~20s。
+    # 仍然遵守红线：面板打不开就中止，绝不按默认 10s 空跑。
     panel = False
-    for i in range(4):
-        await click_el(c, E_CHIP, "参数面板", wait=2.5)
+    for i in range(8):
+        if await c.js("!!document.querySelector('[role=slider]')"):
+            panel = True
+            break
+        if not await click_el(c, E_CHIP, "参数面板", wait=2.5):
+            log(f"  参数 chip 未渲染（第 {i+1}/8），等 2.5s 再试")
+            await asyncio.sleep(2.5)
+            continue
         if await c.js("!!document.querySelector('[role=slider]')"):
             panel = True
             break
         log(f"  面板未展开，重试 {i+1}")
+        await asyncio.sleep(1.5)
     if not panel:
         return False, "参数面板打不开"
 
@@ -642,7 +653,10 @@ async def run(a):
         for _ in range(40):
             await asyncio.sleep(15)
             href = await c.js("location.href") or ""
-            if "/chat/" in href and not conv_url:
+            # 只认真正的会话 id（/chat/<数字>）。新建会话瞬间地址是 /chat/local_xxxx，
+            # 那是**草稿占位**：2026-12-07 魔女 Death 就是把它当本会话记下来，
+            # 之后「导航回去」导到了草稿、抓回上一条（Hurt）的视频，md5 完全相同。
+            if not conv_url and re.search(r"/chat/\d{8,}", href):
                 conv_url = href.split("?")[0]
                 log(f"  本会话 {conv_url}")
             t = await c.js("document.body.innerText") or ""
@@ -655,10 +669,15 @@ async def run(a):
         else:
             log("  !! 10 分钟内既没回确认卡也没进队列（继续按等待处理）")
         if not conv_url:
-            href = await c.js("location.href") or ""
-            if "/chat/" in href:
-                conv_url = href.split("?")[0]
-                log(f"  本会话 {conv_url}")
+            for _ in range(30):
+                href = await c.js("location.href") or ""
+                if re.search(r"/chat/\d{8,}", href):
+                    conv_url = href.split("?")[0]
+                    log(f"  本会话 {conv_url}")
+                    break
+                await asyncio.sleep(2)
+            if not conv_url:
+                log("  !! 拿不到真实会话 id（仍是 local_ 草稿），本条不做「导航回去」")
 
         if need_confirm:
             sec_card = await _gen.card_seconds(c)

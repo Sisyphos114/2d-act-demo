@@ -1,45 +1,26 @@
-"""看 Dola 生成完成后的页面：找视频/封面元素与直链。只读。"""
-import asyncio, os, sys, json
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _cdp import CDP
-
-BASE = os.path.dirname(os.path.abspath(__file__))
-
-JS = r"""(() => {
-  const out = {videos: [], imgs: [], vids2: [], plays: []};
-  for (const v of document.querySelectorAll('video')) {
-    const r = v.getBoundingClientRect();
-    out.videos.push({src: v.currentSrc || v.src, poster: v.poster,
-                     w: Math.round(r.width), h: Math.round(r.height),
-                     x: Math.round(r.x), y: Math.round(r.y)});
+FIND_CARD = r"""
+(() => {
+  const vs = [...document.querySelectorAll('video')];
+  let rect = null;
+  const w = document.querySelector('[class*="video-player-wrapper"]');
+  if (w) {
+    const r = w.getBoundingClientRect();
+    if (r.width > 40 && r.height > 40) {
+      rect = [Math.round(r.x + r.width/2), Math.round(r.y + r.height/2)];
+    }
   }
-  for (const i of document.querySelectorAll('img')) {
-    const s = i.src || '';
-    if (!/blob:|flow-image|video|cover|poster/.test(s)) continue;
-    const r = i.getBoundingClientRect();
-    out.imgs.push({src: s.slice(0, 150), w: Math.round(r.width), h: Math.round(r.height),
-                   x: Math.round(r.x), y: Math.round(r.y)});
+  const imgs = [...document.querySelectorAll('img')].filter(i => (i.src||'').includes('flow-image-sign'));
+  if (!rect) {
+    for (let k = imgs.length - 1; k >= 0; k--) {
+      const r = imgs[k].getBoundingClientRect();
+      if (r.width > 80 && r.height > 80) {
+        rect = [Math.round(r.x + r.width/2), Math.round(r.y + r.height/2)];
+        break;
+      }
+    }
   }
-  for (const e of document.querySelectorAll('[class*="play"],[class*="video-player"],[class*="cover"]')) {
-    const r = e.getBoundingClientRect();
-    if (r.width < 60 || r.height < 40) continue;
-    out.plays.push({cls: String(e.className).slice(0, 50),
-                    x: Math.round(r.x), y: Math.round(r.y),
-                    w: Math.round(r.width), h: Math.round(r.height)});
-  }
-  return out;
-})()"""
-
-async def main():
-    async with CDP() as c:
-        d = await c.js(JS)
-        print("videos:", json.dumps(d.get("videos"), ensure_ascii=False, indent=1))
-        print("--- plays ---")
-        for o in (d.get("plays") or [])[:10]:
-            print("  ", o)
-        print("--- imgs ---")
-        for o in (d.get("imgs") or [])[:10]:
-            print("  ", o)
-        await c.shot(os.path.join(BASE, "_shots", "dola_card.png"))
-
-asyncio.run(main())
+  const last = vs.length ? vs[vs.length - 1] : null;
+  const src = last ? (last.currentSrc || last.src) : null;
+  return {hasVideo: !!src, src: src, imgCount: imgs.length, rect: rect};
+})()
+"""

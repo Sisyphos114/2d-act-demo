@@ -20,7 +20,8 @@ public class ArcherNPC : MonoBehaviour
         Walk = 1,
         Attack = 2,   // 空弦拉放：拉弓 → 松弦（箭由 EnemyArrow 在松弦时刻 spawn）
         Hurt = 3,
-        Death = 4     // 终态，播完停在最后一帧
+        Death = 4,    // 终态，播完停在最后一帧
+        Run = 5       // 追击/撤退用，复用 Walk 的帧、节奏快 59%（2026-12-08 加）
     }
 
     public ActionId action = ActionId.Idle;

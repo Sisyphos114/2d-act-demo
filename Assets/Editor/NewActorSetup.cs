@@ -590,6 +590,496 @@ public static class NewActorSetup
                 jumpClip = "Jump",
             },
         },
+        // Wave1 06 蝙蝠：飞行远程（张嘴尖啸，帧里没有投射物 → 音波弹由代码 spawn）。
+        // 2026-11-30 接入，素材 6/7（**缺 Jump**）：飞行单位本来就不需要 Jump，
+        // locomotion.realJump 保持 false，别挂 jumpClip（会去播不存在的 clip）。
+        // ⚠ 素材是**正面视角**（对称展开翅膀、面朝镜头），横版里 flipX 几乎看不出差别，
+        //   spriteFacesLeft 取 false 即可，不要试图按侧面朝向去凑。
+        new ActorDef
+        {
+            prefab = "Assets/Prefabs/Bat.prefab",
+            artRoot = "Assets/Art/Enemy/蝙蝠",
+            displayName = "蝙蝠",
+            prefix = "Bat",
+            maxHp = 20f,
+            idleClip = "Idle",
+            specialClip = "Attack",
+            specialInterval = 3.6f,
+            specialDuration = 0.9f,
+            flying = true,
+            spriteFacesLeft = false,
+            playDeathClip = true,
+            playHurtClip = true,
+            actions = new[]
+            {
+                new ActionDef("Idle",   "Idle",   12f, true),
+                new ActionDef("Walk",   "Walk",   12f, true),
+                new ActionDef("Run",    "Run",    13f, true),
+                new ActionDef("Attack", "Attack", 12f, false),
+                new ActionDef("Hurt",   "Hurt",   12f, false),
+                new ActionDef("Death",  "Death",  12f, false),
+            },
+            // 空中左右飘：有独立 Walk/Run 扇翅表，真跳关掉（无 Jump clip）
+            locomotion = new LocomotionDef
+            {
+                flying = true,
+                patrolCenterOffsetX = 0f,
+                patrolRange = 1.4f,
+                walkSpeed = 1.0f,
+                runSpeed = 1.6f,
+                alternateWalkRun = true,
+                walkClip = "Walk",
+                runClip = "Run",
+                oneShotClips = new[] { "Attack" },
+                oneShotInterval = 3.6f,
+                oneShotHold = 0.9f,
+                cliffGuard = false,
+                realJump = false,
+            },
+        },
+        // Wave1 12 蜥蜴人：7 条基础包齐（Idle/Walk/Run/Jump/Attack/Hurt/Death），
+        // 素材 2026-11-30 出片 + 橄榄绿空隙清理完毕（蓝幕：青蓝鳞片主体，按一致性优先不换幕）。
+        // Attack = 双手持矛向画面右突刺（近战，不是投掷），所以 specialClip 走近战、不生成投射物。
+        // Jump 仍是 11-30 上午那一版（腾空偏弱），重跑失败的片子没换，先接入保证有完整状态机。
+        new ActorDef
+        {
+            prefab = "Assets/Prefabs/Lizardman.prefab",
+            artRoot = "Assets/Art/Enemy/蜥蜴人",
+            displayName = "蜥蜴人",
+            prefix = "Lizardman",
+            maxHp = 42f,
+            idleClip = "Idle",
+            specialClip = "Attack",
+            specialInterval = 4.2f,
+            specialDuration = 1.0f,
+            flying = false,
+            spriteFacesLeft = false,
+            playDeathClip = true,
+            playHurtClip = true,
+            actions = new[]
+            {
+                new ActionDef("Idle",   "Idle",   12f, true),
+                new ActionDef("Walk",   "Walk",   12f, true),
+                new ActionDef("Run",    "Run",    13f, true),
+                new ActionDef("Jump",   "Jump",   12f, false),
+                new ActionDef("Attack", "Attack", 12f, false),
+                new ActionDef("Hurt",   "Hurt",   12f, false),
+                new ActionDef("Death",  "Death",  12f, false),
+            },
+            // 持矛近战追击型：速度与狼人同档，真跳开着
+            locomotion = new LocomotionDef
+            {
+                flying = false,
+                patrolCenterOffsetX = 0f,
+                patrolRange = 0.8f,
+                walkSpeed = 1.1f,
+                runSpeed = 2.1f,
+                alternateWalkRun = true,
+                walkClip = "Walk",
+                runClip = "Run",
+                oneShotClips = new[] { "Attack" },
+                oneShotInterval = 4.2f,
+                oneShotHold = 1.0f,
+                cliffGuard = false,
+                realJump = true,
+                jumpVelocity = 7f,
+                jumpInterval = 8f,
+                jumpClip = "Jump",
+            },
+        },
+        // Wave1 13 哥布林蜥：四足爬行近战（张口前扑咬）。素材 7/7 齐（2026-12-01 出片）。
+        //   蓝幕、同一张 Idle 基准图贯穿 7 条、统一 ref_h=284；12 帧 ×6 + Death 16 帧。
+        //   帧里不带任何武器，判定全靠 SeedanceCombatBrain 的 reach/contact。
+        //   体型档 large（1.15x）写进 Tools/pipeline/actor_scale.json 的 roles.哥布林蜥.bodyType。
+        new ActorDef
+        {
+            prefab = "Assets/Prefabs/GoblinLizard.prefab",
+            artRoot = "Assets/Art/Enemy/哥布林蜥",
+            displayName = "哥布林蜥",
+            prefix = "GoblinLizard",
+            maxHp = 62f,
+            idleClip = "Idle",
+            specialClip = "Attack",      // 张口前扑，帧里绝不带武器/投射物
+            specialInterval = 4.6f,
+            specialDuration = 1.0f,
+            flying = false,
+            spriteFacesLeft = false,
+            playDeathClip = true,
+            playHurtClip = true,
+            actions = new[]
+            {
+                new ActionDef("Idle",   "Idle",   12f, true),
+                new ActionDef("Walk",   "Walk",   12f, true),
+                new ActionDef("Run",    "Run",    13f, true),    // 四足疾驰，略快一档
+                new ActionDef("Jump",   "Jump",   12f, false),
+                new ActionDef("Attack", "Attack", 12f, false),
+                new ActionDef("Hurt",   "Hurt",   12f, false),
+                new ActionDef("Death",  "Death",  12f, false),   // 16 帧侧翻倒地
+            },
+            // 四足近战追击型：体型比狼人/蜥蜴人重，走跑慢半档，但冲刺压迫感强
+            locomotion = new LocomotionDef
+            {
+                flying = false,
+                patrolCenterOffsetX = 0f,
+                patrolRange = 0.8f,
+                walkSpeed = 1.0f,
+                runSpeed = 2.0f,
+                alternateWalkRun = true,
+                walkClip = "Walk",
+                runClip = "Run",
+                oneShotClips = new[] { "Attack" },
+                oneShotInterval = 4.6f,
+                oneShotHold = 1.0f,
+                cliffGuard = false,
+                realJump = true,
+                jumpVelocity = 6.5f,
+                jumpInterval = 8f,
+                jumpClip = "Jump",
+            },
+        },
+        // ==================== Wave1 14-17（2026-12-05 接入）====================
+        // 四条全部 7/7 出片（Blue/Green 幕已抠成 RGBA 透明，幕色对 Unity 无影响）。
+        // 统一口径：512 格 / 脚底 383 / 身高 286~291px / 12 帧×6 + Death 16 帧。
+        // 全部朝画面右（spriteFacesLeft=false），无武器、判定靠 SeedanceCombatBrain。
+        // 熊：前 3 帧四足、第 4 帧立起、5~8 帧双臂前挥，接触峰值 f8 → contact≈0.625。
+        // Attack 是「站起挥掌」，所以不是四足低伏判定，hitHeightMul 取 1.0。
+        new ActorDef
+        {
+            prefab = "Assets/Prefabs/Bear.prefab",
+            artRoot = "Assets/Art/Enemy/熊",
+            displayName = "熊",
+            prefix = "Bear",
+            maxHp = 120f,
+            idleClip = "Idle",
+            specialClip = "Attack",
+            specialInterval = 5.0f,
+            specialDuration = 1.1f,
+            flying = false,
+            spriteFacesLeft = false,
+            playDeathClip = true,
+            playHurtClip = true,
+            actions = new[]
+            {
+                new ActionDef("Idle",   "Idle",   10f, true),
+                new ActionDef("Walk",   "Walk",   10f, true),
+                new ActionDef("Run",    "Run",    12f, true),
+                new ActionDef("Jump",   "Jump",   10f, false),
+                new ActionDef("Attack", "Attack", 11f, false),
+                new ActionDef("Hurt",   "Hurt",   11f, false),   // 9 帧（出片尾帧被截，播 0.8s 够）
+                new ActionDef("Death",  "Death",  11f, false),   // 16 帧侧倒
+            },
+            locomotion = new LocomotionDef
+            {
+                flying = false,
+                patrolCenterOffsetX = 0f,
+                patrolRange = 0.8f,
+                walkSpeed = 1.0f,
+                runSpeed = 2.0f,
+                alternateWalkRun = true,
+                walkClip = "Walk",
+                runClip = "Run",
+                oneShotClips = new[] { "Attack" },
+                oneShotInterval = 5.0f,
+                oneShotHold = 1.1f,
+                cliffGuard = false,
+                realJump = true,
+                jumpVelocity = 6.5f,
+                jumpInterval = 9f,
+                jumpClip = "Jump",
+            },
+        },
+        // 岩石巨人：1~2 站立、3~4 抬臂、5~7 双臂过顶蓄力、**f8 前压落砸**、9~12 回正。
+        // 重型：帧率整体压到 9fps（一拍 0.33s），走跑都慢，真跳关掉（落砸判定和腾空混在一起会看不清）。
+        new ActorDef
+        {
+            prefab = "Assets/Prefabs/RockGiant.prefab",
+            artRoot = "Assets/Art/Enemy/岩石巨人",
+            displayName = "岩石巨人",
+            prefix = "RockGiant",
+            maxHp = 180f,
+            idleClip = "Idle",
+            specialClip = "Attack",
+            specialInterval = 5.6f,
+            specialDuration = 1.3f,
+            flying = false,
+            spriteFacesLeft = false,
+            playDeathClip = true,
+            playHurtClip = true,
+            actions = new[]
+            {
+                new ActionDef("Idle",   "Idle",    9f, true),
+                new ActionDef("Walk",   "Walk",    9f, true),
+                new ActionDef("Run",    "Run",    10f, true),
+                new ActionDef("Jump",   "Jump",    9f, false),
+                new ActionDef("Attack", "Attack",  9f, false),
+                new ActionDef("Hurt",   "Hurt",    9f, false),
+                new ActionDef("Death",  "Death",   9f, false),
+            },
+            locomotion = new LocomotionDef
+            {
+                flying = false,
+                patrolCenterOffsetX = 0f,
+                patrolRange = 0.6f,
+                walkSpeed = 0.8f,
+                runSpeed = 1.5f,
+                alternateWalkRun = true,
+                walkClip = "Walk",
+                runClip = "Run",
+                oneShotClips = new[] { "Attack" },
+                oneShotInterval = 5.6f,
+                oneShotHold = 1.3f,
+                cliffGuard = false,
+                realJump = false,
+                jumpVelocity = 6f,
+                jumpInterval = 10f,
+                jumpClip = "Jump",
+            },
+        },
+        // 飞龙：**地面单位**（四足踩地 + 扇翅，Idle/Walk 脚底都在 383，不是悬浮）。
+        // Attack 是「前倾张口吐息」：帧里只有嘴前一小团白气（不构成飞行投射物），
+        // 真正的火球由 EnemyBolt/投射物代码 spawn，所以战斗 AI 走 ranged。
+        new ActorDef
+        {
+            prefab = "Assets/Prefabs/Wyvern.prefab",
+            artRoot = "Assets/Art/Enemy/飞龙",
+            displayName = "飞龙",
+            prefix = "Wyvern",
+            maxHp = 100f,
+            idleClip = "Idle",
+            specialClip = "Attack",
+            specialInterval = 5.2f,
+            specialDuration = 1.2f,
+            flying = false,
+            spriteFacesLeft = false,
+            playDeathClip = true,
+            playHurtClip = true,
+            actions = new[]
+            {
+                new ActionDef("Idle",   "Idle",   10f, true),
+                new ActionDef("Walk",   "Walk",   10f, true),
+                new ActionDef("Run",    "Run",    11f, true),
+                new ActionDef("Jump",   "Jump",   10f, false),
+                new ActionDef("Attack", "Attack", 10f, false),   // 收翼→前倾→f6 张口→吐息→回正
+                new ActionDef("Hurt",   "Hurt",   10f, false),
+                new ActionDef("Death",  "Death",  10f, false),
+            },
+            locomotion = new LocomotionDef
+            {
+                flying = false,
+                patrolCenterOffsetX = 0f,
+                patrolRange = 0.8f,
+                walkSpeed = 1.1f,
+                runSpeed = 2.1f,
+                alternateWalkRun = true,
+                walkClip = "Walk",
+                runClip = "Run",
+                oneShotClips = new[] { "Attack" },
+                oneShotInterval = 5.2f,
+                oneShotHold = 1.2f,
+                cliffGuard = false,
+                realJump = false,
+                jumpVelocity = 6f,
+                jumpInterval = 9f,
+                jumpClip = "Jump",
+            },
+        },
+        // 森林守卫：BOSS（近战范围）。f2~4 张臂、f5~8 双臂前推 + 枝叶藤蔓延伸、9~12 回正。
+        // 攻击范围天然大（藤蔓扫过），战斗 AI 的 reach 给到 2.3u，星辉也开大档。
+        new ActorDef
+        {
+            prefab = "Assets/Prefabs/ForestGuardian.prefab",
+            artRoot = "Assets/Art/Enemy/森林守卫",
+            displayName = "森林守卫",
+            prefix = "ForestGuardian",
+            maxHp = 260f,
+            idleClip = "Idle",
+            specialClip = "Attack",
+            specialInterval = 5.6f,
+            specialDuration = 1.3f,
+            flying = false,
+            spriteFacesLeft = false,
+            playDeathClip = true,
+            playHurtClip = true,
+            actions = new[]
+            {
+                new ActionDef("Idle",   "Idle",   10f, true),
+                new ActionDef("Walk",   "Walk",   10f, true),
+                new ActionDef("Run",    "Run",    11f, true),
+                new ActionDef("Jump",   "Jump",   10f, false),
+                new ActionDef("Attack", "Attack", 10f, false),
+                new ActionDef("Hurt",   "Hurt",   10f, false),
+                new ActionDef("Death",  "Death",  10f, false),
+            },
+            locomotion = new LocomotionDef
+            {
+                flying = false,
+                patrolCenterOffsetX = 0f,
+                patrolRange = 0.6f,
+                walkSpeed = 0.9f,
+                runSpeed = 1.7f,
+                alternateWalkRun = true,
+                walkClip = "Walk",
+                runClip = "Run",
+                oneShotClips = new[] { "Attack" },
+                oneShotInterval = 5.6f,
+                oneShotHold = 1.3f,
+                cliffGuard = false,
+                realJump = false,
+                jumpVelocity = 6f,
+                jumpInterval = 10f,
+                jumpClip = "Jump",
+            },
+        },
+
+        // ---- 2026-12-06 Wave1 18-20（亡灵骑士 / 冰霜巨龙 / 魔女）----
+        // 素材：Enemy/_outbox/<角色>/<动作>/sheet_R.png → Assets/Art/Enemy/<角色>/<动作>/sheet_R.png
+        // 全部 512 格 / 脚底 382 / PPU 128 / 一律面朝画面右（实测：Idle 重心 cx 254~283，
+        // Attack 前伸峰值都在画面右侧）。
+        //
+        // 亡灵骑士（近战/召唤）：Attack f1~3 把斧举过头顶（左侧伸到 x=3）、f7~8 劈落到身前
+        // （右界 470→496，比 Idle 的 337 多伸 159px）、f9 起回正 → 朝右劈，不是"砍向身后"。
+        // 冰霜巨龙（远程吐息）：Attack f2~6 抬头立起（身高 258→377px）、f6 前伸到 411px 再回正；
+        // 真火球由 EnemyBolt 代码 spawn，帧里不许有吐息光带（出片验收已核）。
+        new ActorDef
+        {
+            prefab = "Assets/Prefabs/UndeadKnight.prefab",
+            artRoot = "Assets/Art/Enemy/亡灵骑士",
+            displayName = "亡灵骑士",
+            prefix = "UndeadKnight",
+            maxHp = 130f,
+            idleClip = "Idle",
+            specialClip = "Attack",
+            specialInterval = 4.4f,
+            specialDuration = 1.2f,
+            flying = false,
+            spriteFacesLeft = false,
+            playDeathClip = true,
+            playHurtClip = true,
+            actions = new[]
+            {
+                new ActionDef("Idle",   "Idle",   10f, true),
+                new ActionDef("Walk",   "Walk",   10f, true),
+                new ActionDef("Run",    "Run",    11f, true),
+                new ActionDef("Jump",   "Jump",   10f, false),
+                new ActionDef("Attack", "Attack", 10f, false),   // 举斧过头 → f7~8 劈落 → 回正
+                new ActionDef("Hurt",   "Hurt",   10f, false),
+                new ActionDef("Death",  "Death",  10f, false),   // 16 帧：举斧→跪→侧倒横躺
+            },
+            locomotion = new LocomotionDef
+            {
+                flying = false,
+                patrolCenterOffsetX = 0f,
+                patrolRange = 0.7f,
+                walkSpeed = 1.2f,
+                runSpeed = 2.2f,
+                alternateWalkRun = true,
+                walkClip = "Walk",
+                runClip = "Run",
+                oneShotClips = new[] { "Attack" },
+                oneShotInterval = 4.4f,
+                oneShotHold = 1.2f,
+                cliffGuard = false,
+                realJump = false,
+                jumpVelocity = 6f,
+                jumpInterval = 9f,
+                jumpClip = "Jump",
+            },
+        },
+        new ActorDef
+        {
+            prefab = "Assets/Prefabs/FrostDragon.prefab",
+            artRoot = "Assets/Art/Enemy/冰霜巨龙",
+            displayName = "冰霜巨龙",
+            prefix = "FrostDragon",
+            maxHp = 170f,
+            idleClip = "Idle",
+            specialClip = "Attack",
+            specialInterval = 5.0f,
+            specialDuration = 1.1f,
+            flying = false,          // 四足踩地：Idle/Walk 脚底 382，身体不离地（同飞龙）
+            spriteFacesLeft = false,
+            playDeathClip = true,
+            playHurtClip = true,
+            actions = new[]
+            {
+                new ActionDef("Idle",   "Idle",   10f, true),
+                new ActionDef("Walk",   "Walk",   10f, true),
+                new ActionDef("Run",    "Run",    11f, true),
+                new ActionDef("Jump",   "Jump",   10f, false),
+                new ActionDef("Attack", "Attack", 10f, false),   // 收翼→抬头(f2~6)→吐息→回正
+                new ActionDef("Hurt",   "Hurt",   10f, false),   // 形变版（hurt_from_idle.py 从 Idle 帧合成）：同造型，后压 17%
+                new ActionDef("Death",  "Death",  10f, false),   // 16 帧：瘫倒横躺
+            },
+            locomotion = new LocomotionDef
+            {
+                flying = false,
+                patrolCenterOffsetX = 0f,
+                patrolRange = 0.8f,
+                walkSpeed = 1.0f,
+                runSpeed = 1.8f,
+                alternateWalkRun = true,
+                walkClip = "Walk",
+                runClip = "Run",
+                oneShotClips = new[] { "Attack" },
+                oneShotInterval = 5.0f,
+                oneShotHold = 1.1f,
+                cliffGuard = false,
+                realJump = false,
+                jumpVelocity = 6f,
+                jumpInterval = 9f,
+                jumpClip = "Jump",
+            },
+        },
+        // 魔女（远程/召唤）：**只有 Idle/Walk/Run/Jump 四条**。
+        // Attack 判废（帧内画了一道青色光束，与代码 spawn 的法球穿帮，废版在 Attack_v1_beam/）、
+        // Hurt/Death 未拍 → 先不列这三条，也不开 playHurtClip / playDeathClip
+        // （SeedanceHurtClip/DeathClip 会去播不存在的 clip，宁可不播也不报空引用）。
+        // specialClip 暂指 Idle（无害自播），Attack 补上后改成 "Attack" + specialDuration 1.2。
+        new ActorDef
+        {
+            prefab = "Assets/Prefabs/Witch.prefab",
+            artRoot = "Assets/Art/Enemy/魔女",
+            displayName = "魔女",
+            prefix = "Witch",
+            maxHp = 90f,
+            idleClip = "Idle",
+            specialClip = "Attack",      // 2026-12-07 Attack 落地，从 Idle 占位切回真招式
+            specialInterval = 8f,
+            specialDuration = 1.2f,
+            flying = false,
+            spriteFacesLeft = false,
+            playDeathClip = true,
+            playHurtClip = true,
+            actions = new[]
+            {
+                new ActionDef("Idle",   "Idle",   10f, true),
+                new ActionDef("Walk",   "Walk",   10f, true),
+                new ActionDef("Run",    "Run",    11f, true),
+                new ActionDef("Jump",   "Jump",   10f, false),
+                new ActionDef("Attack", "Attack", 10f, false),   // 举杖前指：杖头推到身前一个身位就停，帧内不许有光束
+                new ActionDef("Hurt",   "Hurt",   10f, false),   // 仰头后缩，无任何冲击来源
+                new ActionDef("Death",  "Death",  10f, false),   // 16 帧：失力跪倒再侧倒
+            },
+            locomotion = new LocomotionDef
+            {
+                flying = false,
+                patrolCenterOffsetX = 0f,
+                patrolRange = 0.6f,
+                walkSpeed = 0.95f,
+                runSpeed = 1.7f,
+                alternateWalkRun = true,
+                walkClip = "Walk",
+                runClip = "Run",
+                oneShotClips = new[] { "Attack" },   // Attack 已落地：做一次性招式演示
+                oneShotInterval = 8f,
+                oneShotHold = 1.2f,
+                cliffGuard = false,
+                realJump = false,
+                jumpVelocity = 5.5f,
+                jumpInterval = 9f,
+                jumpClip = "Jump",
+            },
+        },
         // 10 骷髅法师：目前只有 5 条（Idle/Walk/Run/Jump/Attack）。
         // Hurt / Death 当天两条通道额度都用尽还没出，**先不挂** playHurtClip / playDeathClip ——
         // SeedanceHurtClip / SeedanceDeathClip 会去播不存在的 clip，宁可不播也不报空引用。
@@ -636,6 +1126,92 @@ public static class NewActorSetup
                 jumpVelocity = 6.5f,
                 jumpInterval = 9f,
                 jumpClip = "Jump",
+            },
+        },
+        // ---- 2026-11-28 机甲（BOSS）：斜上劈 → 旋转斩 连招 ----
+        // 素材：Enemy/_outbox/机甲/<动作>/sheet_R.png → Assets/Art/Enemy/机甲/<Clip>/sheet_R.png，
+        // 全部 512 格 / 脚底 127 / PPU 128、朝画面右（设计文档锁「面朝画面右」，整套蓝幕）。
+        // **帧率特意压低（3~8fps）**：重型机动兵器一拍 0.42s 是设计口径，不是抽帧错误；
+        // 觉得动作卡就调这里，别去重出片。
+        // Hurt / Death / Brace / Land / Fly / RisingSlash 未出片 → 不写 ActionDef、
+        // 也不开 playHurtClip / playDeathClip（开了会去播不存在的 clip）。
+        // ↑ 2026-11-29 已全部出片并接入（Hurt/Death/Brace/Land/Fly/RisingSlash 都在下表）。
+        new ActorDef
+        {
+            prefab = "Assets/Prefabs/Mecha.prefab",
+            artRoot = "Assets/Art/Enemy/机甲",
+            displayName = "机甲",
+            prefix = "Mecha",
+            maxHp = 260f,
+            idleClip = "Idle",
+            specialClip = "ComboSlash",
+            specialInterval = 7f,
+            specialDuration = 3f,
+            flying = false,
+            spriteFacesLeft = false,
+            playDeathClip = true,
+            playHurtClip = true,
+            actions = new[]
+            {
+                new ActionDef("Idle",       "Idle",       3f,   true),
+                new ActionDef("Walk",       "Walk",       3.5f, true),
+                new ActionDef("Run",        "Run",        4f,   true),
+                new ActionDef("Jump",       "Jump",       3f,   false),
+                new ActionDef("Knee",       "Knee",       6f,   false),
+                new ActionDef("SlashDown",  "SlashDown",  7f,   false),
+                new ActionDef("SlashSide",  "SlashSide",  6f,   false),
+                new ActionDef("SpinKick",   "SpinKick",   7f,   false),
+                // 斜上劈(B02 前段) → 旋转斩(SpinSlash) 拼合：24 帧 @8fps = 3.0s
+                new ActionDef("ComboSlash", "ComboSlash", 8f,   false),
+                // 2026-11-29 新出：后撤步扛后坐 / 受击 / 过载跪亡
+                new ActionDef("Brace",      "Brace",      5f,   false),  // 后撤步扛后坐
+                new ActionDef("Hurt",       "Hurt",       8f,   false),  // 受击后仰
+                // 过载跪亡：14 帧 / 7 列。模型拍的时候镜头一路推近（刀长 224→281px，1.25x），
+                // 已按刀长当标尺逐帧压回（frame_scale 0.99→0.82），刀长极差 31%→8%
+                new ActionDef("Death",      "Death",      6f,   false),
+                // 落地缓冲：已剔除开头 2 帧腾空（原片前两帧脚下悬空 42px），剩 10 帧 / 5 列 × 2 行，
+                // 首帧即触地，fps 8 → 1.25s，接 Jump 末尾播
+                new ActionDef("Land",       "Land",       8f,   false),
+                // 悬停循环：屈膝悬停 12 帧循环
+                new ActionDef("Fly",        "Fly",        8f,   true),
+                // 回旋劈重拍版（旧片推镜 1.34x 判废）：12 帧 / 4×3，缩放极差 0.26x 已过审
+                new ActionDef("SpinSlash",  "SpinSlash",  8f,   false),
+                // LowSpinSlash：压胯贴地、膝高横扫一整圈（扫低段，逼玩家跳），16 帧 / 4×4
+                // Dola 通道出片（豆包号当日 quota 用尽后切换），源 4s / ref_h 382，target-h 235
+                new ActionDef("LowSpinSlash", "LowSpinSlash", 7f,  false),
+            },
+            // 位移交给 SeedanceLocomotion；机甲走得极慢、巡逻幅度小，免得跑出画面。
+            // 连招演示两套轮换：拼合连招 / 四段原动作链（膝击→下劈→横斩→回旋踢）。
+            locomotion = new LocomotionDef
+            {
+                flying = false,
+                patrolCenterOffsetX = 0f,
+                patrolRange = 0.5f,
+                walkSpeed = 0.6f,
+                runSpeed = 1.2f,
+                alternateWalkRun = true,
+                walkClip = "Walk",
+                runClip = "Run",
+                oneShotClips = new string[0],
+                oneShotInterval = 7f,
+                oneShotHold = 3f,
+                cliffGuard = true,
+                realJump = false,
+                jumpVelocity = 6f,
+                jumpInterval = 9f,
+                jumpClip = "Jump",
+                comboSequences = new[]
+                {
+                    // 2026-11-29 用户复盘后收敛：只留可用的 16 条动作重排连段
+                    "SlashDown,SlashSide,SpinKick",   // 基础三连：下劈 → 横斩 → 回旋踢
+                    "Knee,SlashSide",                 // 膝击顶开 → 横斩收
+                    "SpinSlash,SpinKick",             // 回旋斩 → 补一记踢
+                    "LowSpinSlash,SlashDown",         // 低扫逼跳 → 接落地劈
+                    "ComboSlash",                     // 拼合连招（斜上劈 + 回旋斩），specialClip
+                    "Jump,Land",                      // 跳劈 → 落地缓冲
+                    "Brace",                          // 后撤步扛后坐（拉开距离）
+                },
+                comboLinkAt = 0.8f,
             },
         },
     };
@@ -692,6 +1268,96 @@ public static class NewActorSetup
         RunOnly("SkeletonMage");
     }
 
+    [MenuItem("Tools/敌人/12h - 只装配机甲", false, 12)]
+    public static void RunMecha() { RunOnly("Mecha"); }
+
+    [MenuItem("Tools/敌人/12o - 只装配蜥蜴人", false, 12)]
+    public static void RunLizardman() { RunOnly("Lizardman"); }
+
+    [MenuItem("Tools/敌人/12p - 只装配蝙蝠", false, 12)]
+    public static void RunBat() { RunOnly("Bat"); }
+
+    /// <summary>
+    /// Wave1 13 哥布林蜥（2026-12-01 出片 7/7）。走增量入口，不碰其他角色的 .meta。
+    /// 注意关键字带 .prefab：将来若有 GoblinLizardArcher 之类不会被带上。
+    /// </summary>
+    [MenuItem("Tools/敌人/12q - 只装配哥布林蜥", false, 12)]
+    public static void RunGoblinLizard() { RunOnly("GoblinLizard.prefab"); }
+
+    /// <summary>
+    /// Wave1 14-17（熊 / 岩石巨人 / 飞龙 / 森林守卫，2026-12-05 出片 7/7）。
+    /// 只碰这四个 prefab，不走全量菜单 12 —— 全量 Slice() 会给已验收角色换 spriteID。
+    /// </summary>
+    [MenuItem("Tools/敌人/12t - 只装配 Wave1 14-17（熊/岩巨/飞龙/森林守卫）", false, 12)]
+    public static void RunWave1b()
+    {
+        RunOnly("Bear.prefab");
+        RunOnly("RockGiant.prefab");
+        RunOnly("Wyvern.prefab");
+        RunOnly("ForestGuardian.prefab");
+    }
+
+    /// <summary>
+    /// Wave1 18-20（亡灵骑士 / 冰霜巨龙 / 魔女，2026-12-06 接入）。
+    /// 只碰这三个 prefab；不走全量菜单 12 —— 全量 Slice() 会给已验收角色换 spriteID。
+    /// 魔女只有 4 条动作，BuildOne 对缺失 clip 只告警不报错（缺的那条不进 clips 表）。
+    /// </summary>
+    [MenuItem("Tools/敌人/12u - 只装配 Wave1 18-20（亡灵骑士/冰霜巨龙/魔女）", false, 12)]
+    public static void RunWave1c()
+    {
+        RunOnly("UndeadKnight.prefab");
+        RunOnly("FrostDragon.prefab");
+        RunOnly("Witch.prefab");
+    }
+
+    /// <summary>
+    /// 批处理入口（-executeMethod NewActorSetup.Wave1cChainBatch）：
+    /// 切图 → prefab → 放场景 → 体型/碰撞箱/脚底对齐 → 存 World_Demo → 自检。
+    /// batchmode 不会恢复上次场景，必须显式 OpenScene，否则实例落进空场景。
+    /// </summary>
+    public static void Wave1cChainBatch()
+    {
+        const string scenePath = "Assets/Scenes/World_Demo.unity";
+        if (UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene().path != scenePath)
+            UnityEditor.SceneManagement.EditorSceneManager.OpenScene(
+                scenePath, UnityEditor.SceneManagement.OpenSceneMode.Single);
+
+        RunWave1c();
+        EnemyMount.MountWave1c();
+        ActorScale.ApplyAll();
+        UnityEditor.SceneManagement.EditorSceneManager.SaveOpenScenes();
+
+        Debug.Log(Report());
+        Debug.Log(ActorSorting.Report());
+        Debug.Log(ActorRig.Report());
+        Debug.Log(ActorScale.Report());
+        Debug.Log("[NewActorSetup] Wave1 18-20 增量链完成");
+    }
+
+    /// <summary>
+    /// 批处理入口（-executeMethod NewActorSetup.Wave1bChainBatch）：
+    /// 切图 → prefab → 放场景 → 体型/碰撞箱/脚底对齐 → 存 World_Demo → 自检。
+    /// batchmode 不会恢复上次场景，必须显式 OpenScene，否则实例落进空场景。
+    /// </summary>
+    public static void Wave1bChainBatch()
+    {
+        const string scenePath = "Assets/Scenes/World_Demo.unity";
+        if (UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene().path != scenePath)
+            UnityEditor.SceneManagement.EditorSceneManager.OpenScene(
+                scenePath, UnityEditor.SceneManagement.OpenSceneMode.Single);
+
+        RunWave1b();
+        EnemyMount.MountWave1b();
+        ActorScale.ApplyAll();
+        UnityEditor.SceneManagement.EditorSceneManager.SaveOpenScenes();
+
+        Debug.Log(Report());
+        Debug.Log(ActorSorting.Report());
+        Debug.Log(ActorRig.Report());
+        Debug.Log(ActorScale.Report());
+        Debug.Log("[NewActorSetup] Wave1 14-17 增量链完成");
+    }
+
     /// <summary>
     /// 批处理入口（-executeMethod）：本批三个新角色全链 ——
     /// 切图/prefab → 放场景 → 体型落地 → 自检。
@@ -716,6 +1382,33 @@ public static class NewActorSetup
         Debug.Log(ActorRig.Report());
         Debug.Log(ActorScale.Report());
         Debug.Log("[NewActorSetup] 08/09/10 三个新角色增量链完成");
+    }
+
+    /// <summary>
+    /// 批处理入口（-executeMethod），机甲专用增量链：
+    /// 切图 → prefab → 放场景 → 体型/碰撞箱/脚底对齐 → 存场景 → 自检。
+    /// 只碰 Mecha.prefab 与它的场景实例，不重切其他角色、不重摆老敌人。
+    /// </summary>
+    [MenuItem("Tools/敌人/13m - 机甲接入全链（切图→prefab→放场景→体型）", false, 13)]
+    public static void MechaChainMenu() { MechaChainBatch(); }
+
+    public static void MechaChainBatch()
+    {
+        const string scenePath = "Assets/Scenes/World_Demo.unity";
+        if (UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene().path != scenePath)
+            UnityEditor.SceneManagement.EditorSceneManager.OpenScene(
+                scenePath, UnityEditor.SceneManagement.OpenSceneMode.Single);
+
+        RunOnly("Mecha");
+        EnemyMount.MountMecha();
+        ActorScale.ApplyAll();
+        UnityEditor.SceneManagement.EditorSceneManager.SaveOpenScenes();
+
+        Debug.Log(Report());
+        Debug.Log(ActorSorting.Report());
+        Debug.Log(ActorRig.Report());
+        Debug.Log(ActorScale.Report());
+        Debug.Log("[NewActorSetup] 机甲增量链完成");
     }
 
     /// <summary>
@@ -904,27 +1597,39 @@ public static class NewActorSetup
             actor.oppositeBodyFacingClips = d.oppositeBodyFacingClips;
             actor.clips = BuildClips(d, loaded);
 
+            // 战斗大脑二选一：已经有 SeedanceCombatBrain（通用 AI，机甲/新角色）时绝不能再装
+            // SeedanceBrain —— 一个对象只能有一个 EnemyAgentBase，两套 Decide 会每帧互顶。
+            // 2026-11-29 踩点：机甲切成战斗 AI 后再跑 13m 全链，会被这里装回骨架脑 → 又站着不动。
+            SeedanceCombatBrain combatBrain = root.GetComponent<SeedanceCombatBrain>();
             SeedanceBrain brain = root.GetComponent<SeedanceBrain>();
-            if (brain == null) brain = root.AddComponent<SeedanceBrain>();
-            bool isSamurai = d.prefab.IndexOf("Samurai", System.StringComparison.OrdinalIgnoreCase) >= 0;
-            if (isSamurai)
+            if (brain == null && combatBrain == null) brain = root.AddComponent<SeedanceBrain>();
+            if (brain != null)
             {
-                // 武士 15 条 clip 到齐 → 完整 AI（招式表 / 前摇星辉 / 破防）一次装配到位。
-                // 招式数值真源只有 SeedanceBrain.MakeDefaultAttacks() 一处，别在这里手写第二份。
-                brain.fullAI = true;
-                brain.attacks = SeedanceBrain.MakeDefaultAttacks();
-                brain.telegraphEnabled = true;
-                if (root.GetComponent<EnemyPoise>() == null) root.AddComponent<EnemyPoise>();
-                if (root.GetComponent<AttackTelegraph>() == null) root.AddComponent<AttackTelegraph>();
+                bool isSamurai = d.prefab.IndexOf("Samurai", System.StringComparison.OrdinalIgnoreCase) >= 0;
+                if (isSamurai)
+                {
+                    // 武士 15 条 clip 到齐 → 完整 AI（招式表 / 前摇星辉 / 破防）一次装配到位。
+                    // 招式数值真源只有 SeedanceBrain.MakeDefaultAttacks() 一处，别在这里手写第二份。
+                    brain.fullAI = true;
+                    brain.attacks = SeedanceBrain.MakeDefaultAttacks();
+                    brain.telegraphEnabled = true;
+                    if (root.GetComponent<EnemyPoise>() == null) root.AddComponent<EnemyPoise>();
+                    if (root.GetComponent<AttackTelegraph>() == null) root.AddComponent<AttackTelegraph>();
+                }
+                else
+                {
+                    brain.fullAI = false;
+                    brain.attacks = new AttackSpec[0];   // 骨架期不配招式，绝不打空气
+                    brain.telegraphEnabled = false;
+                }
+                brain.flying = d.flying;
+                brain.hoverVy = 0f;
             }
-            else
+            else if (combatBrain != null)
             {
-                brain.fullAI = false;
-                brain.attacks = new AttackSpec[0];   // 骨架期不配招式，绝不打空气
-                brain.telegraphEnabled = false;
+                // 通用战斗 AI：招式表 / 手感参数由 SeedanceCombatSetup（菜单 12m）负责，这里不覆盖。
+                Debug.Log("[NewActorSetup] " + d.prefab + " 已由 SeedanceCombatBrain 接管，跳过 SeedanceBrain");
             }
-            brain.flying = d.flying;
-            brain.hoverVy = 0f;
 
             // 死亡表现：骨架期（fullAI=false）角色不会自己播 Death，需要这个小组件补上。
             // 幂等：先删后加，避免重跑堆组件。
@@ -988,6 +1693,13 @@ public static class NewActorSetup
 
             if (root.GetComponent<EnemySense>() == null) root.AddComponent<EnemySense>();
             if (root.GetComponent<EnemyMotor>() == null) root.AddComponent<EnemyMotor>();
+            // 飞行单位必须把 EnemyMotor 的 gravityScale 也置 0：它 Awake 里会用这个字段
+            // **覆盖**刚体的 gravityScale（默认 4），光设 rb.gravityScale=0 不够 ——
+            // 蝙蝠 2026-11-30 实测从 y=3.14 一路掉到贴地 y=1.02 就是这个原因。
+            {
+                EnemyMotor m = root.GetComponent<EnemyMotor>();
+                if (m != null) m.gravityScale = d.flying ? 0f : 4f;
+            }
 
             // 2026-11-13 奶蛙 AI 状态机（Patrol → Stance → Dash → Laugh → Convert）。
             // 只挂奶蛙；重跑全链时把误挂到别处的组件删掉，保证幂等。

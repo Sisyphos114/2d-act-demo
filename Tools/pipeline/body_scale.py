@@ -215,7 +215,14 @@ def sync(verbose=True):
 
     rule = cfg["rule"]
     for name, role in cfg.get("roles", {}).items():
-        sheet = os.path.join(ROOT, role["sheet"])
+        # 2026-12-01：蝙蝠这类按「体高 targetBodyUnits」登记的条目没有 sheet 字段，
+        # 原来的 role["sheet"] 会直接 KeyError 把整张表同步打断（当时新加的哥布林蜥排在它后面，白白没算上）。
+        sheet_rel = role.get("sheet")
+        if not sheet_rel:
+            role.setdefault("note", "无 sheet：按体高 targetBodyUnits 口径，跳过头部测量")
+            if verbose: print(f"  - {name}: 无 sheet，跳过")
+            continue
+        sheet = os.path.join(ROOT, sheet_rel)
         if not os.path.exists(sheet):
             role["measured"] = None; role["scale"] = None
             role["note"] = "贴图不存在（素材还没做出来），跳过"

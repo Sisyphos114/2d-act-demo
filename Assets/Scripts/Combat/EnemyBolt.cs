@@ -9,8 +9,12 @@ using UnityEngine;
 ///     否则就是「空手挥一下就掉血」；
 ///   · 箭参与弹反系统（ArrowParry），法球不该被刀打回去，两者语义不同。
 ///
-/// 视觉：加法辉光 + 实心内芯（复用 BuffFxAssets.Dot，不占美术资源），
+/// 视觉：外层加法辉光 + 实心内芯（复用 BuffFxAssets.Dot，不占美术资源），
 /// 飞行中轻微正弦浮动、命中/撞地时放一圈 FxBurst。
+///
+/// 2026-12-07 起：装了 VFX 素材（VfxLibrary）后，弹体与爆点都换成序列帧 prefab
+/// （火球 / 冰棱 / 暗影球），Dot 球退为**兜底**——素材缺失时战斗照常进行，不会因为
+/// 少一张图就变成"空手挥一下就掉血"。
 ///
 /// 判定：与 EnemyArrow 同口径 —— 不用 OnTriggerEnter2D（主角 z = -3.30，物理回调会因
 /// z 轴不重叠失效），改成 x/y 轴 AABB 与玩家碰撞体比较。
@@ -32,6 +36,14 @@ public class EnemyBolt : MonoBehaviour
     public float knockbackY = 1.2f;
     public float hitstop = 0.09f;
 
+    [Header("特效（VfxLibrary 名，空 = 用代码生成的 Dot 球兜底）")]
+    public string projectileVfx;
+    public string impactVfx;
+    [Tooltip("prefab 之上的额外倍率（prefab 自身已放 2 倍）。\n" +
+             "Pocket Battle VFX 的弹体帧是 96×48、球体本身只有 ~0.3u 直径，\n" +
+             "2.0 = 球体约 0.6~0.7u，对 1.7~3.3u 高的角色才读得出「一颗球」")]
+    public float vfxScale = 2f;
+
     private int _dir = 1;
     private float _life;
     private float _baseY;
@@ -42,6 +54,19 @@ public class EnemyBolt : MonoBehaviour
     private PlayerStatusSim _player;
     private SpriteRenderer _glow;
     private SpriteRenderer _core;
+    // 爆炸配色 / 余火种类（2026-12-25：粒子爆炸 + 地面燃烧用）
+    private Color _fxCore = BoltColor;
+    private Color _fxGlow = BoltGlow;
+    private int _burnKind;      // 0 其它（只出粒子爆点） / 1 火（火焰 + 地面余火） / 2 冰（霜雾 + 地面冷雾）
+
+    // 高位斜射：吐息类（冰霜巨龙从 4.27u 高的嘴发出）必须向下收敛到玩家胸口，
+    // 否则平飞会从 1.6u 高的玩家头顶掠过。低于该阈值时保持直线（骷髅法师/弩手等）。
+    private const float DescendTrigger = 0.9f;
+    private bool _descend;
+    private float _startX;
+    private float _aimFromY;
+    private float _aimToY;
+    private float _aimDist;
 
     /// <summary>紫黑暗影弹的配色（与骷髅法师的紫袍 / 骨白形成对比）</summary>
     public static readonly Color BoltColor = new Color(0.72f, 0.42f, 1f, 1f);
@@ -50,9 +75,34 @@ public class EnemyBolt : MonoBehaviour
     /// <summary>
     /// 生成一发法球。from = 施法点（角色身前），dir = 1 右 / -1 左。
     /// groundMask 传 Ground 层，撞地就炸开消失（不穿地形）。
+    /// 不带颜色 = 骷髅法师的紫黑暗影弹。
     /// </summary>
     public static EnemyBolt Spawn(Vector2 from, int dir, float damage, float speed,
                                   float hitstop, LayerMask groundMask, GameObject owner = null)
+    {
+        return Spawn(from, dir, damage, speed, hitstop, groundMask, owner, BoltColor, BoltGlow, null, null);
+    }
+
+    /// <summary>
+    /// 带配色的重载：飞龙的火焰吐息用橙红（core），辉光取暗一档的暖色。
+    /// 只影响这一发的两层 SpriteRenderer，静态 BoltColor 仍是默认紫。
+    /// </summary>
+    public static EnemyBolt Spawn(Vector2 from, int dir, float damage, float speed,
+                                  float hitstop, LayerMask groundMask, GameObject owner,
+                                  Color core, Color glow)
+    {
+        return Spawn(from, dir, damage, speed, hitstop, groundMask, owner, core, glow, null, null);
+    }
+
+    /// <summary>
+    /// 完整重载：再指定序列帧特效名（VfxLibrary 里的 prefab 名）。
+    /// projectileVfx 有值时弹体外观整个交给 prefab（Dot 球不再生成）；
+    /// impactVfx 有值时命中/撞地的炸点用它，否则退回 FxBurst。
+    /// </summary>
+    public static EnemyBolt Spawn(Vector2 from, int dir, float damage, float speed,
+                                  float hitstop, LayerMask groundMask, GameObject owner,
+                                  Color core, Color glow,
+                                  string projectileVfx, string impactVfx, float vfxScale = 1f)
     {
         GameObject go = new GameObject("EnemyBolt");
         go.transform.position = new Vector3(from.x, from.y, 0f);
@@ -66,18 +116,50 @@ public class EnemyBolt : MonoBehaviour
         b._owner = owner;
         b._baseY = from.y;
         b._phase = Random.value * Mathf.PI * 2f;
+        b._startX = from.x;
+        b.projectileVfx = projectileVfx;
+        b.impactVfx = impactVfx;
+        b.vfxScale = vfxScale;
+        b._fxCore = core;
+        b._fxGlow = glow;
+        // 余火种类：火球 → 橙色火苗，冰棱 → 冷蓝霜雾；其余元素（暗影 / 幽魂 / 奥术）只出粒子爆点不留地面火
+        if (projectileVfx == VfxLibrary.Fireball || impactVfx == VfxLibrary.ImpactFire) b._burnKind = 1;
+        else if (projectileVfx == VfxLibrary.IceShards || impactVfx == VfxLibrary.ImpactIce) b._burnKind = 2;
 
-        // 视觉：外层加法辉光 + 内层实心球（两层同图不同材质，和 BuffFxAssets 的其它特效一致）
+        // 高位斜射：发射点明显高于玩家胸口时，按「到玩家水平距离」把高度线性收敛到胸口。
+        // 视觉上就是龙从高处吐息斜射下来，也保证 AABB 判定能真正碰到人。
+        b._aimFromY = from.y;
+        b._aimToY = from.y;
+        b._aimDist = 4f;
+        GameObject hero = GameObject.FindGameObjectWithTag("Player");
+        if (hero != null)
+        {
+            Collider2D heroCol = hero.GetComponent<Collider2D>();
+            if (heroCol != null) b._aimToY = heroCol.bounds.center.y;
+            b._aimDist = Mathf.Max(1.5f, Mathf.Abs(hero.transform.position.x - from.x));
+            b._descend = from.y - b._aimToY > DescendTrigger;
+        }
+
+        // 视觉：优先序列帧 prefab（火球/冰棱/暗影球），装不上再退回「外层加法辉光 + 内层实心球」
         int layerID = SortingLayer.NameToID("Gameplay");
-        b._glow = BuffFxAssets.Make(go.transform, "glow", BuffFxAssets.Dot,
-                                    BuffFxAssets.GlowMat, layerID, 12);
-        b._glow.color = BoltGlow;
-        b._glow.transform.localScale = Vector3.one * 1.35f;
+        if (VfxLibrary.Has(b.projectileVfx))
+        {
+            // 弹体的 prefab 自带 loop=true（飞行中一直循环），帧率 30fps；
+            // 根节点 pivot 在帧中心，直接挂在自己身上、本地坐标归零即可。
+            VfxLibrary.Attach(b.projectileVfx, b.transform, vfxScale, 14, b._dir);
+        }
+        else
+        {
+            b._glow = BuffFxAssets.Make(go.transform, "glow", BuffFxAssets.Dot,
+                                        BuffFxAssets.GlowMat, layerID, 12);
+            b._glow.color = glow;
+            b._glow.transform.localScale = Vector3.one * 1.35f;
 
-        b._core = BuffFxAssets.Make(go.transform, "core", BuffFxAssets.Dot,
-                                    BuffFxAssets.ColorMat, layerID, 13);
-        b._core.color = BoltColor;
-        b._core.transform.localScale = Vector3.one * 0.55f;
+            b._core = BuffFxAssets.Make(go.transform, "core", BuffFxAssets.Dot,
+                                        BuffFxAssets.ColorMat, layerID, 13);
+            b._core.color = core;
+            b._core.transform.localScale = Vector3.one * 0.55f;
+        }
 
         return b;
     }
@@ -102,7 +184,16 @@ public class EnemyBolt : MonoBehaviour
         Vector3 p = transform.position;
         p.x += _dir * speed * dt;
         // 正弦浮动：只改画面高度，判定跟着可见位置走，玩家能凭眼睛躲
-        p.y = _baseY + Mathf.Sin(_life * Mathf.PI * 2f * waveHz + _phase) * waveAmplitude;
+        float wave = Mathf.Sin(_life * Mathf.PI * 2f * waveHz + _phase) * waveAmplitude;
+        if (_descend)
+        {
+            float t = Mathf.Clamp01(Mathf.Abs(p.x - _startX) / _aimDist);
+            p.y = Mathf.Lerp(_aimFromY, _aimToY, t * t * (3f - 2f * t)) + wave;
+        }
+        else
+        {
+            p.y = _baseY + wave;
+        }
         transform.position = p;
 
         // 自转 + 呼吸，让「一团能量」看起来是活的
@@ -149,18 +240,35 @@ public class EnemyBolt : MonoBehaviour
         return true;
     }
 
-    /// <summary>炸开消失。hit=true 表示真的打中了（火花更亮、伤害已结算）。</summary>
+    /// <summary>炸开消失。hit=true 表示真的打中了（爆炸更大、伤害已结算）。</summary>
     private void Explode(bool hit)
     {
         if (_dead) return;
         _dead = true;
 
+        // 粒子爆炸（2026-12-25）：白热闪爆 + 火团 + 冲击环 + 火星 + 余烬 + 烟（冰棱 = 冷色 + 碎冰 + 霜雾）。
+        // 配色沿用弹体 core/glow，火球 / 冰棱 / 暗影弹各是各的颜色；返回 null（资源异常）时回退旧序列帧 / FxBurst。
         int layerID = SortingLayer.NameToID("Gameplay");
-        FxBurst.Spawn(transform.position, hit ? 1.0f : 0.6f, layerID, 13,
-                      new Color(0.72f, 0.42f, 1f, 1f),
-                      new Color(0.45f, 0.15f, 0.85f, 1f),
-                      hit ? 0.34f : 0.22f, hit ? 8 : 4,
-                      BuffFxAssets.Diamond, 0.30f, hit ? 1.55f : 1.0f, hit ? 3.0f : 1.6f);
+        GameObject ex = BoltExplosionSim.Spawn(transform.position, _dir, _fxCore, _fxGlow, _burnKind == 2,
+                                               hit ? 1.0f : 0.82f, 54);
+        if (ex == null)
+        {
+            GameObject fx = VfxLibrary.Spawn(impactVfx, transform.position, hit ? 1.35f : 1.0f,
+                                             13, _dir, false);
+            if (fx == null)
+            {
+                FxBurst.Spawn(transform.position, hit ? 1.0f : 0.6f, layerID, 13,
+                              _fxCore, _fxGlow,
+                              hit ? 0.34f : 0.22f, hit ? 8 : 4,
+                              BuffFxAssets.Diamond, 0.30f, hit ? 1.55f : 1.0f, hit ? 3.0f : 1.6f);
+            }
+        }
+
+        // 爆炸后地面余火（粒子）：在爆炸点正下方找地面，留 2 处小火堆自己烧 2~3 秒
+        if (_burnKind == 1)
+            BreathParticles.BurnSpot(transform.position, _groundMask, BreathParticles.FireColors, 3, 1.0f);
+        else if (_burnKind == 2)
+            BreathParticles.BurnSpot(transform.position, _groundMask, BreathParticles.FrostColors, 2, 0.95f);
 
         Destroy(gameObject);
     }
