@@ -4,9 +4,9 @@
 
 **▶ 实机演示（2 分 25 秒）**：<https://www.bilibili.com/video/BV1DUy3z5EMn/>
 
-![2D ACT Demo 封面](docs/images/act_cover.jpg)
+![2D ACT Demo 封面](Docs/images/act_cover.jpg)
 
-![2D ACT Demo 实机：无敌帧区间演示](docs/images/act_gameplay.jpg)
+![2D ACT Demo 实机：无敌帧区间演示](Docs/images/act_gameplay.jpg)
 
 ## 做了什么
 
